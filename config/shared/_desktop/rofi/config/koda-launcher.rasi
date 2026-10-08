@@ -37,7 +37,7 @@ mode-switcher {
 }
 
 mode-switcher-bar {
-    background-color:  #101010AB;
+    background-color:  transparent;
     border:            2px  0px 0px 0px;
     border-color:      @border;
     fixed-height:      32px;
@@ -61,7 +61,7 @@ button selected {
 }
 
 inputbar {
-    background-color:  @bg;
+    background-color:  transparent;
     text-color:        @fg;
     padding:           16px 18px;
     spacing:           10px;
@@ -81,7 +81,7 @@ entry {
 }
 
 listview {
-    background-color:  @bg;
+    background-color:  transparent;
     border:            1px 0px 0px 0px;
     border-color:      @border;
     spacing:           4px;
