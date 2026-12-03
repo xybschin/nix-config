@@ -30,9 +30,13 @@
 
     nixos.extraModules = [ ./_fenris/hardware.nix ];
     nixos.configuration = { pkgs, ... }: {
-      networking.hostName = "fenris";
+      networking = {
+        firewall.allowedTCPPorts = [ 22 ];
+        networkmanager.enable = true;
+        hostName = "fenris";
+      };
+      programs.nm-applet.enable = true;
       services.openssh.enable = true;
-      networking.firewall.allowedTCPPorts = [ 22 ];
 
       boot.kernelParams = [
         "amd_pstate=active"
