@@ -7,6 +7,7 @@
     import-tree.url = "github:denful/import-tree";
     nixos-wsl.url = "github:nix-community/NixOS-WSL";
     vscode-server.url = "github:nix-community/nixos-vscode-server";
+    stylix.url = "github:nix-community/stylix";
 
     nur = {
       url = "github:nix-community/NUR";
@@ -25,11 +26,6 @@
 
     waybar-audio-control = {
       url = "github:xybschin/waybar-audio-control";
-    };
-
-    stylix = {
-      url = "github:nix-community/stylix";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     sops-nix = {
