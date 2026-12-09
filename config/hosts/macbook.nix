@@ -32,6 +32,7 @@
       "devenv"
       "workmux"
       "aerospace"
+      "rex"
     ];
     home.configuration = { pkgs, ... }: {
       my.coding-agents.agents = [ "opencode" ];
