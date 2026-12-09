@@ -69,7 +69,11 @@
         };
       };
 
-      home.sessionVariables = lib.optionalAttrs (!isDarwin) {
+      # Terminals (Rex) and other launchers may export an SSH_AUTH_SOCK that
+      # points at an empty agent; ssh and ssh-add prefer it over ssh_config, so
+      # point every shell that is not WSL (which bridges via its own socket) at
+      # 1Password. WSL sets SSH_AUTH_SOCK in the bridge script instead.
+      home.sessionVariables = lib.optionalAttrs (!isWsl) {
         SSH_AUTH_SOCK = onePassPath;
       };
 
