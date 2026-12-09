@@ -15,8 +15,15 @@
       onePassPath =
         if isWsl then
           "${config.home.homeDirectory}/.ssh/ssh-agent.sock"
+        else if isDarwin then
+          "${config.home.homeDirectory}/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
         else
           "${config.home.homeDirectory}/.1password/agent.sock";
+
+      # home-manager renders directive values verbatim, so the macOS socket path
+      # (which contains "Group Containers") must carry its own quotes to survive
+      # ssh_config's whitespace splitting.
+      identityAgent = if isDarwin then ''"${onePassPath}"'' else onePassPath;
 
       # Sourced in every interactive shell. Checks if the bridge is healthy via
       # ssh-add, restarts socat if broken. Uses setsid so it outlives the shell.
@@ -58,7 +65,7 @@
         # hosts in ~/.ssh/config.d/ without touching the Nix-managed config.
         includes = lib.optionals isWsl [ "~/.ssh/config.d/*" ];
         settings."*" = {
-          identityAgent = onePassPath;
+          inherit identityAgent;
         };
       };
 
