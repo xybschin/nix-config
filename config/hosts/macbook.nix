@@ -37,6 +37,10 @@
     home.configuration = { pkgs, ... }: {
       my.coding-agents.agents = [ "opencode" ];
 
+      # Hand-written hosts live in ~/.ssh/config.d/ (outside the repo) so they
+      # can change without a rebuild; Nix still owns ~/.ssh/config itself.
+      programs.ssh.includes = [ "~/.ssh/config.d/*" ];
+
       programs.ssh.settings.atlas = {
         hostname = "37.120.171.251";
         user = "root";
