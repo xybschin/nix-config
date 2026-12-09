@@ -29,10 +29,20 @@
       "git-identity"
       "1password"
       "coding-agents"
+      "devenv"
       "workmux"
-      "terminals"
+      "aerospace"
     ];
     home.configuration = { pkgs, ... }: {
+      my.coding-agents.agents = [ "opencode" ];
+
+      programs.ssh.settings.atlas = {
+        hostname = "37.120.171.251";
+        user = "root";
+        identityFile = "~/.ssh/moonz@atlas.bjarneschindler.dev.pub";
+        identitiesOnly = true;
+      };
+
       home.packages = with pkgs; [
         obsidian
         python3
