@@ -53,7 +53,7 @@
 
       programs.ssh = {
         enable = true;
-        enableDefaultConfig = isDarwin;
+        enableDefaultConfig = false;
         # WSL instances are throwaway/per-machine: let them add hand-written
         # hosts in ~/.ssh/config.d/ without touching the Nix-managed config.
         includes = lib.optionals isWsl [ "~/.ssh/config.d/*" ];
