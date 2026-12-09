@@ -56,10 +56,10 @@ rex.mode("resize", { exclusive = true })
 rex.bind("resize/escape", "client.mode.exit")
 rex.bind("resize/enter", "client.mode.exit")
 
--- tmux: bind s split-window -v and bind v split-window -h
+-- tmux: bind s split-window -h and bind v split-window -v
 -- The file's later definitions win, so they keep the pane's directory.
-rex.bind("ctrl+b>s", "pane.split", { direction = "down" })
-rex.bind("ctrl+b>v", "pane.split", { direction = "right" })
+rex.bind("ctrl+b>s", "pane.split", { direction = "right" })
+rex.bind("ctrl+b>v", "pane.split", { direction = "down" })
 
 -- tmux: bind-key -n C-M-h/j/k/l select-pane
 rex.bind("ctrl+alt+h", "pane.focus", { direction = "left" })

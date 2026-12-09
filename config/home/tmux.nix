@@ -102,10 +102,10 @@
 
         bind l refresh-client
 
-        bind s split-window -v
-        bind v split-window -h
-        bind s split-window -v -c "#{pane_current_path}"
-        bind v split-window -h -c "#{pane_current_path}"
+        bind s split-window -h
+        bind v split-window -v
+        bind s split-window -h -c "#{pane_current_path}"
+        bind v split-window -v -c "#{pane_current_path}"
 
         bind-key -n C-M-h select-pane -L
         bind-key -n C-M-j select-pane -D
