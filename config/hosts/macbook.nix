@@ -51,6 +51,7 @@
       };
 
       home.packages = with pkgs; [
+        discord
         obsidian
         python3
         nodejs
