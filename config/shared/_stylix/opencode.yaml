@@ -3,19 +3,19 @@ name: "opencode opencode (dark)"
 author: "converted from opencode"
 variant: "dark"
 palette:
-  base00: "0a0a0a"
-  base01: "141414"
-  base02: "1e1e1e"
-  base03: "808080"
-  base04: "808080"
-  base05: "eeeeee"
-  base06: "f5f5f5"
-  base07: "fcfcfc"
-  base08: "e06c75"
-  base09: "f5a742"
-  base0A: "e5c07b"
-  base0B: "7fd88f"
-  base0C: "56b6c2"
-  base0D: "5c9cf5"
-  base0E: "9d7cd8"
-  base0F: "fab283"
+  base00: "101010" # #101010
+  base01: "141414" # #141414
+  base02: "1e1e1e" # #1e1e1e
+  base03: "404040" # #404040
+  base04: "808080" # #808080
+  base05: "eeeeee" # #eeeeee
+  base06: "f5f5f5" # #f5f5f5
+  base07: "fcfcfc" # #fcfcfc
+  base08: "e06c75" # #e06c75
+  base09: "f5a742" # #f5a742
+  base0A: "e5c07b" # #e5c07b
+  base0B: "7fd88f" # #7fd88f
+  base0C: "56b6c2" # #56b6c2
+  base0D: "5c9cf5" # #5c9cf5
+  base0E: "9d7cd8" # #9d7cd8
+  base0F: "fab283" # #fab283
