@@ -32,16 +32,6 @@ in
       (lib.mkBefore ''
         [ -f ~/.zshrc.local ] && source ~/.zshrc.local
 
-        if [[ -z "$TMUX" && -o interactive ]] && command -v tmux >/dev/null 2>&1; then
-          SESSION_NAME="$$"
-          tmux new-session -d -s "$SESSION_NAME" 2>/dev/null
-          exec tmux attach -t "$SESSION_NAME"
-        fi
-
-        if [ -n "$TMUX" ]; then
-          tmux set-environment -g PATH "$PATH" >/dev/null 2>&1
-        fi
-
         PROMPT="[%n@%F{${c.base09}}%m%f %1~] "
 
         function gcap() {
