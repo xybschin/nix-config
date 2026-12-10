@@ -9,6 +9,11 @@
     vscode-server.url = "github:nix-community/nixos-vscode-server";
     stylix.url = "github:nix-community/stylix";
 
+    apple-fonts = {
+      url = "github:Lyndeno/apple-fonts.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     nur = {
       url = "github:nix-community/NUR";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -3,10 +3,14 @@
   config.my.features.home."shared.stylix" =
     {
       config,
+      inputs,
       lib,
       pkgs,
       ...
     }:
+    let
+      sfPro = inputs.apple-fonts.packages.${pkgs.stdenv.hostPlatform.system}.sf-pro-variable;
+    in
     {
       stylix = {
         enable = true;
@@ -37,16 +41,16 @@
 
         fonts = {
           sansSerif = {
-            package = pkgs.segoe-ui;
-            name = "Segoe-UI";
+            package = sfPro;
+            name = "SF Pro";
           };
           serif = {
-            package = pkgs.segoe-ui;
-            name = "Segoe-UI";
+            package = sfPro;
+            name = "SF Pro";
           };
           monospace = {
-            package = pkgs.nerd-fonts.iosevka;
-            name = "Iosevka Nerd Font Mono";
+            package = pkgs.nerd-fonts.jetbrains-mono;
+            name = "JetBrainsMono Nerd Font";
           };
           emoji = {
             package = pkgs.noto-fonts-color-emoji;
