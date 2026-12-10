@@ -26,6 +26,7 @@
       "wireguard"
       "v4l2loopback"
       "localsend"
+      "netbird"
     ];
 
     nixos.extraModules = [ ./_fenris/hardware.nix ];
