@@ -32,7 +32,7 @@ hl.config({
 		},
 		shadow = { enabled = true },
 	},
-	animations = { enabled = true },
+	animations = { enabled = false },
 	input = {
 		kb_layout = "eu",
 		follow_mouse = 2,
