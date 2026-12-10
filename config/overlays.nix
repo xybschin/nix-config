@@ -6,6 +6,7 @@ let
     (import ./_overlays/claude-code.nix)
     (import ./_overlays/lfbw.nix)
     (import ./_overlays/segoe-ui.nix)
+    (import ./_overlays/vpn-tray.nix)
     (import ./_overlays/xembsni.nix)
   ];
 in

@@ -90,6 +90,7 @@
       "terminals"
       "mangohud"
       "xembsni"
+      "vpn-tray"
       "lfbw"
       "shared.desktop"
       "shared.desktop.wm.hyprland"
