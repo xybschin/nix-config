@@ -158,6 +158,14 @@ in
             color: @base05;
         }
 
+        /* adw-gtk3 floats menus with margin+padding (4px/6px), which is
+           dead space between a tray menu and its submenu: crossing it
+           dismisses the submenu before you can reach it. */
+        menu, .menu, .context-menu {
+            margin: 0;
+            padding: 0;
+        }
+
         * {
             font-family: "${config.stylix.fonts.monospace.name}";
             font-size: 14px;
