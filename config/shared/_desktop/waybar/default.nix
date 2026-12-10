@@ -45,12 +45,8 @@ in
           format = "{icon}";
           all-outputs = true;
           warp-on-scroll = false;
-          persistent-workspaces = {
-            "1" = [ ];
-            "2" = [ ];
-            "3" = [ ];
-          }
-          // lib.optionalAttrs (gamingWorkspace != null) { "${toString gamingWorkspace}" = [ ]; };
+          persistent-workspaces =
+            { } // lib.optionalAttrs (gamingWorkspace != null) { "${toString gamingWorkspace}" = [ ]; };
           format-icons = lib.optionalAttrs (gamingWorkspace != null) {
             "${toString gamingWorkspace}" = "󰸳";
           };
@@ -163,8 +159,8 @@ in
         }
 
         * {
-            font-family: FontAwesome, "Iosevka Nerd Font Mono";
-            font-size: 10pt;
+            font-family: FontAwesome, "${config.stylix.fonts.monospace.name}";
+            font-size: 14px;
         }
 
         button {
@@ -178,8 +174,8 @@ in
 
         #custom-nixos {
             margin: 2px 21px;
-            font-size: 30px;
-            color: @base03;
+            font-size: 32px;
+            color: @base04;
         }
 
         #window {
@@ -224,7 +220,7 @@ in
         #custom-power,
         #custom-monitor,
         #custom-notification {
-            font-size: 20px;
+            font-size: 22px;
         }
       '';
   };
