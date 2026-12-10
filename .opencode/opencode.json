@@ -1,11 +1,3 @@
 {
-  "$schema": "https://opencode.ai/config.json",
-  "mcp": {
-    "nixos": {
-      "type": "local",
-      "command": [
-        "mcp-nixos"
-      ]
-    }
-  }
+  "$schema": "https://opencode.ai/config.json"
 }

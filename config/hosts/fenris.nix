@@ -85,6 +85,7 @@
       "coding-agents"
       "devenv"
       "workmux"
+      "tmux"
       "terminals"
       "mangohud"
       "xembsni"

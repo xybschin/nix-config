@@ -32,7 +32,7 @@ in
       (lib.mkBefore ''
         [ -f ~/.zshrc.local ] && source ~/.zshrc.local
 
-        if [[ -z "$TMUX" && -o interactive ]]; then
+        if [[ -z "$TMUX" && -o interactive ]] && command -v tmux >/dev/null 2>&1; then
           SESSION_NAME="$$"
           tmux new-session -d -s "$SESSION_NAME" 2>/dev/null
           exec tmux attach -t "$SESSION_NAME"
