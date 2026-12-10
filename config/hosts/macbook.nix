@@ -9,6 +9,7 @@
       "common"
     ];
     darwin.configuration = { pkgs, ... }: {
+      nix.enable = false;
       system.primaryUser = "bjarne";
       system.stateVersion = 7;
 
@@ -19,6 +20,8 @@
       };
 
       homebrew.casks = [
+        "1password"
+        "1password-cli"
         "brave-browser"
       ];
     };
@@ -28,11 +31,27 @@
       "git-identity"
       "1password"
       "coding-agents"
+      "devenv"
       "workmux"
-      "terminals"
+      "aerospace"
+      "rex"
     ];
     home.configuration = { pkgs, ... }: {
+      my.coding-agents.agents = [ "opencode" ];
+
+      # Hand-written hosts live in ~/.ssh/config.d/ (outside the repo) so they
+      # can change without a rebuild; Nix still owns ~/.ssh/config itself.
+      programs.ssh.includes = [ "~/.ssh/config.d/*" ];
+
+      programs.ssh.settings.atlas = {
+        hostname = "37.120.171.251";
+        user = "root";
+        identityFile = "~/.ssh/moonz@atlas.bjarneschindler.dev.pub";
+        identitiesOnly = true;
+      };
+
       home.packages = with pkgs; [
+        discord
         obsidian
         python3
         nodejs

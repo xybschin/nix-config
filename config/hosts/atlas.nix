@@ -85,6 +85,9 @@
         ];
       };
 
-    home.features = [ "global" ];
+    home.features = [
+      "global"
+      "tmux"
+    ];
   };
 }

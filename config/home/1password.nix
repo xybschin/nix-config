@@ -15,8 +15,15 @@
       onePassPath =
         if isWsl then
           "${config.home.homeDirectory}/.ssh/ssh-agent.sock"
+        else if isDarwin then
+          "${config.home.homeDirectory}/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
         else
           "${config.home.homeDirectory}/.1password/agent.sock";
+
+      # home-manager renders directive values verbatim, so the macOS socket path
+      # (which contains "Group Containers") must carry its own quotes to survive
+      # ssh_config's whitespace splitting.
+      identityAgent = if isDarwin then ''"${onePassPath}"'' else onePassPath;
 
       # Sourced in every interactive shell. Checks if the bridge is healthy via
       # ssh-add, restarts socat if broken. Uses setsid so it outlives the shell.
@@ -53,16 +60,20 @@
 
       programs.ssh = {
         enable = true;
-        enableDefaultConfig = isDarwin;
+        enableDefaultConfig = false;
         # WSL instances are throwaway/per-machine: let them add hand-written
         # hosts in ~/.ssh/config.d/ without touching the Nix-managed config.
         includes = lib.optionals isWsl [ "~/.ssh/config.d/*" ];
         settings."*" = {
-          identityAgent = onePassPath;
+          inherit identityAgent;
         };
       };
 
-      home.sessionVariables = lib.optionalAttrs (!isDarwin) {
+      # Terminals (Rex) and other launchers may export an SSH_AUTH_SOCK that
+      # points at an empty agent; ssh and ssh-add prefer it over ssh_config, so
+      # point every shell that is not WSL (which bridges via its own socket) at
+      # 1Password. WSL sets SSH_AUTH_SOCK in the bridge script instead.
+      home.sessionVariables = lib.optionalAttrs (!isWsl) {
         SSH_AUTH_SOCK = onePassPath;
       };
 

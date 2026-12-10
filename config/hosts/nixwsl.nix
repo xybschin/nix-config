@@ -68,6 +68,7 @@
       "coding-agents"
       "devenv"
       "workmux"
+      "tmux"
       "dotnet"
     ];
     home.configuration = { pkgs, ... }: {
