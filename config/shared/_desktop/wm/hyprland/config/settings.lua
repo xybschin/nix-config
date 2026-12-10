@@ -2,22 +2,24 @@ local C = require("colors")
 
 hl.config({
 	general = {
-		gaps_in = 1,
+		gaps_in = 2,
 		gaps_out = 2,
 		border_size = 1,
 		col = {
-			active_border = C.base04,
-			inactive_border = C.base01,
+			active_border = "#404040",
+			inactive_border = "#1e1e1e",
 		},
 		resize_on_border = false,
 		allow_tearing = false,
 		layout = "dwindle",
 	},
 	decoration = {
-		rounding = 0,
-		rounding_power = 1.0,
+		rounding = 8,
+		rounding_power = 4.0,
 		active_opacity = 1.0,
 		inactive_opacity = 1.0,
+		dim_inactive = true,
+		dim_strength = 0.3,
 		dim_special = 0.6,
 		blur = {
 			enabled = true,
@@ -28,9 +30,9 @@ hl.config({
 			noise = 0.005,
 			special = true,
 		},
-		shadow = { enabled = false },
+		shadow = { enabled = true },
 	},
-	animations = { enabled = false },
+	animations = { enabled = true },
 	input = {
 		kb_layout = "eu",
 		follow_mouse = 2,
