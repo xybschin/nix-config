@@ -160,7 +160,7 @@ in
 
         * {
             font-family: FontAwesome, "${config.stylix.fonts.monospace.name}";
-            font-size: 14px;
+            font-size: 12px;
         }
 
         button {
@@ -174,7 +174,7 @@ in
 
         #custom-nixos {
             margin: 2px 21px;
-            font-size: 32px;
+            font-size: 20px;
             color: @base04;
         }
 
@@ -220,7 +220,7 @@ in
         #custom-power,
         #custom-monitor,
         #custom-notification {
-            font-size: 22px;
+            font-size: 14px;
         }
       '';
   };
