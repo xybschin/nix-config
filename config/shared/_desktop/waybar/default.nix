@@ -102,8 +102,8 @@ in
           separate-outputs = true;
         };
         tray = {
-          icon-size = 16;
-          spacing = 10;
+          icon-size = 14;
+          spacing = 8;
         };
         "custom/notification" = {
           "tooltip" = true;
@@ -159,8 +159,8 @@ in
         }
 
         * {
-            font-family: FontAwesome, "${config.stylix.fonts.monospace.name}";
-            font-size: 12px;
+            font-family: "${config.stylix.fonts.monospace.name}";
+            font-size: 14px;
         }
 
         button {
@@ -174,7 +174,7 @@ in
 
         #custom-nixos {
             margin: 2px 21px;
-            font-size: 20px;
+            font-size: 24px;
             color: @base04;
         }
 
@@ -220,7 +220,7 @@ in
         #custom-power,
         #custom-monitor,
         #custom-notification {
-            font-size: 14px;
+            font-size: 20px;
         }
       '';
   };
