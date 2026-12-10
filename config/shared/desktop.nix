@@ -77,6 +77,14 @@ in
 
           /* ---------- Floating notifications ---------- */
 
+          /* On the window root, not .notification-background: GTK does not
+             compute a blur region for the cards nested in the list, while
+             Hyprland clips this window-wide region to the cards using the
+             layer rule's ignore_alpha stencil. */
+          .floating-notifications.background {
+            backdrop-filter: blur(30px);
+          }
+
           .floating-notifications.background .notification-row { padding: 0.25rem 1rem; }
 
           .floating-notifications.background .notification-row .notification-background {
@@ -148,6 +156,10 @@ in
             color: @text;
             padding: 1rem;
             border: 1px solid @border;
+            /* GTK4 surfaces advertise ext-background-effect-v1, which makes
+               Hyprland ignore layer-rule blur for them. Request the blur from
+               CSS instead. */
+            backdrop-filter: blur(30px);
           }
 
           .control-center .widget-title {
