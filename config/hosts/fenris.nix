@@ -97,7 +97,7 @@
       "shared.vscode"
     ];
     home.configuration =
-      { config, pkgs, ... }:
+      { config, configRoot, pkgs, ... }:
       {
         my.monitors = {
           profiles = [
@@ -326,6 +326,11 @@
         xdg.configFile."hypr/autostart.user.lua".source = ./_fenris/hyprland-user/autostart.user.lua;
         xdg.configFile."hypr/binds.user.lua".source = ./_fenris/hyprland-user/binds.user.lua;
         xdg.configFile."hypr/rules.user.lua".source = ./_fenris/hyprland-user/rules.user.lua;
+
+        # Herdr rewrites keys.json when a key is rebound in Settings > Keys, so
+        # it has to stay writable: link the repo file instead of the store.
+        xdg.configFile."herdr-app/keys.json".source =
+          config.lib.file.mkOutOfStoreSymlink "${configRoot}/config/hosts/_fenris/herdr-app/keys.json";
       };
   };
 }

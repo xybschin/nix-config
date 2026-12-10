@@ -12,7 +12,7 @@
         enable = true;
 
         # base16Scheme = "${pkgs.base16-schemes}/share/themes/kanagawa-dragon.yaml";
-        base16Scheme = ./_stylix/koda-dark.yaml;
+        base16Scheme = ./_stylix/opencode.yaml;
         polarity = "dark";
         overlays.enable = false;
 
@@ -28,7 +28,6 @@
           light = "WhiteSur";
           dark = "WhiteSur";
         };
-
 
         cursor = {
           name = "macOS";
