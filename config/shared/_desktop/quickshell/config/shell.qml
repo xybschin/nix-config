@@ -17,6 +17,7 @@ ShellRoot {
     Launcher {}
     PowerMenu {}
     MonitorMenu {}
+    BarEars {}
 
     // Empty string means the bar is closed. Otherwise holds the name of the
     // Hyprland monitor the bar is currently open on.

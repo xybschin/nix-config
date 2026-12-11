@@ -46,6 +46,7 @@
         -- Generated from config/_lib/appearance.nix; do not edit.
         return {
           border_radius = ${toString appearance.borderRadius},
+          rounding_power = ${toString appearance.roundingPower},
           gaps_in = ${toString appearance.gapsIn},
           gaps_out = ${toString appearance.gapsOut},
         }
