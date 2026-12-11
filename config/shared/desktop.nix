@@ -58,7 +58,9 @@ in
           @define-color border-hi ${rgba "base02" "0.53"};
           @define-color border-solid #${c.base02};
           @define-color hover ${rgba "base07" "0.07"};
-          @define-color text #${c.base08};
+          /* Koda fg (#b0b0b0), pinned literally: base08 is the red
+             destructive/error slot in koda-dark.yaml, not a text fg. */
+          @define-color text #b0b0b0;
           @define-color bright #${c.base07};
           @define-color muted #${c.base04};
           @define-color accent #${c.base06};

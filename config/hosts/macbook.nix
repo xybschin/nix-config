@@ -35,6 +35,7 @@
       "workmux"
       "aerospace"
       "rex"
+      "rex-rune"
     ];
     home.configuration = { pkgs, ... }: {
       my.coding-agents.agents = [ "opencode" ];
