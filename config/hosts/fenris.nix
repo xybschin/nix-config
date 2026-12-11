@@ -36,6 +36,15 @@
         networkmanager.enable = true;
         hostName = "fenris";
       };
+      # rex-rune binary cache:
+      # https://github.com/shuv1337/rex-rune/blob/master/docs/nix.md#binary-cache-cachix
+      nix.settings = {
+        extra-substituters = [ "https://rex-rune.cachix.org" ];
+        extra-trusted-public-keys = [
+          "rex-rune.cachix.org-1:a4YAUumUdnqntmKL5x1x7tg5v6JQ7Th2S8oBIZlO71E="
+        ];
+      };
+
       programs.nm-applet.enable = true;
       services.openssh.enable = true;
 
@@ -88,6 +97,8 @@
       "workmux"
       "tmux"
       "terminals"
+      "rex"
+      "rex-rune"
       "mangohud"
       "xembsni"
       "vpn-tray"

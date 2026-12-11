@@ -1,18 +1,29 @@
 scheme: "Koda Dark"
 author: "oskarnurm"
+# The chromatic slots (base08/0B/0C/0D/0E) deliberately do not follow
+# upstream koda's monochrome editor mapping (variables/strings/functions
+# all collapsed to fg greys/white). Stylix and friends read those slots
+# semantically -- GTK accent/destructive/success/warning, terminal ANSI
+# colours, herdr red/green/blue/... -- so they carry upstream koda's
+# extra hues instead (danger/success/cyan/highlight/pink, as pinned in
+# config/home/rex-rune.nix). With white/grey there, accent and
+# destructive buttons and text selection rendered white-on-white /
+# grey-on-grey (e.g. in Geary).
+# NB trailing comments on value lines must not contain ": " -- Stylix's
+# pure-Nix YAML parser misparses them into bogus keys.
 base00: "101010" # #101010 Background (bg)
-base01: "272727" # #272727 Selection / Lighter Background (line)
-base02: "474747" # #474747 UI Elements / Secondary (dim)
+base01: "272727" # #272727 Lighter Background (line)
+base02: "474747" # #474747 Selection Background / UI Elements (dim)
 base03: "50585d" # #50585d Comments, Line Numbers (comment)
 base04: "777777" # #777777 Dark Foreground / Muted Operators (keyword/type/operator)
-base05: "ffffff" # #ffffff Main Code / Regular Text (fg)
-base06: "d9ba73" # #d9ba73 Accent Foreground (const/warning)
-base07: "ffffff" # #ffffff High Contrast / Focus (border/emphasis/func/string)
-base08: "b0b0b0" # #b0b0b0 Variables -> Main FG
-base09: "d9ba73" # #d9ba73 Numbers / Constants -> Warm Accent
-base0A: "d9ba73" # #d9ba73 Classes / Types -> Warm Accent
-base0B: "ffffff" # #ffffff Strings -> High Contrast White
-base0C: "777777" # #777777 Regex / Escapes -> Neutral Gray
-base0D: "ffffff" # #ffffff Functions / Methods -> High Contrast White
-base0E: "777777" # #777777 Keywords / Control -> Neutral Gray
-base0F: "ff7676" # #ff7676 Errors / Warnings Only -> Soft Red
+base05: "ffffff" # #ffffff Default Foreground (fg)
+base06: "d9ba73" # #d9ba73 Light Foreground / Accent (const/warning)
+base07: "ffffff" # #ffffff Light Background / High Contrast (emphasis)
+base08: "ff7676" # #ff7676 Red - variables/diff-deleted (Stylix destructive/error)
+base09: "d9ba73" # #d9ba73 Numbers / Constants -> Warm Accent (orange)
+base0A: "d9ba73" # #d9ba73 Classes / Types -> Warm Accent (yellow)
+base0B: "86cd82" # #86cd82 Green - strings (Stylix success, koda success)
+base0C: "5abfb5" # #5abfb5 Cyan - regex/escapes (terminal cyan, koda cyan)
+base0D: "458ee6" # #458ee6 Blue - functions (Stylix accent, koda highlight)
+base0E: "f2a4db" # #f2a4db Pink/mauve - keywords (Stylix warning/purple, koda pink)
+base0F: "ff7676" # #ff7676 Errors / Warnings Only -> Soft Red (danger)

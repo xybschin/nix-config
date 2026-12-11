@@ -12,9 +12,9 @@ DURATION_MS=$(echo "$input" | jq -r '.cost.total_duration_ms // 0')
 PCT=$(echo "$input" | jq -r '.context_window.used_percentage // 0' | cut -d. -f1)
 
 AMBER=$'\033[38;2;217;186;115m' # base09/0A/06 d9ba73 - accent
-GRAY=$'\033[38;2;119;119;119m'  # base04/0C/0E 777777 - neutral
+GRAY=$'\033[38;2;119;119;119m'  # base04 777777 - neutral
 MUTED=$'\033[38;2;80;88;93m'    # base03 50585d - muted/comment
-WHITE=$'\033[38;2;255;255;255m' # base05/07/0B/0D ffffff - focus/emphasis
+WHITE=$'\033[38;2;255;255;255m' # base05/07 ffffff - focus/emphasis
 RED=$'\033[38;2;255;118;118m'   # base0F ff7676 - danger
 BOLD=$'\033[1m'
 RESET=$'\033[0m'
