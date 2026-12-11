@@ -1,0 +1,21 @@
+system: "base16"
+name: "opencode opencode (dark)"
+author: "converted from opencode"
+variant: "dark"
+palette:
+  base00: "101012" # #101010
+  base01: "202023" # #202023
+  base02: "2c2c30" # #2c2c30
+  base03: "62626a" # #62626a
+  base04: "9d9c9d" # #9d9c9d
+  base05: "d8d6d0" # #d8d6d0
+  base06: "e3e1db" # #e3e1db
+  base07: "eeece6" # #eeece6
+  base08: "d0726a" # #d0726a
+  base09: "e8843a" # #e8843a
+  base0A: "c8b86a" # #c8b86a
+  base0B: "9aa890" # #9aa890
+  base0C: "80b8b4" # #80b8b4
+  base0D: "8a9ab0" # #8a9ab0
+  base0E: "b0a0b8" # #b0a0b8
+  base0F: "4a4a50" # #4a4a50

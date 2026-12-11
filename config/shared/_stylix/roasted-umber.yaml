@@ -1,0 +1,21 @@
+system: "base16"
+name: "Roasted Umber"
+author: "converted from rex"
+variant: "dark"
+palette:
+  base00: "16110d" # #16110d
+  base01: "241c15" # #241c15
+  base02: "3e3225" # #3e3225
+  base03: "6d5e50" # #6d5e50
+  base04: "bfae9d" # #bfae9d
+  base05: "d9c8b8" # #d9c8b8
+  base06: "efe3d5" # #efe3d5
+  base07: "efe3d5" # #efe3d5
+  base08: "cf6f52" # #cf6f52
+  base09: "e4bb7d" # #e4bb7d
+  base0A: "d3a35f" # #d3a35f
+  base0B: "96a86a" # #96a86a
+  base0C: "8fac93" # #8fac93
+  base0D: "8c95a8" # #8c95a8
+  base0E: "b58a92" # #b58a92
+  base0F: "df8a6e" # #df8a6e

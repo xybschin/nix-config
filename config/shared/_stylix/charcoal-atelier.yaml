@@ -1,0 +1,21 @@
+system: "base16"
+name: "Charcoal Atelier"
+author: "converted from rex"
+variant: "dark"
+palette:
+  base00: "161616" # #161616
+  base01: "222222" # #222222
+  base02: "3a3835" # #3a3835
+  base03: "5f5c58" # #5f5c58
+  base04: "b5b1ab" # #b5b1ab
+  base05: "d6d2cc" # #d6d2cc
+  base06: "efece7" # #efece7
+  base07: "efece7" # #efece7
+  base08: "d96a4d" # #d96a4d
+  base09: "e0c493" # #e0c493
+  base0A: "cfae7a" # #cfae7a
+  base0B: "9aab84" # #9aab84
+  base0C: "8fafa8" # #8fafa8
+  base0D: "8aa0b4" # #8aa0b4
+  base0E: "b193a8" # #b193a8
+  base0F: "e8886e" # #e8886e

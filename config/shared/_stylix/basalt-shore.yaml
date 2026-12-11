@@ -1,0 +1,21 @@
+system: "base16"
+name: "Basalt Shore"
+author: "converted from rex"
+variant: "dark"
+palette:
+  base00: "14181a" # #14181a
+  base01: "1f2527" # #1f2527
+  base02: "23393c" # #23393c
+  base03: "576466" # #576466
+  base04: "a9b7b7" # #a9b7b7
+  base05: "c8d3d3" # #c8d3d3
+  base06: "e5eded" # #e5eded
+  base07: "e5eded" # #e5eded
+  base08: "dd7a72" # #dd7a72
+  base09: "e3c78e" # #e3c78e
+  base0A: "d2b071" # #d2b071
+  base0B: "7cbfa0" # #7cbfa0
+  base0C: "66c2b5" # #66c2b5
+  base0D: "729fc0" # #729fc0
+  base0E: "a68fc0" # #a68fc0
+  base0F: "ea948d" # #ea948d
