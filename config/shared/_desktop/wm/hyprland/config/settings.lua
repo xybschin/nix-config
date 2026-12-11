@@ -3,8 +3,8 @@ local A = require("appearance")
 
 hl.config({
 	general = {
-		gaps_in = 3,
-		gaps_out = 6,
+		gaps_in = A.gaps_in,
+		gaps_out = A.gaps_out,
 		border_size = 1,
 		col = {
 			active_border = C.base02,
