@@ -69,14 +69,17 @@ in
           @define-color border ${rgba "base01" "0.53"};
           @define-color border-hi ${rgba "base02" "0.53"};
           @define-color border-solid #${c.base02};
-          @define-color hover ${rgba "base07" "0.07"};
+          /* Slots follow the Waybar/Quickshell semantic mapping:
+             base05 = fg and ~7% highlight wash, base0A = accent,
+             base08 = destructive/error (not every scheme's base0F). */
+          @define-color hover ${rgba "base05" "0.07"};
           /* Koda fg (#b0b0b0), pinned literally: base08 is the red
              destructive/error slot in koda-dark.yaml, not a text fg. */
           @define-color text #b0b0b0;
-          @define-color bright #${c.base07};
+          @define-color bright #${c.base05};
           @define-color muted #${c.base04};
-          @define-color accent #${c.base06};
-          @define-color critical #${c.base0F};
+          @define-color accent #${c.base0A};
+          @define-color critical #${c.base08};
           @define-color base #${c.base00};
           @define-color slider #${c.base01};
           @define-color bg-solid #${c.base00};
