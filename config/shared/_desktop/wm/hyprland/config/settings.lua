@@ -1,4 +1,5 @@
 local C = require("colors")
+local A = require("appearance")
 
 hl.config({
 	general = {
@@ -14,12 +15,12 @@ hl.config({
 		layout = "dwindle",
 	},
 	decoration = {
-		rounding = 8,
+		rounding = A.border_radius,
 		rounding_power = 4.0,
 		active_opacity = 1.0,
 		inactive_opacity = 1.0,
 		dim_inactive = true,
-		dim_strength = 0.3,
+		dim_strength = 0.2,
 		dim_special = 0.6,
 		blur = {
 			enabled = true,
