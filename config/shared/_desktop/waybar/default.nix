@@ -149,10 +149,6 @@ in
         @define-color base0E      #${c.base0E};
         @define-color base0F      #${c.base0F};
 
-        window#waybar {
-            border: 1px solid @base01;
-        }
-
         window#waybar, tooltip {
             background: @base00Alpha;
             color: @base05;
