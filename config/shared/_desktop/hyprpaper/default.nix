@@ -1,6 +1,11 @@
-{ config, configRoot, lib, ... }:
+{
+  config,
+  configRoot,
+  lib,
+  ...
+}:
 let
-  wallpapersDir = "${configRoot}/config/shared/_desktop/hyprpaper/wallpapers/single";
+  wallpapersDir = "${configRoot}/config/shared/_desktop/hyprpaper/wallpapers";
 in
 {
   services.hyprpaper.enable = true;
