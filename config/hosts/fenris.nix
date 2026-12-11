@@ -270,7 +270,7 @@
         services.lfbw = {
           enable = true;
           settings = {
-            background = "file=${./_fenris/webcam-backgrounds/fireplace.mp4}";
+            background = "file=${./_fenris/webcam-backgrounds/1.mp4}";
             fps = 25;
             threshold = 75;
           };

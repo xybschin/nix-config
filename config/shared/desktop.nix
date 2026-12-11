@@ -31,6 +31,11 @@ in
 
       home.packages = with pkgs; [
         nautilus
+        # Provides the org.gnome.Settings D-Bus service that Nautilus's
+        # Trash/File History/Search "Settings" actions activate. Without
+        # it they fail with ServiceUnknown ("The name is not activatable")
+        # on this non-GNOME (Hyprland) session.
+        gnome-control-center
         feh
         zathura
       ];
