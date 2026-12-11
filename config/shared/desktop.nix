@@ -16,6 +16,13 @@ in
     let
       c = config.lib.stylix.colors;
       rgba = base: a: "rgba(${c."${base}-rgb-r"}, ${c."${base}-rgb-g"}, ${c."${base}-rgb-b"}, ${a})";
+      # Same single source Hyprland (appearance.lua) and QuickShell
+      # (koda/theme.json) consume; swaync's radii and outer gaps are
+      # derived, not pinned. Outer = Hyprland gaps_out, inner = gaps_in.
+      appearance = import ../_lib/appearance.nix;
+      radius = toString appearance.borderRadius;
+      gapIn = toString appearance.gapsIn;
+      gapOut = toString appearance.gapsOut;
     in
     {
       imports = [
@@ -92,10 +99,12 @@ in
             backdrop-filter: blur(30px);
           }
 
-          .floating-notifications.background .notification-row { padding: 0.25rem 1rem; }
+          /* Outer (horizontal, to the screen edge) = gaps_out;
+             inner (vertical, between stacked cards) = gaps_in. */
+          .floating-notifications.background .notification-row { padding: ${gapIn}px ${gapOut}px; }
 
           .floating-notifications.background .notification-row .notification-background {
-            border-radius: 3px;
+            border-radius: ${radius}px;
             background-color: @bg;
             color: @text;
             border: none;
@@ -103,7 +112,7 @@ in
 
           .floating-notifications.background .notification-row .notification-background .notification {
             padding: 0.5rem;
-            border-radius: 3px;
+            border-radius: ${radius}px;
             border: 1px solid @border-hi;
           }
 
@@ -127,7 +136,7 @@ in
           }
 
           .notification-action {
-            border-radius: 3px;
+            border-radius: ${radius}px;
             color: @muted;
             background-color: @base;
             border: 1px solid @hover;
@@ -140,7 +149,7 @@ in
           .floating-notifications.background .notification-row .notification-background .close-button {
             margin: 0.5rem;
             padding: 0.25rem;
-            border-radius: 3px;
+            border-radius: ${radius}px;
             color: @base;
             background-color: @critical;
           }
@@ -157,8 +166,8 @@ in
           /* ---------- Control center ---------- */
 
           .control-center {
-            border-radius: 3px;
-            margin: 1rem;
+            border-radius: ${radius}px;
+            margin: ${gapOut}px;
             background-color: @bg;
             color: @text;
             padding: 1rem;
@@ -175,7 +184,7 @@ in
           }
 
           .control-center .widget-title button {
-            border-radius: 3px;
+            border-radius: ${radius}px;
             color: @text;
             background-color: @surface;
             border: 1px solid @border-hi;
@@ -190,7 +199,7 @@ in
           .control-center .widget-title button:active { background-color: @border-solid; }
 
           .control-center .notification-row .notification-background {
-            border-radius: 3px;
+            border-radius: ${radius}px;
             margin: 0.5rem 0;
             background-color: @surface-solid;
             color: @text;
@@ -199,7 +208,7 @@ in
 
           .control-center .notification-row .notification-background .notification {
             padding: 0.5rem;
-            border-radius: 3px;
+            border-radius: ${radius}px;
             border: 1px solid @border-hi;
           }
 
@@ -227,7 +236,7 @@ in
           }
 
           .control-center .notification-row .notification-background .notification > *:last-child > * .notification-action {
-            border-radius: 3px;
+            border-radius: ${radius}px;
             color: @text;
             background-color: @bg-solid;
             border: 1px solid @border-hi;
@@ -245,7 +254,7 @@ in
           .control-center .notification-row .notification-background .close-button {
             margin: 0.5rem;
             padding: 0.25rem;
-            border-radius: 3px;
+            border-radius: ${radius}px;
             color: @base;
             background-color: @critical;
           }
@@ -264,7 +273,7 @@ in
           progressbar,
           progress,
           trough {
-            border-radius: 3px;
+            border-radius: ${radius}px;
           }
 
           .notification.critical progress { background-color: @critical; }
@@ -282,18 +291,18 @@ in
 
           .control-center-dnd {
             margin: 1rem 0;
-            border-radius: 3px;
+            border-radius: ${radius}px;
           }
 
           .control-center-dnd slider {
             background: @slider;
-            border-radius: 3px;
+            border-radius: ${radius}px;
           }
 
           .widget-dnd { color: @muted; }
 
           .widget-dnd > switch {
-            border-radius: 3px;
+            border-radius: ${radius}px;
             background: @surface;
             border: 1px solid @border-hi;
           }
@@ -302,7 +311,7 @@ in
 
           .widget-dnd > switch slider {
             background: @muted;
-            border-radius: 3px;
+            border-radius: ${radius}px;
             margin: 0.25rem;
           }
 
