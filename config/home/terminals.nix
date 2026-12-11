@@ -513,8 +513,8 @@
 
       # The shipped Terminals layout hardcodes Graphite colors, which take
       # precedence over the selected theme. Keep its layout but use theme
-      # tokens; the tabs bar is likewise a clone (_stylix-terminals-bar)
-      # whose palette comes from theme tokens instead of Graphite hex.
+      # tokens; the tabs bar is a clone (_stylix-terminals-bar) whose
+      # palette mirrors sheet-tabs' colors in the default layout.
       herdrTerminalsLayout = {
         id = "root";
         type = "column";
