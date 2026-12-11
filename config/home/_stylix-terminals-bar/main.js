@@ -9,15 +9,15 @@ import { View, div, svg, image } from "gpui-kit";
 import { h_flex } from "gpui-base";
 import { spaces, panes, run, theme, home, openOverlay, window as win } from "herdr";
 
-// The shown tab stands out (surface colour plus an edge); a hovered one
-// only hints, so the two never look alike. Tokens mirror sheet-tabs:
-// active tab on `background`, inactive text `muted`, hovers on `hover`.
+// Tokens mirror sheet-tabs: active tab on `background` with no edge,
+// inactive text `muted`, hovers on `hover`. The shown tab stands out;
+// a hovered one only hints, so the two never look alike.
 const palette = (t) => ({
   tray: t.chrome,
   tab: t.background,
-  tabEdge: t.border_focus,
+  tabEdge: t.background,
   hover: t.hover,
-  edge: t.border_focus,
+  edge: t.hover,
   chip: t.raised,
   text: t.foreground,
   dim: t.muted,
