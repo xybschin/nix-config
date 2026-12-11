@@ -14,6 +14,8 @@ let
 
   theme = {
     radius = appearance.borderRadius;
+    roundingPower = appearance.roundingPower;
+    gapsOut = appearance.gapsOut;
     colors = {
       bg = argb c.base00 "B5";
       border = argb c.base03 "88";

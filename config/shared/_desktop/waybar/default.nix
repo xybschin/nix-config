@@ -150,13 +150,10 @@ in
         @define-color base0F      #${c.base0F};
 
         window#waybar, tooltip {
-            background: @base00Alpha;
+            background: @base00;
             color: @base05;
         }
 
-        /* adw-gtk3 floats menus with margin+padding (4px/6px), which is
-           dead space between a tray menu and its submenu: crossing it
-           dismisses the submenu before you can reach it. */
         menu, .menu, .context-menu {
             margin: 0;
             padding: 0;
@@ -201,7 +198,7 @@ in
             color: @base04;
             background: @base00;
             border: 1px solid @base05Alpha;
-            border-radius: 3px;
+            border-radius: 6px;
             padding: 0 10px;
             margin: 6px 2px 6px 0px;
         }
