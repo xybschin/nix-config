@@ -10,6 +10,7 @@
     }:
     let
       hyprDir = "${configRoot}/config/shared/_desktop/wm/hyprland/config";
+      appearance = import ../_lib/appearance.nix;
     in
     {
       imports = [
@@ -40,6 +41,13 @@
       xdg.configFile."hypr/rules.lua".source = config.lib.file.mkOutOfStoreSymlink "${hyprDir}/rules.lua";
       xdg.configFile."hypr/alttab.lua".source =
         config.lib.file.mkOutOfStoreSymlink "${hyprDir}/alttab.lua";
+
+      xdg.configFile."hypr/appearance.lua".text = ''
+        -- Generated from config/_lib/appearance.nix; do not edit.
+        return {
+          border_radius = ${toString appearance.borderRadius},
+        }
+      '';
 
       xdg.configFile."hypr/colors.lua".text =
         let

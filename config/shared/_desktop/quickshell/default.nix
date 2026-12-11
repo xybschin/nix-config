@@ -9,17 +9,18 @@ let
   quickshellDir = "${configRoot}/config/shared/_desktop/quickshell/config";
 
   c = config.lib.stylix.colors;
-  # QML reads colours as #AARRGGBB.
   argb = hex: alpha: "#${alpha}${hex}";
+  appearance = import ../../../_lib/appearance.nix;
 
   theme = {
+    radius = appearance.borderRadius;
     colors = {
       bg = argb c.base00 "B5";
-      border = argb c.base01 "88";
-      fg = argb c.base08 "FF";
+      border = argb c.base03 "88";
+      fg = argb c.base06 "FF";
       fgDim = argb c.base04 "FF";
       highlight = argb c.base05 "11";
-      accent = argb c.base06 "FF";
+      accent = argb c.base0A "FF";
     };
     font = {
       family = config.stylix.fonts.monospace.name;
