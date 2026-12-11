@@ -19,7 +19,7 @@ hl.bind(mainMod .. " + SHIFT + r", hl.dsp.exec_cmd("hyprshot -m region"))
 hl.bind(mainMod .. " + SHIFT + p", hl.dsp.exec_cmd("hyprpicker --autocopy"))
 
 -- Application shortcuts
-hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd("herdr"))
+hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd("herdr-app"))
 hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd("qs ipc call launcher toggle"))
 hl.bind(mainMod .. " + r", hl.dsp.exec_cmd("qs ipc call launcher toggle"))
 hl.bind(mainMod .. " + e", hl.dsp.exec_cmd("nautilus"))
