@@ -56,6 +56,8 @@ in
           control-center-layer = "top";
           layer-shell = true;
           cssPriority = "application";
+          # No primary-image/icon slot in notifications (see style).
+          "image-visibility" = "never";
           notification-2fa-action = true;
           notification-inline-replies = false;
           notification-body-image-height = 100;
@@ -66,7 +68,10 @@ in
         style = lib.mkAfter ''
           @define-color bg ${rgba "base00" "0.67"};
           @define-color surface ${rgba "base01" "0.53"};
-          @define-color border ${rgba "base01" "0.53"};
+          /* Outer surfaces use Hyprland's active border (1px solid
+             base02, settings.lua col.active_border); nested elements
+             keep the softer border-hi. */
+          @define-color border #${c.base02};
           @define-color border-hi ${rgba "base02" "0.53"};
           @define-color border-solid #${c.base02};
           /* Slots follow the Waybar/Quickshell semantic mapping:
@@ -116,7 +121,7 @@ in
           .floating-notifications.background .notification-row .notification-background .notification {
             padding: 0.5rem;
             border-radius: ${radius}px;
-            border: 1px solid @border-hi;
+            border: 1px solid @border;
           }
 
           .floating-notifications.background .notification-row .notification-background .notification.critical {
@@ -318,13 +323,25 @@ in
             margin: 0.25rem;
           }
 
-          .notification .notification-content .image,
-          .notification .notification-content .app-icon {
-            -gtk-icon-size: 1.5rem;
-            margin: 0.5rem 0 4rem 0.5rem;
-            min-width: 1.5rem;
-            min-height: 1.5rem;
+          /* App icons removed: themed/app icons have inconsistent
+             internal padding (padded symbolic glyphs vs full-bleed
+             app icons), so they never line up with the summary text.
+             The primary-image slot is hidden by image-visibility=never
+             in settings; this hides the badge shown when both a body
+             image and an app icon are present. Selector mirrors
+             swaync's default stylesheet chain so it wins on
+             specificity; bare .app-icon covers widgets without a
+             .notification-default-action wrapper. No display:none:
+             unsupported property makes this parser drop the block. */
+          .app-icon,
+          .notification-row .notification-background .notification .notification-default-action .notification-content .app-icon {
+            opacity: 0;
+            -gtk-icon-size: 1px;
+            min-width: 0;
+            min-height: 0;
+            margin: 0;
           }
+
         '';
       };
 
