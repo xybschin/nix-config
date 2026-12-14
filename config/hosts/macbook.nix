@@ -32,7 +32,6 @@
       "1password"
       "coding-agents"
       "devenv"
-      "workmux"
       "aerospace"
       "rex"
     ];

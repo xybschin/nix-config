@@ -501,8 +501,7 @@
         "sops-nix": "sops-nix",
         "stylix": "stylix",
         "vscode-server": "vscode-server",
-        "waybar-audio-control": "waybar-audio-control",
-        "workmux": "workmux"
+        "waybar-audio-control": "waybar-audio-control"
       }
     },
     "sops-nix": {
@@ -687,26 +686,6 @@
       "original": {
         "owner": "xybschin",
         "repo": "waybar-audio-control",
-        "type": "github"
-      }
-    },
-    "workmux": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795723046,
-        "narHash": "sha256-LsYoCFcw5swN2hpLlAlvqWK8FnrY8XX65Z3ULdavMaU=",
-        "owner": "raine",
-        "repo": "workmux",
-        "rev": "ac4cb781ea6e4fa47233f52664f6a84c0522e5d9",
-        "type": "github"
-      },
-      "original": {
-        "owner": "raine",
-        "repo": "workmux",
         "type": "github"
       }
     }

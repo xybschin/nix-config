@@ -67,7 +67,6 @@
       "1password"
       "coding-agents"
       "devenv"
-      "workmux"
       "tmux"
       "dotnet"
     ];
