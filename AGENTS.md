@@ -45,7 +45,7 @@ lists the feature by name → `outputs.nix` maps names to modules →
   relative imports: `config.my.features.home."shared.stylix"`.
 
 - Features receive `inputs`, `configRoot`, and `hostUser` as module args
-  (`isWsl` on home modules) — declared in `config/outputs.nix`.
+  (`isWsl` and `gamingWorkspace` on home modules) — declared in `config/outputs.nix`.
 
 - `shared/` features use dotted names, quoted:
   `"shared.desktop"`, `"shared.desktop.wm.hyprland"`.

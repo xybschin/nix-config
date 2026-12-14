@@ -1,12 +1,12 @@
 {
   config,
+  gamingWorkspace,
   lib,
   pkgs,
   ...
 }:
 let
   qs = lib.getExe' pkgs.quickshell "qs";
-  gamingWorkspace = config.my.monitors.gamingWorkspace;
 in
 {
   home.packages = with pkgs; [
@@ -45,15 +45,8 @@ in
           format = "{icon}";
           all-outputs = true;
           warp-on-scroll = false;
-          persistent-workspaces = {
-            "1" = [ ];
-            "2" = [ ];
-            "3" = [ ];
-          }
-          // lib.optionalAttrs (gamingWorkspace != null) { "${toString gamingWorkspace}" = [ ]; };
-          format-icons = lib.optionalAttrs (gamingWorkspace != null) {
-            "${toString gamingWorkspace}" = "󰸳";
-          };
+          persistent-workspaces."${toString gamingWorkspace}" = [ ];
+          format-icons."${toString gamingWorkspace}" = "󰸳";
         };
         clock = {
           format = "{:%Y-%m-%d %H:%M}";
@@ -107,7 +100,7 @@ in
         };
         tray = {
           icon-size = 16;
-          spacing = 10;
+          spacing = 8;
         };
         "custom/notification" = {
           "tooltip" = true;
@@ -153,18 +146,19 @@ in
         @define-color base0E      #${c.base0E};
         @define-color base0F      #${c.base0F};
 
-        window#waybar {
-            border: 1px solid @base01;
-        }
-
         window#waybar, tooltip {
-            background: @base00Alpha;
+            background: @base00;
             color: @base05;
         }
 
+        menu, .menu, .context-menu {
+            margin: 0;
+            padding: 0;
+        }
+
         * {
-            font-family: FontAwesome, "Iosevka Nerd Font Mono";
-            font-size: 10pt;
+            font-family: "${config.stylix.fonts.monospace.name}";
+            font-size: 14px;
         }
 
         button {
@@ -178,8 +172,8 @@ in
 
         #custom-nixos {
             margin: 2px 21px;
-            font-size: 30px;
-            color: @base03;
+            font-size: 24px;
+            color: @base04;
         }
 
         #window {
@@ -201,7 +195,7 @@ in
             color: @base04;
             background: @base00;
             border: 1px solid @base05Alpha;
-            border-radius: 3px;
+            border-radius: 6px;
             padding: 0 10px;
             margin: 6px 2px 6px 0px;
         }

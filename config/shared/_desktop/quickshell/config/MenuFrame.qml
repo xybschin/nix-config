@@ -3,7 +3,7 @@ import QtQuick
 // The bordered, translucent box every menu sits in.
 Rectangle {
     color: Theme.bg
-    radius: Theme.radius
+    radius: Theme.radiusLg
     border.width: 1
     border.color: Theme.border
 

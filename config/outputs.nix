@@ -16,6 +16,7 @@ let
       configRoot = config.my.configRoot;
       hostUser = host.username;
       isWsl = host.isWsl;
+      gamingWorkspace = 10;
     };
     modules = [
       {

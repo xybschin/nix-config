@@ -1,0 +1,54 @@
+diff --git a/src/providers/netbird/mod.rs b/src/providers/netbird/mod.rs
+index aca65c5..20711fe 100644
+--- a/src/providers/netbird/mod.rs
++++ b/src/providers/netbird/mod.rs
+@@ -58,7 +58,7 @@ fn needs_login_text(text: &str) -> bool {
+ // ---------- usługa ----------
+ 
+ fn list_units() -> Vec<(String, String)> {
+-    let out = run(&["systemctl", "list-units", "--all", "--plain", "--no-legend", "netbird.service", "netbird@*.service"], 30);
++    let out = run(&["systemctl", "list-units", "--all", "--plain", "--no-legend", "netbird.service", "netbird@*.service", "netbird-*.service"], 30);
+     out.stdout
+         .lines()
+         .filter_map(|l| {
+@@ -69,7 +69,7 @@ fn list_units() -> Vec<(String, String)> {
+ }
+ 
+ fn list_unit_files() -> Vec<(String, String)> {
+-    let out = run(&["systemctl", "list-unit-files", "--plain", "--no-legend", "netbird.service", "netbird@*.service"], 30);
++    let out = run(&["systemctl", "list-unit-files", "--plain", "--no-legend", "netbird.service", "netbird@*.service", "netbird-*.service"], 30);
+     out.stdout
+         .lines()
+         .filter_map(|l| {
+@@ -171,7 +171,9 @@ impl NetBird {
+ 
+     /// Interfejs WireGuard demona: instancja netbird@<iface>, domyślnie wt0.
+     pub fn interfaces(&self) -> Vec<String> {
+-        let iface = self.unit.strip_prefix("netbird@").and_then(|r| r.strip_suffix(".service")).unwrap_or("wt0");
++        let iface = self.unit.strip_prefix("netbird@").and_then(|r| r.strip_suffix(".service"))
++            .or_else(|| self.unit.strip_prefix("netbird-").and_then(|r| r.strip_suffix(".service")))
++            .unwrap_or("wt0");
+         vec![iface.into()]
+     }
+ 
+diff --git a/src/providers/netbird/parse.rs b/src/providers/netbird/parse.rs
+index c0b1f0d..8fb16d5 100644
+--- a/src/providers/netbird/parse.rs
++++ b/src/providers/netbird/parse.rs
+@@ -29,11 +29,14 @@ pub fn clean(text: &str) -> String {
+ }
+ 
+ pub fn daemon_addr(unit: &str) -> String {
++    if let Some(env) = std::env::var("NB_DAEMON_ADDR").ok().filter(|e| !e.is_empty()) {
++        return env;
++    }
+     if let Some(iface) = unit.strip_prefix("netbird@").and_then(|r| r.strip_suffix(".service")) {
+         return format!("unix:///var/run/netbird/{iface}.sock");
+     }
+-    if let Some(env) = std::env::var("NB_DAEMON_ADDR").ok().filter(|e| !e.is_empty()) {
+-        return env;
++    if let Some(name) = unit.strip_prefix("netbird-").and_then(|r| r.strip_suffix(".service")) {
++        return format!("unix:///var/run/netbird-{name}/sock");
+     }
+     if Path::new("/var/run/netbird.sock").exists() {
+         return "unix:///var/run/netbird.sock".into();

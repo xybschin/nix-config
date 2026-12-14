@@ -16,6 +16,13 @@ in
     let
       c = config.lib.stylix.colors;
       rgba = base: a: "rgba(${c."${base}-rgb-r"}, ${c."${base}-rgb-g"}, ${c."${base}-rgb-b"}, ${a})";
+      # Same single source Hyprland (appearance.lua) and QuickShell
+      # (koda/theme.json) consume; swaync's radii and outer gaps are
+      # derived, not pinned. Outer = Hyprland gaps_out, inner = gaps_in.
+      appearance = import ../_lib/appearance.nix;
+      radius = toString appearance.borderRadius;
+      gapIn = toString appearance.gapsIn;
+      gapOut = toString appearance.gapsOut;
     in
     {
       imports = [
@@ -31,6 +38,11 @@ in
 
       home.packages = with pkgs; [
         nautilus
+        # Provides the org.gnome.Settings D-Bus service that Nautilus's
+        # Trash/File History/Search "Settings" actions activate. Without
+        # it they fail with ServiceUnknown ("The name is not activatable")
+        # on this non-GNOME (Hyprland) session.
+        gnome-control-center
         feh
         zathura
       ];
@@ -44,6 +56,8 @@ in
           control-center-layer = "top";
           layer-shell = true;
           cssPriority = "application";
+          # No primary-image/icon slot in notifications (see style).
+          "image-visibility" = "never";
           notification-2fa-action = true;
           notification-inline-replies = false;
           notification-body-image-height = 100;
@@ -54,15 +68,23 @@ in
         style = lib.mkAfter ''
           @define-color bg ${rgba "base00" "0.67"};
           @define-color surface ${rgba "base01" "0.53"};
-          @define-color border ${rgba "base01" "0.53"};
+          /* Outer surfaces use Hyprland's active border (1px solid
+             base02, settings.lua col.active_border); nested elements
+             keep the softer border-hi. */
+          @define-color border #${c.base02};
           @define-color border-hi ${rgba "base02" "0.53"};
           @define-color border-solid #${c.base02};
-          @define-color hover ${rgba "base07" "0.07"};
-          @define-color text #${c.base08};
-          @define-color bright #${c.base07};
+          /* Slots follow the Waybar/Quickshell semantic mapping:
+             base05 = fg and ~7% highlight wash, base0A = accent,
+             base08 = destructive/error (not every scheme's base0F). */
+          @define-color hover ${rgba "base05" "0.07"};
+          /* Koda fg (#b0b0b0), pinned literally: base08 is the red
+             destructive/error slot in koda-dark.yaml, not a text fg. */
+          @define-color text #b0b0b0;
+          @define-color bright #${c.base05};
           @define-color muted #${c.base04};
-          @define-color accent #${c.base06};
-          @define-color critical #${c.base0F};
+          @define-color accent #${c.base0A};
+          @define-color critical #${c.base08};
           @define-color base #${c.base00};
           @define-color slider #${c.base01};
           @define-color bg-solid #${c.base00};
@@ -77,10 +99,20 @@ in
 
           /* ---------- Floating notifications ---------- */
 
-          .floating-notifications.background .notification-row { padding: 0.25rem 1rem; }
+          /* On the window root, not .notification-background: GTK does not
+             compute a blur region for the cards nested in the list, while
+             Hyprland clips this window-wide region to the cards using the
+             layer rule's ignore_alpha stencil. */
+          .floating-notifications.background {
+            backdrop-filter: blur(30px);
+          }
+
+          /* Outer (horizontal, to the screen edge) = gaps_out;
+             inner (vertical, between stacked cards) = gaps_in. */
+          .floating-notifications.background .notification-row { padding: ${gapIn}px ${gapOut}px; }
 
           .floating-notifications.background .notification-row .notification-background {
-            border-radius: 3px;
+            border-radius: ${radius}px;
             background-color: @bg;
             color: @text;
             border: none;
@@ -88,8 +120,8 @@ in
 
           .floating-notifications.background .notification-row .notification-background .notification {
             padding: 0.5rem;
-            border-radius: 3px;
-            border: 1px solid @border-hi;
+            border-radius: ${radius}px;
+            border: 1px solid @border;
           }
 
           .floating-notifications.background .notification-row .notification-background .notification.critical {
@@ -112,7 +144,7 @@ in
           }
 
           .notification-action {
-            border-radius: 3px;
+            border-radius: ${radius}px;
             color: @muted;
             background-color: @base;
             border: 1px solid @hover;
@@ -125,7 +157,7 @@ in
           .floating-notifications.background .notification-row .notification-background .close-button {
             margin: 0.5rem;
             padding: 0.25rem;
-            border-radius: 3px;
+            border-radius: ${radius}px;
             color: @base;
             background-color: @critical;
           }
@@ -142,12 +174,16 @@ in
           /* ---------- Control center ---------- */
 
           .control-center {
-            border-radius: 3px;
-            margin: 1rem;
+            border-radius: ${radius}px;
+            margin: ${gapOut}px;
             background-color: @bg;
             color: @text;
             padding: 1rem;
             border: 1px solid @border;
+            /* GTK4 surfaces advertise ext-background-effect-v1, which makes
+               Hyprland ignore layer-rule blur for them. Request the blur from
+               CSS instead. */
+            backdrop-filter: blur(30px);
           }
 
           .control-center .widget-title {
@@ -156,7 +192,7 @@ in
           }
 
           .control-center .widget-title button {
-            border-radius: 3px;
+            border-radius: ${radius}px;
             color: @text;
             background-color: @surface;
             border: 1px solid @border-hi;
@@ -171,7 +207,7 @@ in
           .control-center .widget-title button:active { background-color: @border-solid; }
 
           .control-center .notification-row .notification-background {
-            border-radius: 3px;
+            border-radius: ${radius}px;
             margin: 0.5rem 0;
             background-color: @surface-solid;
             color: @text;
@@ -180,7 +216,7 @@ in
 
           .control-center .notification-row .notification-background .notification {
             padding: 0.5rem;
-            border-radius: 3px;
+            border-radius: ${radius}px;
             border: 1px solid @border-hi;
           }
 
@@ -208,7 +244,7 @@ in
           }
 
           .control-center .notification-row .notification-background .notification > *:last-child > * .notification-action {
-            border-radius: 3px;
+            border-radius: ${radius}px;
             color: @text;
             background-color: @bg-solid;
             border: 1px solid @border-hi;
@@ -226,7 +262,7 @@ in
           .control-center .notification-row .notification-background .close-button {
             margin: 0.5rem;
             padding: 0.25rem;
-            border-radius: 3px;
+            border-radius: ${radius}px;
             color: @base;
             background-color: @critical;
           }
@@ -245,7 +281,7 @@ in
           progressbar,
           progress,
           trough {
-            border-radius: 3px;
+            border-radius: ${radius}px;
           }
 
           .notification.critical progress { background-color: @critical; }
@@ -263,18 +299,18 @@ in
 
           .control-center-dnd {
             margin: 1rem 0;
-            border-radius: 3px;
+            border-radius: ${radius}px;
           }
 
           .control-center-dnd slider {
             background: @slider;
-            border-radius: 3px;
+            border-radius: ${radius}px;
           }
 
           .widget-dnd { color: @muted; }
 
           .widget-dnd > switch {
-            border-radius: 3px;
+            border-radius: ${radius}px;
             background: @surface;
             border: 1px solid @border-hi;
           }
@@ -283,17 +319,29 @@ in
 
           .widget-dnd > switch slider {
             background: @muted;
-            border-radius: 3px;
+            border-radius: ${radius}px;
             margin: 0.25rem;
           }
 
-          .notification .notification-content .image,
-          .notification .notification-content .app-icon {
-            -gtk-icon-size: 1.5rem;
-            margin: 0.5rem 0 4rem 0.5rem;
-            min-width: 1.5rem;
-            min-height: 1.5rem;
+          /* App icons removed: themed/app icons have inconsistent
+             internal padding (padded symbolic glyphs vs full-bleed
+             app icons), so they never line up with the summary text.
+             The primary-image slot is hidden by image-visibility=never
+             in settings; this hides the badge shown when both a body
+             image and an app icon are present. Selector mirrors
+             swaync's default stylesheet chain so it wins on
+             specificity; bare .app-icon covers widgets without a
+             .notification-default-action wrapper. No display:none:
+             unsupported property makes this parser drop the block. */
+          .app-icon,
+          .notification-row .notification-background .notification .notification-default-action .notification-content .app-icon {
+            opacity: 0;
+            -gtk-icon-size: 1px;
+            min-width: 0;
+            min-height: 0;
+            margin: 0;
           }
+
         '';
       };
 

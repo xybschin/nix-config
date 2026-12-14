@@ -1,0 +1,7 @@
+[
+  { "codepoint": "F5000", "command": "monitor-config dual" },
+  { "codepoint": "F5001", "command": "monitor-config left" },
+  { "codepoint": "F5002", "command": "monitor-config right" },
+  { "codepoint": "F5003", "command": "monitor-config ultrawide" },
+  { "codepoint": "F5004", "command": "monitor-config single" }
+]

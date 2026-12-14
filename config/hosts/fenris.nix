@@ -26,13 +26,27 @@
       "wireguard"
       "v4l2loopback"
       "localsend"
+      "netbird"
     ];
 
     nixos.extraModules = [ ./_fenris/hardware.nix ];
     nixos.configuration = { pkgs, ... }: {
-      networking.hostName = "fenris";
+      networking = {
+        firewall.allowedTCPPorts = [ 22 ];
+        networkmanager.enable = true;
+        hostName = "fenris";
+      };
+      # rex-rune binary cache:
+      # https://github.com/shuv1337/rex-rune/blob/master/docs/nix.md#binary-cache-cachix
+      nix.settings = {
+        extra-substituters = [ "https://rex-rune.cachix.org" ];
+        extra-trusted-public-keys = [
+          "rex-rune.cachix.org-1:a4YAUumUdnqntmKL5x1x7tg5v6JQ7Th2S8oBIZlO71E="
+        ];
+      };
+
+      programs.nm-applet.enable = true;
       services.openssh.enable = true;
-      networking.firewall.allowedTCPPorts = [ 22 ];
 
       boot.kernelParams = [
         "amd_pstate=active"
@@ -81,174 +95,36 @@
       "coding-agents"
       "devenv"
       "terminals"
+      "rex"
+      "rex-rune"
       "mangohud"
       "xembsni"
+      "vpn-tray"
       "lfbw"
       "shared.desktop"
       "shared.desktop.wm.hyprland"
-      "shared.desktop.monitors"
       "shared.vscode"
     ];
+    home.extraModules = [ ./_fenris/monitors.nix ];
     home.configuration =
-      { config, pkgs, ... }:
+      { config, configRoot, pkgs, ... }:
       {
-        my.monitors = {
-          profiles = [
-            {
-              glyph = config.my.monitors.glyphs.DualActive;
-              outputs = [
-                {
-                  name = "DP-2";
-                  mode = "2560x1440@120";
-                  position = "0x0";
-                  workspaces = [
-                    1
-                    3
-                    5
-                    7
-                    9
-                    10
-                  ];
-                }
-                {
-                  name = "HDMI-A-1";
-                  mode = "2560x1440@120";
-                  position = "2560x0";
-                  workspaces = [
-                    2
-                    4
-                    6
-                    8
-                  ];
-                }
-              ];
-            }
-            {
-              glyph = config.my.monitors.glyphs.DualLeftActive;
-              outputs = [
-                {
-                  name = "DP-2";
-                  mode = "2560x1440@120";
-                  position = "0x0";
-                  workspaces = [
-                    1
-                    2
-                    3
-                    4
-                    5
-                    6
-                    7
-                    8
-                    9
-                    10
-                  ];
-                }
-                {
-                  name = "HDMI-A-1";
-                  enabled = false;
-                }
-              ];
-            }
-            {
-              glyph = config.my.monitors.glyphs.DualRightActive;
-              outputs = [
-                {
-                  name = "HDMI-A-1";
-                  mode = "2560x1440@120";
-                  position = "0x0";
-                  workspaces = [
-                    1
-                    2
-                    3
-                    4
-                    5
-                    6
-                    7
-                    8
-                    9
-                    10
-                  ];
-                }
-                {
-                  name = "DP-2";
-                  enabled = false;
-                }
-              ];
-            }
-            {
-              glyph = config.my.monitors.glyphs.Ultrawide;
-              outputs = [
-                {
-                  name = "DP-2";
-                  mode = "5120x1440@144";
-                  position = "0x0";
-                  workspaces = [
-                    1
-                    2
-                    3
-                    4
-                    5
-                    6
-                    7
-                    8
-                    9
-                    10
-                  ];
-                }
-                {
-                  name = "HDMI-A-1";
-                  enabled = false;
-                }
-              ];
-            }
-            # Generic fallback: DP-2 at whatever the connected monitor prefers,
-            # plus Hyprland's empty-output rule catching anything else that
-            # shows up, placed to the right.
-            {
-              glyph = config.my.monitors.glyphs.Single;
-              outputs = [
-                {
-                  name = "DP-2";
-                  mode = "preferred";
-                  position = "0x0";
-                  workspaces = [
-                    1
-                    2
-                    3
-                    4
-                    5
-                    6
-                    7
-                    8
-                    9
-                    10
-                  ];
-                }
-                {
-                  name = "";
-                  mode = "preferred";
-                  position = "auto-right";
-                }
-              ];
-            }
-          ];
-          alwaysDisabled = [ "DP-3" ];
-          gamingWorkspace = 10;
-        };
-
         my.coding-agents.agents = [ "opencode" ];
 
-        programs.ssh.settings.atlas = {
-          hostname = "37.120.171.251";
-          user = "root";
-          identityFile = "~/.ssh/moonz@atlas.bjarneschindler.dev.pub";
-          identitiesOnly = true;
+        programs.ssh.includes = [ "~/.ssh/config.d/*" ];
+        programs.ssh.settings = {
+          atlas = {
+            hostname = "37.120.171.251";
+            user = "root";
+            identityFile = "~/.ssh/moonz@atlas.bjarneschindler.dev.pub";
+            identitiesOnly = true;
+          };
         };
 
         services.lfbw = {
           enable = true;
           settings = {
-            background = "file=${./_fenris/webcam-backgrounds/fireplace.mp4}";
+            background = "file=${./_fenris/webcam-backgrounds/1.mp4}";
             fps = 25;
             threshold = 75;
           };
@@ -289,6 +165,9 @@
           vlc
         ];
 
+        # macOS-style `open` for files/URLs.
+        home.shellAliases.open = "xdg-open";
+
         xdg.mime.enable = true;
         xdg.mimeApps = {
           enable = true;
@@ -316,6 +195,11 @@
         xdg.configFile."hypr/autostart.user.lua".source = ./_fenris/hyprland-user/autostart.user.lua;
         xdg.configFile."hypr/binds.user.lua".source = ./_fenris/hyprland-user/binds.user.lua;
         xdg.configFile."hypr/rules.user.lua".source = ./_fenris/hyprland-user/rules.user.lua;
+
+        # Herdr rewrites keys.json when a key is rebound in Settings > Keys, so
+        # it has to stay writable: link the repo file instead of the store.
+        xdg.configFile."herdr-app/keys.json".source =
+          config.lib.file.mkOutOfStoreSymlink "${configRoot}/config/hosts/_fenris/herdr-app/keys.json";
       };
   };
 }

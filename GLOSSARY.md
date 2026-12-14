@@ -49,24 +49,20 @@ _Avoid_: VPN IP, client IP
 ## Desktop
 
 **Monitor profile**:
-A named monitor layout (which outputs are on, their modes and positions, and which workspaces live where) that can be switched at runtime.
+A named monitor layout (dual, left, right, ultrawide, single: which outputs are on, their modes and positions, and which workspaces live where) written in fenris's `monitors.lua` and switched at runtime with `monitor-config`.
 _Avoid_: Monitor config, display setup, layout preset
 
 **Active profile**:
-The monitor profile recorded in the per-machine state file; the first declared profile when none is recorded.
+The monitor profile recorded in the per-machine state file; `dual` when none is recorded.
 _Avoid_: Current monitor, selected layout
 
 **Lock output**:
 The enabled output of the active monitor profile with the smallest position, leftmost in the layout, where the lock screen's clock and password field render while every enabled output draws its own hyprpaper wallpaper.
 _Avoid_: Primary monitor, lock screen monitor, main display
 
-**Glyph**:
-The MonitorIcons font icon that depicts a Monitor profile's layout, selected by name from `my.monitors.glyphs` (DualActive, DualLeftActive, DualRightActive, Ultrawide) — never by raw codepoint.
-_Avoid_: Icon, codepoint, font char
-
 **Gaming workspace**:
-The workspace the Monitor profile marks for gaming: gapless wherever a profile pins it, bound to `SUPER + g`, and shown with the G mark in the bar.
-_Avoid_: Game workspace, workspace 10
+The workspace gaming happens on, always 10 (the `gamingWorkspace` module arg): gapless wherever a profile pins it, bound to `SUPER + g`, and shown with the G mark in the bar.
+_Avoid_: Game workspace
 
 ## Coding agents
 

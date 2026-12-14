@@ -15,6 +15,13 @@ Overlay {
     readonly property int tileSize: 90
     readonly property int padding: 4
     readonly property int spacing: 4
+    // Corner tiles sit 1px (the MenuFrame border) + padding inside the
+    // frame. Subtracting that inset from radiusLg makes the tile's
+    // corner arc concentric with the frame's, so the gap stays uniform
+    // all the way round. Theme.radius (radiusLg / 2) is not concentric:
+    // at radiusLg 14 it pinches the diagonal gap to ~4px against 5px on
+    // the straight edges, which shows on the selected (bordered) tile.
+    readonly property int tileRadius: Math.max(0, Theme.radiusLg - (1 + padding))
     readonly property int menuWidth: 2 + 2 * padding + columns * tileSize + (columns - 1) * spacing
 
     onOpenChanged: {
@@ -88,7 +95,7 @@ Overlay {
 
                         width: root.tileSize
                         height: root.tileSize
-                        radius: Theme.radius
+                        radius: root.tileRadius
                         color: selected ? Theme.highlight : Theme.bg
                         border.width: 1
                         border.color: selected ? Theme.fgDim : "transparent"

@@ -1,5 +1,58 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 let
+  # Colours, radii and the avatar are eval-time state: colours from
+  # Stylix's palette and radii from appearance.nix, the same single
+  # sources colors.lua (wm-hyprland.nix) and quickshell's theme.json
+  # consume; the avatar pinned from GitHub. The .conf.in templates carry
+  # tokens for them; only @MONITOR@/@RESOLVER@ are left for the
+  # launcher's runtime sed below.
+  c = config.lib.stylix.colors;
+  appearance = import ../../../../../_lib/appearance.nix;
+
+  # GitHub profile picture for the lock-screen avatar (macOS-style,
+  # above the password field). Pinned like other external assets in
+  # this repo: if the GitHub picture changes, update the hash from the
+  # build error. `name` keeps the ?size= query out of the store path.
+  avatar = pkgs.fetchurl {
+    name = "xybschin-avatar.png";
+    url = "https://github.com/xybschin.png?size=256";
+    hash = "sha256-mRK+Ev3Mrahp2oDbkh6BhVvSCDzM8Mf4HSR4MO7RKls=";
+  };
+
+  renderTemplate =
+    name: src:
+    pkgs.writeText name (
+      builtins.replaceStrings
+        [
+          "@AVATAR@"
+          "@BASE00@"
+          "@BASE02@"
+          "@BASE05@"
+          "@BASE08@"
+          "@BASE0A@"
+          "@DOTS_RADIUS@"
+          "@RADIUS@"
+        ]
+        [
+          "${avatar}"
+          c.base00
+          c.base02
+          c.base05
+          c.base08
+          c.base0A
+          # Nested radius, mirroring Theme.radius (borderRadius / 2) in
+          # quickshell. Hyprlock has no rounding_power: its corners are
+          # plain circles, so the field takes borderRadius itself, as
+          # quickshell's outer surfaces (radiusLg) and swaync do.
+          (toString (appearance.borderRadius / 2))
+          (toString appearance.borderRadius)
+        ]
+        (builtins.readFile src)
+    );
+
+  backgroundTemplate = renderTemplate "hyprlock-background.conf.in" ./background.conf.in;
+  lockTemplate = renderTemplate "hyprlock-lock.conf.in" ./lock.conf.in;
+
   # Prints, as a single absolute path, the wallpaper hyprpaper is using for
   # one output. Kept a plain script so it stays directly testable:
   #   hyprlock-wallpaper --check [output]
@@ -24,8 +77,8 @@ let
     set -euo pipefail
 
     resolver="${hyprlockWallpaper}/bin/hyprlock-wallpaper"
-    backgroundTemplate="${./background.conf.in}"
-    lockTemplate="${./lock.conf.in}"
+    backgroundTemplate="${backgroundTemplate}"
+    lockTemplate="${lockTemplate}"
 
     # Enabled outputs of the active monitor profile, leftmost first. Best
     # effort: outside Hyprland this stays empty and everything falls back.

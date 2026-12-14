@@ -1,0 +1,21 @@
+system: "base16"
+name: "Cinder Peak"
+author: "converted from rex"
+variant: "dark"
+palette:
+  base00: "151011" # #151011
+  base01: "231a1b" # #231a1b
+  base02: "45262a" # #45262a
+  base03: "6d5a58" # #6d5a58
+  base04: "c0b0ab" # #c0b0ab
+  base05: "ddccc6" # #ddccc6
+  base06: "f2e7e3" # #f2e7e3
+  base07: "f2e7e3" # #f2e7e3
+  base08: "f25c4a" # #f25c4a
+  base09: "fcba70" # #fcba70
+  base0A: "f0a04f" # #f0a04f
+  base0B: "97ad72" # #97ad72
+  base0C: "8fb2a8" # #8fb2a8
+  base0D: "9188c4" # #9188c4
+  base0E: "d47a94" # #d47a94
+  base0F: "ff7f68" # #ff7f68
