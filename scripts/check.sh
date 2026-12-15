@@ -34,5 +34,21 @@ check darwinConfigurations system.drvPath
 
 echo "$checked checked, $ok ok, $((checked - ok)) failed"
 
+# Every flake check declared for this system: the theme assertions and the
+# generated flake.nix being in sync. Anything added to `perSystem.checks`
+# is picked up here without editing this script.
+system=$(nix eval --impure --raw --expr 'builtins.currentSystem')
+names=$(nix eval --impure --json ".#checks.\"$system\"" --apply 'builtins.attrNames' \
+  | tr -d '[]"' | tr ',' ' ') || names=""
+for name in $names; do
+  if out=$(nix build --impure --no-link ".#checks.\"$system\".\"$name\"" 2>&1); then
+    echo "check.$name ok"
+  else
+    echo "check.$name FAIL:"
+    printf '%s\n' "$out" | sed -n 's/^ *> //p' | head -20
+    fail=1
+  fi
+done
+
 ./scripts/check-theme.sh || fail=1
 exit $fail

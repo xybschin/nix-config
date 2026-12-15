@@ -2,15 +2,16 @@
 {
   config.my.features.home."shared.desktop.wm.hyprland" =
     {
+      appearance,
       config,
       configRoot,
+      kodaLib,
       pkgs,
       lib,
       ...
     }:
     let
       hyprDir = "${configRoot}/config/shared/_desktop/wm/hyprland/config";
-      appearance = import ../_lib/appearance.nix;
     in
     {
       imports = [
@@ -56,7 +57,7 @@
         let
           c = config.lib.stylix.colors.withHashtag;
           rgb = color: "rgb(${lib.removePrefix "#" color})";
-          koda = (import ../_lib/koda.nix { inherit lib; }).palette;
+          koda = kodaLib.palette;
         in
         ''
           local M = {}

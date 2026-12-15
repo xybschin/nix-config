@@ -2,6 +2,7 @@
 {
   config.my.features.home."rex-rune" =
     {
+      kodaLib,
       lib,
       pkgs,
       ...
@@ -22,7 +23,7 @@
       # `pop` and `edge` are derived tints between bg, line and dim, and
       # `line`/`dim` are reused one step up as the raised surface and
       # strong border.
-      koda = import ../_lib/koda.nix { inherit lib; };
+      koda = kodaLib;
       p = koda.palette // { inherit (koda.tints) rail pop edge; };
 
       theme = (pkgs.formats.toml { }).generate "rex-rune-koda.toml" {

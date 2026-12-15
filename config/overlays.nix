@@ -1,15 +1,11 @@
-{ inputs, ... }:
-let
-  overlays = [
-    (import ./_overlays/armada-theme.nix)
-    (import ./_overlays/curseforge.nix)
-    (import ./_overlays/claude-code.nix)
-    (import ./_overlays/lfbw.nix)
-    (import ./_overlays/segoe-ui.nix)
-    (import ./_overlays/vpn-tray.nix)
-    (import ./_overlays/xembsni.nix)
-  ];
-in
+{ config, inputs, ... }:
 {
-  flake.overlays.default = inputs.nixpkgs.lib.composeManyExtensions overlays;
+  # Composed from every overlay registered under `my.overlays`; each one is
+  # declared by its own file in config/overlays/, so adding an overlay means
+  # adding a file and nothing else. Composition order is attribute order
+  # (alphabetical); these overlays reach for base nixpkgs through `final`
+  # or `prev` and none depends on another.
+  flake.overlays.default = inputs.nixpkgs.lib.composeManyExtensions (
+    builtins.attrValues config.my.overlays
+  );
 }

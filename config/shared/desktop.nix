@@ -8,19 +8,20 @@ in
 {
   config.my.features.home."shared.desktop" =
     {
+      appearance,
       config,
+      kodaLib,
       pkgs,
       lib,
       ...
     }:
     let
       c = config.lib.stylix.colors;
-      koda = (import ../_lib/koda.nix { inherit lib; }).palette;
+      koda = kodaLib.palette;
       rgba = base: a: "rgba(${c."${base}-rgb-r"}, ${c."${base}-rgb-g"}, ${c."${base}-rgb-b"}, ${a})";
       # Same single source Hyprland (appearance.lua) and QuickShell
       # (koda/theme.json) consume; swaync's radii and outer gaps are
       # derived, not pinned. Outer = Hyprland gaps_out, inner = gaps_in.
-      appearance = import ../_lib/appearance.nix;
       radius = toString appearance.borderRadius;
       gapIn = toString appearance.gapsIn;
       gapOut = toString appearance.gapsOut;

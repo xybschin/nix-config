@@ -1,5 +1,7 @@
 {
+  appearance,
   config,
+  kodaLib,
   lib,
   pkgs,
   ...
@@ -12,8 +14,7 @@ let
   # tokens for them; only @MONITOR@/@RESOLVER@ are left for the
   # launcher's runtime sed below.
   c = config.lib.stylix.colors;
-  koda = (import ../../../../../_lib/koda.nix { inherit lib; }).palette;
-  appearance = import ../../../../../_lib/appearance.nix;
+  koda = kodaLib.palette;
 
   # GitHub profile picture for the lock-screen avatar (macOS-style,
   # above the password field). Pinned like other external assets in

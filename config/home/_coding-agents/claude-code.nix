@@ -1,12 +1,13 @@
 {
   config,
+  kodaLib,
   lib,
   pkgs,
   ...
 }:
 let
   c = config.lib.stylix.colors.withHashtag;
-  koda = import ../../_lib/koda.nix { inherit lib; };
+  koda = kodaLib;
   overlay = import ./local-overlay.nix { inherit lib pkgs; };
 in
 lib.mkIf (lib.elem "claude" config.my.coding-agents.agents) {

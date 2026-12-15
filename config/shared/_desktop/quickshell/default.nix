@@ -1,6 +1,8 @@
 {
+  appearance,
   config,
   configRoot,
+  kodaLib,
   pkgs,
   lib,
   ...
@@ -10,8 +12,7 @@ let
 
   c = config.lib.stylix.colors;
   argb = hex: alpha: "#${alpha}${hex}";
-  appearance = import ../../../_lib/appearance.nix;
-  koda = import ../../../_lib/koda.nix { inherit lib; };
+  koda = kodaLib;
 
   theme = {
     radius = appearance.borderRadius;

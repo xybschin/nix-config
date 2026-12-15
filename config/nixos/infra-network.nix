@@ -16,6 +16,7 @@
   config.my.features.nixos.infra-network =
     {
       config,
+      ipv4,
       lib,
       pkgs,
       ...
@@ -28,7 +29,6 @@
       network = "infra";
       networkUnit = "podman-network-${network}.service";
 
-      ipv4 = import ../_lib/ipv4.nix { inherit lib; };
       inSubnet = ipv4.inSubnet cfg.subnet;
 
       ips = lib.mapAttrsToList (_: s: s.ip) cfg.services;

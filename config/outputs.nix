@@ -17,6 +17,8 @@ let
       hostUser = host.username;
       isWsl = host.isWsl;
       gamingWorkspace = 10;
+      inherit (config.my.lib) appearance;
+      kodaLib = config.my.lib.koda;
     };
     modules = [
       {
@@ -59,6 +61,8 @@ let
         inherit inputs;
         hostUser = host.username;
         configRoot = config.my.configRoot;
+        inherit (config.my.lib) ipv4;
+        kodaLib = config.my.lib.koda;
       };
       modules = [
         {

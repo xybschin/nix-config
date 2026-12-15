@@ -10,13 +10,13 @@
   config.my.features.nixos.wireguard-server =
     {
       config,
+      ipv4,
       lib,
       inputs,
       ...
     }:
     let
       cfg = config.my.wireguard.server;
-      ipv4 = import ../_lib/ipv4.nix { inherit lib; };
 
       # Managed by scripts/wg-add-peer.sh: one entry per device with its tunnel
       # address, public key and optional LAN behind it.

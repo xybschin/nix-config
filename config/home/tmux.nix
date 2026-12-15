@@ -3,13 +3,14 @@
   config.my.features.home.tmux =
     {
       config,
+      kodaLib,
       lib,
       pkgs,
       ...
     }:
     let
       c = config.lib.stylix.colors.withHashtag;
-      koda = (import ../_lib/koda.nix { inherit lib; }).palette;
+      koda = kodaLib.palette;
 
       # koda.fg is the muted text fg: base08 is the red slot in
       # koda-dark.yaml (prefix-mode bg keeps it, as a distinct red pill).
