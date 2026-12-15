@@ -1,4 +1,3 @@
-# Dotted-quad IPv4 and CIDR helpers shared by the network features.
 { lib }:
 rec {
   isIpv4 =
@@ -26,9 +25,7 @@ rec {
   sizeOf = cidr: pow2 (32 - prefixOf cidr);
   baseOf = cidr: (toInt (addrOf cidr) / sizeOf cidr) * sizeOf cidr;
 
-  # `cidr` is a well-formed IPv4 CIDR; `ip` a valid IPv4 address.
   inSubnet = cidr: ip: toInt ip / sizeOf cidr == toInt (addrOf cidr) / sizeOf cidr;
 
-  # Usable host addresses of the subnet (network and broadcast excluded).
   hostsOf = cidr: map (i: fromInt (baseOf cidr + i)) (lib.range 1 (sizeOf cidr - 2));
 }

@@ -1,10 +1,6 @@
 { inputs, lib, ... }:
 {
-  # Inputs are declared by the module that uses them, and flake.nix is
-  # generated from those declarations by `nix run .#write-flake`; `nix flake
-  # check` fails when it is stale. What stays here is the flake's own
-  # scaffolding, which belongs to no single feature, plus sops-nix, which
-  # three features share.
+  # flake.nix is generated from per-module input declarations (`nix run .#write-flake`); `nix flake check` fails when stale.
   imports = [ inputs.flake-file.flakeModules.default ];
 
   flake-file.description = "NixOS Configuration";

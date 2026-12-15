@@ -57,9 +57,7 @@
       };
     in
     {
-      # DNS-01 via deSEC. bjarneschindler.dev is delegated to deSEC's
-      # nameservers (set at the registrar), so lego writes the challenge TXT
-      # records straight into the zone through the deSEC API.
+      # DNS-01 via deSEC API (domain is delegated to deSEC nameservers).
       security.acme = {
         acceptTerms = true;
         defaults.email = "hello@bjarneschindler.dev";
@@ -83,7 +81,7 @@
       '';
 
       virtualisation.oci-containers.containers.traefik = {
-        # Major tag: follows v3.x, never jumps to a breaking v4.
+        # Major tag: never jumps to v4.
         image = "docker.io/library/traefik:v3";
         labels."io.containers.autoupdate" = "registry";
         volumes = [
@@ -92,13 +90,11 @@
           "/var/lib/acme/${certDomain}:/certs:ro"
         ];
         extraOptions = [
-          # Unprivileged: nobody + cert-reader group, no capabilities.
           "--user=65534:${toString certGid}"
           "--cap-drop=ALL"
           "--security-opt=no-new-privileges"
           "--read-only"
           "--pids-limit=256"
-          # Allow binding :80/:443 without NET_BIND_SERVICE.
           "--sysctl=net.ipv4.ip_unprivileged_port_start=80"
         ];
       };
@@ -109,7 +105,6 @@
         after = [ "acme-${certDomain}.service" ];
       };
 
-      # VPN clients -> traefik only.
       my.infra.services.traefik = {
         ip = "10.0.2.3";
         vpnPorts = [

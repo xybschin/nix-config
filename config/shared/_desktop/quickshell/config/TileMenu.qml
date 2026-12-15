@@ -8,19 +8,12 @@ Overlay {
     property var entries: []
     property int selected: 0
 
-    // One tile per entry, so there are never empty slots. Capped at the
-    // widest layout the menu may use; extra entries wrap onto more rows.
     readonly property int maxColumns: 5
     readonly property int columns: Math.max(1, Math.min(entries.length, maxColumns))
     readonly property int tileSize: 90
     readonly property int padding: 4
     readonly property int spacing: 4
-    // Corner tiles sit 1px (the MenuFrame border) + padding inside the
-    // frame. Subtracting that inset from radiusLg makes the tile's
-    // corner arc concentric with the frame's, so the gap stays uniform
-    // all the way round. Theme.radius (radiusLg / 2) is not concentric:
-    // at radiusLg 14 it pinches the diagonal gap to ~4px against 5px on
-    // the straight edges, which shows on the selected (bordered) tile.
+    // Concentric with the frame's corner arc; Theme.radius is not and pinches the diagonal gap.
     readonly property int tileRadius: Math.max(0, Theme.radiusLg - (1 + padding))
     readonly property int menuWidth: 2 + 2 * padding + columns * tileSize + (columns - 1) * spacing
 

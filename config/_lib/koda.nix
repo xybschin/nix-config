@@ -1,11 +1,5 @@
-# The Koda palette: the named colours of koda.nvim's dark theme, vendored
-# from https://github.com/oskarnurm/koda.nvim (lua/koda/palette/dark.lua,
-# MIT). Every tool takes its colours from here by name; koda-dark.yaml
-# (the Stylix scheme) is the 16-slot projection of it and `make check`
-# asserts the two agree.
-#
-# `tints` are colours koda has no name for (diff backgrounds, panel
-# shades), computed from palette colours at a fixed ratio.
+# Vendored from koda.nvim (lua/koda/palette/dark.lua, MIT); `make check` asserts
+# koda-dark.yaml agrees with it.
 { lib }:
 let
   palette = {
@@ -54,7 +48,6 @@ let
 
   byte = n: (builtins.elemAt hexDigits (n / 16)) + (builtins.elemAt hexDigits (lib.mod n 16));
 
-  # `pct` percent of the way from `a` to `b` (0 = a, 100 = b), rounded.
   mix =
     a: b: pct:
     "#"
@@ -66,12 +59,10 @@ in
   inherit palette mix rgb;
 
   tints = with palette; {
-    # Chrome surfaces just above bg (rex-rune's rail/pop/edge).
     rail = mix bg line 43;
     pop = mix bg line 83;
     edge = mix line dim 38;
 
-    # Diff and message backgrounds in the warning / danger family.
     diffAdded = mix bg warning 15;
     diffAddedDimmed = mix bg warning 8;
     diffRemoved = mix bg danger 15;
@@ -79,7 +70,6 @@ in
     memoryBackground = mix bg warning 9;
     bashMessageBackground = mix bg danger 8;
 
-    # Brighter warning accents (claude-code shimmer).
     shimmer = mix warning emphasis 30;
     warningShimmer = mix warning danger 25;
   };

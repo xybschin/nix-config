@@ -40,7 +40,6 @@ in
 
       '')
       (lib.mkAfter ''
-        # Ctrl+Backspace across different terminals / multiplexers
         for keymap in emacs viins; do
           bindkey -M "$keymap" '^H' backward-kill-word
           bindkey -M "$keymap" '^_' backward-kill-word

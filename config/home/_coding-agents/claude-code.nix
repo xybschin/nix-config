@@ -13,8 +13,7 @@ in
 lib.mkIf (lib.elem "claude" config.my.coding-agents.agents) {
   programs.claude-code = {
     enable = true;
-    # --settings layers on top of the read-only user settings, so the local
-    # file only adds or overrides keys.
+    # --settings layers over the read-only user settings, so the local file only adds or overrides.
     package = overlay.wrap {
       package = pkgs.claude-code;
       bin = "claude";
@@ -54,12 +53,7 @@ lib.mkIf (lib.elem "claude" config.my.coding-agents.agents) {
     executable = true;
   };
 
-  # Koda Dark terminal theme (base16 tokens from koda-dark.yaml; tokens
-  # with no base16 slot take koda palette colours or derived tints in the
-  # same amber/red family, e.g. diff line backgrounds). Rainbow/subagent
-  # tokens are left on the "dark" base preset since they need real hue
-  # diversity to stay functionally distinguishable. The shimmer tokens use
-  # koda.palette.fg rather than base08, which is the red slot.
+  # Rainbow/subagent tokens stay on the "dark" preset (they need hue diversity); shimmer uses koda fg since base08 is red.
   home.file.".claude/themes/koda.json".text = builtins.toJSON {
     name = "Koda Dark";
     base = "dark";

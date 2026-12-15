@@ -1,8 +1,5 @@
 #!/usr/bin/env bash
-# Koda Dark status line for Claude Code.
-# Colors are Koda palette values as 24-bit ANSI true-color escapes; the
-# at-sign tokens ("R;G;B") are substituted by claude-code.nix from
-# config/_lib/koda.nix.
+# @TOKENS@ are substituted by claude-code.nix from config/_lib/koda.nix.
 input=$(cat)
 
 MODEL=$(echo "$input" | jq -r '.model.display_name')
@@ -58,8 +55,6 @@ SECS=$((DURATION_SEC % 60))
 LEFT="${AMBER}${BOLD}[$MODEL]${RESET} ${GRAY}$(basename "$DIR")${RESET}${GIT_INFO}"
 RIGHT="${BAR_COLOR}${BAR}${RESET} ${PCT}% ${MUTED}·${RESET} ${GRAY}${COST_FMT} · ${MINS}m ${SECS}s${RESET}"
 
-# Right-align RIGHT to the terminal width, measuring visible length with
-# ANSI escapes stripped out.
 strip_ansi() { printf '%s' "$1" | sed -E 's/\x1b\[[0-9;]*m//g'; }
 LEFT_PLAIN=$(strip_ansi "$LEFT")
 RIGHT_PLAIN=$(strip_ansi "$RIGHT")

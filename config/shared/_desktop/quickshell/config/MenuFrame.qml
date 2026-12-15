@@ -1,6 +1,5 @@
 import QtQuick
 
-// The bordered, translucent box every menu sits in.
 Rectangle {
     color: Theme.bg
     radius: Theme.radiusLg

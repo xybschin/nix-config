@@ -12,11 +12,7 @@ in
   stylix.targets.hyprpaper.enable = false;
   home.file.wallpapers.source = config.lib.file.mkOutOfStoreSymlink "${wallpapersDir}";
 
-  # hyprpaper.conf is owned by the quickshell wallpaper bar at runtime (it
-  # rewrites wallpaper blocks on every pick), so home-manager can't generate
-  # it — a store symlink would break the bar's writes. Seed `splash = false`
-  # (disables the text rendered at the bottom of the screen) into the file
-  # here instead; the bar's rewrites preserve non-wallpaper lines.
+  # Owned by the quickshell wallpaper bar at runtime (a store symlink would break its writes); seed `splash = false` here.
   home.activation.hyprpaperNoSplash = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     conf="${config.xdg.configHome}/hypr/hyprpaper.conf"
     mkdir -p "$(dirname "$conf")"

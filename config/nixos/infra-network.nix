@@ -13,7 +13,6 @@
     let
       cfg = config.my.infra;
 
-      # Internal: nothing outside this module needs to vary them.
       bridge = "br-infra";
       network = "infra";
       networkUnit = "podman-network-${network}.service";
@@ -90,9 +89,7 @@
       };
 
       config = {
-        # Netavark's nftables driver, and filtering of forwarded traffic so the
-        # rules below take effect. Enabling nftables also switches podman's
-        # firewall_driver automatically.
+        # Netavark nftables driver and forward filtering so the rules below take effect.
         networking.nftables.enable = true;
         networking.firewall.filterForward = true;
         boot.kernel.sysctl."net.ipv4.ip_forward" = 1;
@@ -116,8 +113,7 @@
           message = "infra-network: service `${name}` ip ${s.ip} must be an IPv4 address inside ${cfg.subnet} and not the gateway ${cfg.gateway}.";
         }) cfg.services;
 
-        # Egress, plus intra-bridge traffic. Netavark masquerades the subnet
-        # itself, so no NAT rule is needed. Ingress per service follows.
+        # Netavark masquerades the subnet itself, so no NAT rule is needed.
         networking.firewall.extraForwardRules = ''
           iifname "${bridge}" oifname "${cfg.uplinkInterface}" accept
           iifname "${bridge}" oifname "${bridge}" accept
@@ -138,7 +134,6 @@
             }
           ) cfg.services
           // {
-            # Equivalent of the compose `networks:` block on the old VPS.
             "podman-network-${network}" = {
               description = "Create the podman `${network}` network (${bridge})";
               wantedBy = [ "multi-user.target" ];

@@ -1,14 +1,5 @@
-# The avatar, password field and clock, on the active monitor profile's first
-# output (@MONITOR@; empty: every output). hyprlock 0.9.6 has no general:grace
-# (it is a CLI flag), which is why it is absent here.
-# The colour, radius and avatar tokens are substituted at eval time in
-# default.nix from Stylix's palette, config/_lib/appearance.nix and
-# GitHub; only the monitor token is substituted at runtime by the
-# launcher.
-# Vertical stack (macOS-style), every widget bottom-anchored so the
-# offsets are distances from the screen bottom, independent of output
-# height: password field bottom 100 (height 50, top 150), avatar
-# bottom 180 (size 96, top 276).
+# hyprlock 0.9.6 has no general:grace (it is a CLI flag), hence absent here.
+# @MONITOR@ is substituted at runtime by the launcher; other tokens at eval time.
 general {
     ignore_empty_input = true
 }
@@ -17,8 +8,6 @@ animations {
   enabled = false
 }
 
-# GitHub avatar, circular (rounding -1), borderless like macOS. The
-# border colour is the active-border slot, ready if border_size grows.
 image {
     monitor = @MONITOR@
     path = @AVATAR@
@@ -41,13 +30,11 @@ input-field {
     dots_rounding = @DOTS_RADIUS@
     fade_on_empty = false
     fail_color = rgb(@BASE08@)
-    # Koda fg: not a base16 slot (base05 is the white emphasis fg in
-    # koda-dark.yaml).
+    # Koda fg: not a base16 slot (base05 is the white emphasis fg).
     font_color = rgb(@KODA_FG@)
     halign = center
     hide_input = false
     inner_color = rgba(@BASE00@66)
-    # Border slot: base02, Hyprland's active_border (settings.lua).
     outer_color = rgba(@BASE02@AA)
     outline_thickness = 1
     placeholder_text = <span>Password</span>

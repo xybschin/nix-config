@@ -4,7 +4,6 @@ require("settings")
 require("binds")
 require("rules")
 
--- Load user-specific configurations if available
 local function loadUserConfig(filename)
 	local path = os.getenv("HOME") .. "/.config/hypr" .. "/" .. filename
 	local file = io.open(path, "r")
@@ -20,8 +19,7 @@ loadUserConfig("binds.user.lua")
 loadUserConfig("rules.user.lua")
 loadUserConfig("autostart.user.lua")
 
--- Load the Super+Tab switcher last, after the user configs, so a failure inside it
--- cannot keep the files above from loading.
+-- Last, so a failure in it cannot block the files above.
 require("alttab")
 
 hl.on("hyprland.start", function() end)

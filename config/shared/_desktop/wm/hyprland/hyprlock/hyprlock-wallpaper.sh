@@ -1,16 +1,5 @@
 #!/usr/bin/env bash
-#
-# Print the wallpaper hyprpaper is configured to use, as a single absolute path.
-#
-#   hyprlock-wallpaper            -> the first wallpaper in hyprpaper.conf
-#   hyprlock-wallpaper DP-2       -> the wallpaper configured for that monitor
-#
-# The hyprpaper config file is the source of truth: edit it, and the lock
-# screen follows. If it holds no usable wallpaper, hyprpaper's own IPC is
-# asked instead (covers a wallpaper set at runtime, or a missing config file).
-#
-# Used by hyprlock's `background.reload_cmd`. Nothing is written to stderr on
-# success - hyprlock logs anything on stderr as an error.
+# hyprlock logs anything on stderr as an error, so write nothing there on success.
 
 set -uo pipefail
 
@@ -18,12 +7,6 @@ hyprpaper_conf() {
     printf '%s\n' "${XDG_CONFIG_HOME:-$HOME/.config}/hypr/hyprpaper.conf"
 }
 
-# Emits "<monitor>\t<path>" for every wallpaper entry in a hyprpaper config.
-# Handles both the block form and the one-line form:
-#
-#   wallpaper { monitor = DP-2
-#               path = /path/to.jpg }
-#   wallpaper = DP-2, /path/to.jpg, cover
 parse_config() {
     awk '
         {
@@ -65,7 +48,6 @@ parse_config() {
     ' "$1"
 }
 
-# The path as written in the config, turned into something that exists.
 resolve_path() {
     local raw="$1" base
     [ -n "$raw" ] || return 1
@@ -81,8 +63,6 @@ resolve_path() {
     printf '%s\n' "$raw"
 }
 
-# The wallpaper for a given monitor: an exact match, else a wildcard entry
-# (empty or "all" monitor), else the first entry in the file.
 from_config() {
     local monitor="${1:-}" conf="" entries="" entry="" path=""
 
@@ -105,7 +85,7 @@ from_config() {
     resolve_path "$path"
 }
 
-# Ask hyprpaper itself. Output lines look like: "DP-2: /home/user/wallpaper.jpg"
+# Output lines look like: "DP-2: /home/user/wallpaper.jpg"
 from_ipc() {
     local monitor="${1:-}" out="" path=""
 

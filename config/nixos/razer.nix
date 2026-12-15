@@ -68,12 +68,8 @@
         };
       };
 
-      # Keep this out of the graphical-session transaction. It polls for up
+      # Not WantedBy graphical-session.target: its polling delayed xdg-desktop-autostart by ~95s.
       # to 90s when the mouse is absent, and systemd won't activate a target
-      # until its wanted jobs finish — so being WantedBy
-      # graphical-session.target delayed xdg-desktop-autostart (waybar,
-      # hyprpaper, ...) by ~95s and left the desktop black after login.
-      # The daemon is all this needs, not a compositor.
       systemd.user.services.razer-apply = {
         description = "Apply declarative settings to Razer devices";
         wants = [ "openrazer-daemon.service" ];
@@ -91,13 +87,8 @@
         razer-cli
       ];
 
-      # OpenRazer only handles DPI/lighting; it can't rebind buttons. The
-      # Naga's 12-button plate emits standard HID number-row or numpad keys
-      # over the mouse's own keyboard interface depending on the underside
-      # hardware switch — remap both sets of usages to F1-F12 at the udev
-      # level (no daemon) so the switch position doesn't matter. Modaliases
-      # are scoped to the Naga's vendor/product IDs (dongle + wired), so the
-      # real keyboard's digits/numpad are untouched.
+      # OpenRazer can't rebind buttons; remap the Naga's number-row/numpad keys to F1-F12 in hwdb,
+      # scoped to its vendor/product IDs.
       services.udev.extraHwdb = ''
         evdev:input:b0003v1532p0090*
          KEYBOARD_KEY_7001e=f1

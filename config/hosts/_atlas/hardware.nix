@@ -14,10 +14,7 @@
   boot.kernelModules = [ ];
   boot.extraModulePackages = [ ];
 
-  # Partitioning, fileSystems, and the ESP are handled by disko
-  # (config/hosts/_atlas/disko.nix). UEFI VPS: GRUB installs to the
-  # removable fallback path (\EFI\BOOT\BOOTX64.EFI), so booting works
-  # even if NVRAM boot entries cannot be written.
+  # UEFI VPS: GRUB installs to the removable fallback path so boot works without writable NVRAM.
   boot.loader.grub = {
     enable = true;
     efiSupport = true;
@@ -25,10 +22,9 @@
     device = "nodev";
   };
   boot.loader.efi.canTouchEfiVariables = false;
-  # ESP is mounted at /boot/efi (see disko.nix), not the default /boot
   boot.loader.efi.efiSysMountPoint = "/boot/efi";
 
-  # keep eth0-style interface names (matches the provider's cloud-init config)
+  # eth0-style names match the provider's cloud-init config.
   boot.kernelParams = [ "net.ifnames=0" ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";

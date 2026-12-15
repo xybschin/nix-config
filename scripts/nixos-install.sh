@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Install NixOS on a remote host, seeding the sops age key via nixos-anywhere.
 set -euo pipefail
 
 if [[ -z ${1:-} || -z ${2:-} ]]; then

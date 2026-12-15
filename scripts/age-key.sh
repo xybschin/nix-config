@@ -1,14 +1,5 @@
 #!/usr/bin/env bash
-# Fetch an age identity from the 1Password "sops-nix" vault and install it.
-# The item is a Document whose `keys.txt` file holds the age key; any item
-# name works, the destination depends only on whether it is a user or root key.
-#
-# usage: age-key.sh <item> <user|root> [--prefix DIR] [--dest FILE]
-#   item      1Password item name (vault: $SOPS_VAULT, default "sops-nix")
-#   user      install to ~/.config/sops/age/keys.txt
-#   root      install to /var/lib/sops-nix/key.txt, via sudo
-#   --prefix  prepend to the destination, e.g. /mnt from the NixOS installer
-#   --dest    destination override, e.g. /var/lib/sops-nix/age/keys.txt
+# Fetch an age key from the 1Password "sops-nix" vault and install it.
 set -euo pipefail
 
 usage() {
@@ -44,9 +35,6 @@ esac
 vault=${SOPS_VAULT:-sops-nix}
 sops_yaml="$(git rev-parse --show-toplevel)/.sops.yaml"
 
-# Standard sops locations: the CLI/Home Manager default for user keys, and the
-# sops-nix default for system keys. Hosts that configure another path pass
-# --dest rather than teaching this script about individual hosts.
 if [[ -z $dest ]]; then
     if [[ $kind == user ]]; then
         dest=${XDG_CONFIG_HOME:-$HOME/.config}/sops/age/keys.txt
@@ -61,8 +49,7 @@ if [[ $kind == root ]]; then
     [[ $EUID -eq 0 ]] || as_root=(sudo)
 fi
 
-# op: use the installed CLI, else the Windows CLI through WSL interop (it talks
-# to the 1Password desktop app), else a throwaway nix shell (unfree).
+# op: installed CLI, else Windows op.exe via WSL interop, else a nix shell (unfree).
 if command -v op >/dev/null; then
     op=(op)
 elif command -v op.exe >/dev/null; then
@@ -72,15 +59,12 @@ else
     op=(nix shell --impure nixpkgs#_1password-cli -c op)
 fi
 
-# Document items expose the uploaded file as a field named after it (`keys.txt`),
-# so read it through an op:// secret reference rather than `op item get`.
-# Item names are part of that reference, so avoid "/" in them.
+# Document items expose the file as a field; read it via an op:// reference (no "/" in item names).
 if ! key=$("${op[@]}" read "op://$vault/$item/keys.txt"); then
     echo "could not read keys.txt from item '$item' in vault '$vault'" >&2
     exit 1
 fi
 key=${key//[\"$'\r']/} # op may quote the value; op.exe emits CRLF
-# The document may be a whole age key file; keep only the secret key line.
 key=$(grep -m1 '^AGE-SECRET-KEY-1' <<<"$key" || true)
 
 if [[ -z $key ]]; then
@@ -88,7 +72,6 @@ if [[ -z $key ]]; then
     exit 1
 fi
 
-# The public key must be a recipient in .sops.yaml, or the key is useless.
 pub=$(age-keygen -y <<<"$key" 2>/dev/null || nix shell nixpkgs#age -c age-keygen -y <<<"$key")
 if ! grep -q "$pub" "$sops_yaml"; then
     echo "public key $pub is not a recipient in .sops.yaml; not installing" >&2

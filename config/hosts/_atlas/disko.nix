@@ -1,8 +1,6 @@
 { lib, ... }:
 {
-  # Single-disk UEFI VPS: GPT with ESP (vfat, /boot/efi), ext4 /boot,
-  # ext4 root covering the rest of the drive. Adjust `device` if the VPS
-  # exposes the disk as /dev/sda instead of /dev/vda.
+  # Adjust `device` if the VPS exposes the disk as /dev/sda.
   disko.devices = {
     disk.main = {
       type = "disk";

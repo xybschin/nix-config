@@ -43,12 +43,8 @@ lib.mkIf (lib.elem "copilot" config.my.coding-agents.agents) {
         package = pkgs.github-copilot-cli;
         bin = "copilot";
         secretEnv.CONTEXT7_API_KEY = config.sops.secrets.context7_api_key.path;
-        # Customer-specific, untracked Copilot configuration. Copilot supports
-        # an additive MCP config and an alternate providers file directly. It
-        # has no LSP-config path option, so link its standard location when a
-        # local LSP config is present; `/lsp` then writes to the local file.
-        # The Nix-managed MCP servers remain available, with local
-        # same-named servers taking precedence.
+        # Untracked local config. Copilot has no LSP-config path option, so its
+        # standard location is linked to the local file.
         prelude = ''
           localCopilotDir="${overlay.dir}/copilot"
 

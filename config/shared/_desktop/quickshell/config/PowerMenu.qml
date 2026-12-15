@@ -4,8 +4,7 @@ TileMenu {
     namespace: "koda-powermenu"
     ipcTarget: "powermenu"
 
-    // Run through Hyprland so the command lives outside quickshell's own
-    // service.
+    // Run via Hyprland so the command outlives quickshell's service.
     function run(command) {
         Quickshell.execDetached(["hyprctl", "dispatch", `hl.dsp.exec_cmd("${command}")`])
     }

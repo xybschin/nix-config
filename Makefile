@@ -3,7 +3,6 @@
 CONFIG_ROOT := "$(shell git rev-parse --show-toplevel)"
 host ?= $(shell hostname)
 
-# Coding agents for this rebuild (claude copilot opencode, or none).
 # Precedence: with= arg > .feature-overrides (gitignored, persists) > host default.
 with ?=
 CODING_AGENTS = "$(strip $(if $(with),$(with),$(shell cat $(CONFIG_ROOT)/.feature-overrides 2>/dev/null)))"
@@ -21,15 +20,11 @@ nixos-remote: submodules
 nixos-install: submodules
 	./scripts/nixos-install.sh "$(host)" "$(target)"
 
-# Add a WireGuard client to atlas: generate keys, register, deploy, commit.
 # usage: make wg-peer name=<device> [args="--home-lan"]
 wg-peer:
 	@test -n "$(name)" || { echo "usage: make wg-peer name=<device> [args=\"--home-lan\"]"; exit 1; }
 	./scripts/wg-add-peer.sh "$(name)" --deploy --commit $(args)
 
-# Install an age key from the 1Password "sops-nix" vault.
-# kind=user installs to ~/.config/sops/age/keys.txt; kind=root to
-# /var/lib/sops-nix/key.txt via sudo. Use dest= for a host-specific path.
 # usage: make age-key key=<item> kind=<user|root> [prefix=/mnt] [dest=/path]
 age-key:
 	@test -n "$(key)" -a -n "$(kind)" || { echo "usage: make age-key key=<item> kind=<user|root> [prefix=/mnt] [dest=/path]"; exit 1; }
@@ -43,7 +38,6 @@ up:
 	git add flake.lock
 	git commit -m "chore: bump dependencies"
 
-# Regenerate flake.nix from the flake-file.inputs declarations in config/.
 # No CONFIG_ROOT or --impure: this output evaluates purely.
 write-flake:
 	nix run .#write-flake

@@ -1,14 +1,8 @@
 { ... }:
 {
   config.my.overlays.lfbw =
-    # Linux-Fake-Background-Webcam (lfbw) on the Python 3.12 its .venv uses.
-    #
-    # nixpkgs ships none of mediapipe, pyvirtualcam or cmapy under those names, so
-    # they are packaged here from the exact artifacts pinned in the project's
-    # poetry.lock. The selfie segmentation model and the default background and
-    # foreground images are installed under $out/share/lfbw, and the source is
-    # patched to load them from there: lfbw otherwise resolves them relative to
-    # the current directory and would try to download the model at runtime.
+    # lfbw on Python 3.12. nixpkgs lacks mediapipe/pyvirtualcam/cmapy, so they are packaged from poetry.lock.
+    # Model and images go to $out/share/lfbw and the source is patched to load them there (it uses cwd and downloads otherwise).
     final: prev:
     let
       rev = "73eb71d9727ddda0489a63aa99983a34c7e27ea9";

@@ -40,14 +40,8 @@ hl.layer_rule({
 	ignore_alpha = 0.5,
 })
 
--- quickshell overlays draw full-screen surfaces with a mostly transparent
--- background. A high ignore_alpha makes Hyprland skip blurring those layers
--- entirely, so only ignore fully transparent pixels here.
---
--- swaync also matches: GTK4 advertises ext-background-effect-v1, so Hyprland
--- takes the blur region the client requests from CSS instead of the blur
--- flag. ignore_alpha still matters there because it drives the stencil that
--- clips the notification window's window-wide blur region down to the cards.
+-- A high ignore_alpha makes Hyprland skip blurring quickshell's mostly transparent full-screen layers.
+-- swaync: GTK4 supplies its own blur region (ext-background-effect-v1); ignore_alpha still drives the stencil clipping it to the cards.
 hl.layer_rule({
 	match = { namespace = "^(koda-.*|swaync-.*)$" },
 	blur = true,

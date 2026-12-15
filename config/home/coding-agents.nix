@@ -25,10 +25,7 @@
         "opencode"
       ];
 
-      # CODING_AGENTS (make's with= arg, or the gitignored .feature-overrides
-      # file) wins over the host's my.coding-agents.agents so a machine can
-      # drop agents for one rebuild — e.g. a customer project — without
-      # editing the config. `none` selects an agent-less machine.
+      # CODING_AGENTS overrides my.coding-agents.agents for one rebuild; `none` = no agents.
       parseAgents =
         raw:
         let
@@ -50,7 +47,6 @@
       agents = config.my.coding-agents.agents;
       wants = agent: lib.elem agent agents;
 
-      # Skill dirs per allowed agent; disallowed agents' dirs are not touched.
       skillDirs = [
         "$HOME/.agents/skills"
       ]
@@ -108,7 +104,6 @@
               $DRY_RUN_CMD ln -sfn "''${skillDir%/}" "$dest/$skill"
             done
           done
-          # Upstream skills named in the repo's list, linked from the pinned flake input.
           LIST="$SKILLS_DIR/upstream-skills.txt"
           if [ -f "$LIST" ]; then
             while read -r skill; do

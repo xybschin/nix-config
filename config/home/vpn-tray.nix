@@ -8,17 +8,13 @@
       ...
     }:
     {
-      # kdialog: dialogs (errors, profile names, confirmations);
-      # libnotify: notify-send for notifications.
       home.packages = with pkgs; [
         vpn-tray
         kdePackages.kdialog
         libnotify
       ];
 
-      # netbird-ui writes ~/.config/autostart/netbird.desktop itself and
-      # hijacks org.kde.StatusNotifierWatcher, emptying Waybar's tray.
-      # Mask it; vpn-tray (a plain StatusNotifierItem client) replaces it.
+      # netbird-ui hijacks StatusNotifierWatcher, emptying Waybar's tray; mask its autostart.
       xdg.configFile."autostart/netbird.desktop" = {
         force = true;
         text = ''
@@ -41,15 +37,11 @@
         };
 
         Service = {
-          # Plain launch: the daemon socket dir is group-only
-          # (netbird-wt0), granted via extraGroups in the NixOS netbird
-          # feature and picked up at login. (sg wrappers don't work under
-          # systemd --user: NoNewPrivileges makes setgroups fail.)
+          # Plain launch: socket dir is group-only (netbird-wt0, via extraGroups); sg fails under systemd --user.
           ExecStart = "${lib.getExe pkgs.vpn-tray} --only netbird";
           Restart = "on-failure";
           RestartSec = 2;
-          # Pinned for fenris's named client; patched daemon_addr() honours
-          # NB_DAEMON_ADDR before falling back to unit-based detection.
+          # Patched daemon_addr() honours NB_DAEMON_ADDR; pinned for fenris's named client.
           Environment = [ "NB_DAEMON_ADDR=unix:///var/run/netbird-wt0/sock" ];
         };
 

@@ -17,8 +17,7 @@ in
   };
 
   home.packages = with pkgs; [
-    # LSP servers (must match `vim.lsp.enable()` in
-    # config/home/_global/nvim/config/plugin/40_plugins.lua)
+    # LSP servers (keep in sync with `vim.lsp.enable()` in 40_plugins.lua)
     bash-language-server
     cmake-language-server
     docker-language-server
@@ -29,7 +28,7 @@ in
     tailwindcss-language-server
     typescript-language-server
 
-    # Formatters (must match `formatters_by_ft` in the conform setup)
+    # Formatters (keep in sync with `formatters_by_ft`)
     beautysh
     go # gofmt
     gotools # goimports

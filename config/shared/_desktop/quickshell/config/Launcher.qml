@@ -1,7 +1,6 @@
 import QtQuick
 import Quickshell
 
-// Application launcher.
 Overlay {
     id: root
     namespace: "koda-launcher"
@@ -16,7 +15,6 @@ Overlay {
 
     readonly property var tokens: query.toLowerCase().split(/\s+/).filter(t => t.length > 0)
 
-    // Matches on name and generic name.
     readonly property var results: Array.from(DesktopEntries.applications.values)
         .filter(e => !e.noDisplay && tokens.every(t =>
             e.name.toLowerCase().includes(t) || e.genericName.toLowerCase().includes(t)))
@@ -58,7 +56,6 @@ Overlay {
         return Quickshell.iconPath(entry.icon, true) || Quickshell.iconPath("application-x-executable")
     }
 
-    // Name as StyledText with the matched parts bold and underlined.
     function markup(text) {
         const lower = text.toLowerCase()
         const marked = new Array(text.length).fill(false)

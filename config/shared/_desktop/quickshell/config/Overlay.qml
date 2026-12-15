@@ -4,10 +4,7 @@ import Quickshell.Hyprland
 import Quickshell.Io
 import Quickshell.Wayland
 
-// A centred menu on the focused monitor. Covers the screen with a transparent
-// layer so a click outside the menu closes it, and takes exclusive keyboard
-// focus while open. `content` is instantiated fresh on every open, so menus
-// always start from a clean state.
+// `content` is instantiated fresh on every open.
 Scope {
     id: root
 
@@ -15,11 +12,9 @@ Scope {
     property string ipcTarget: ""
     property Component content
 
-    // Name of the monitor the menu is open on; empty when closed.
     property string activeMonitor: ""
     readonly property bool open: activeMonitor.length > 0
 
-    // Keys the content did not consume; Escape is handled here.
     signal keyPressed(var event)
 
     function show() {

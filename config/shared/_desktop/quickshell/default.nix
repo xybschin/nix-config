@@ -18,8 +18,6 @@ let
     radius = appearance.borderRadius;
     roundingPower = appearance.roundingPower;
     gapsOut = appearance.gapsOut;
-    # Koda palette by name (no alpha), for colours that are not the
-    # chrome roles below.
     palette = koda.palette;
     colors = {
       bg = argb c.base00 "B5";

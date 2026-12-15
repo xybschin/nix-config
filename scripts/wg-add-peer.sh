@@ -22,7 +22,6 @@
 #               only after the deploy succeeded
 set -euo pipefail
 
-# Re-exec inside a nix shell when tools are missing.
 missing=0
 for tool in wg sops jq qrencode; do command -v "$tool" >/dev/null || missing=1; done
 if [[ -z ${WG_ADD_PEER_IN_NIX:-} ]] && ((missing)); then
@@ -70,8 +69,6 @@ else
     address_expr=null
 fi
 
-# One evaluation: the address plan, plus the feature's allocation (which also
-# rejects duplicate names and addresses).
 if ! plan=$(CONFIG_ROOT=$root NIXPKGS_ALLOW_UNFREE=1 nix eval --impure --json \
     "$root#nixosConfigurations.atlas.config.my.wireguard.server" \
     --apply "w: { info = w.clientInfo; address = w.allocate { name = \"$name\"; address = $address_expr; }; }" \
@@ -94,14 +91,12 @@ mapfile -t TUNNEL_ROUTES < <(info '.info.routes[]')
 [[ -f $peers_file ]] || { echo "missing $peers_file" >&2; exit 1; }
 [[ -f $SOPS_AGE_KEY_FILE ]] || { echo "missing age key: $SOPS_AGE_KEY_FILE" >&2; exit 1; }
 
-# Server public key, derived from the private key in sops.
 server_pub=$(sops -d --extract '["wireguard_private_key"]' "$secrets_file" | wg pubkey)
 
 priv=$(wg genkey)
 pub=$(wg pubkey <<<"$priv")
 psk=$(wg genpsk)
 
-# Store the PSK (sops-nix decrypts it on atlas), then register the peer.
 sops set "$secrets_file" "[\"$psk_key\"]" "\"$psk\""
 
 lan_json=$(printf '%s\n' "${lans[@]:-}" | jq -R . | jq -s 'map(select(. != ""))')

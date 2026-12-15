@@ -1,8 +1,7 @@
 import Quickshell
 import Quickshell.Io
 
-// Monitor-profile switcher, fed by ~/.config/koda/monitor-menu.json as
-// [{ codepoint: "F5000", command: "…" }].
+// Fed by ~/.config/koda/monitor-menu.json: [{ codepoint: "F5000", command: "…" }].
 TileMenu {
     id: root
     namespace: "koda-monitormenu"

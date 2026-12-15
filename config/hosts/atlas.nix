@@ -36,16 +36,12 @@
       {
         networking.hostName = "atlas";
 
-        # Host identity for the WireGuard server; the cross-wiring with the
-        # infra network lives in the `self-hosted` feature.
         my.wireguard.server = {
           peersFile = ./_atlas/wg-peers.json;
           endpointHost = "atlas.bjarneschindler.dev";
         };
 
-        # Static network config — mirrors the VPS provider's cloud-init
-        # settings (/etc/network/interfaces.d/50-cloud-init.cfg). No DHCP
-        # server on this network; DHCP-only NixOS would boot without a link.
+        # Mirrors the provider's cloud-init config; no DHCP server on this network.
         networking = {
           useDHCP = false;
           interfaces.eth0 = {
@@ -74,8 +70,7 @@
           ];
         };
 
-        # Addressing is fully static; ignore RAs so the kernel stops
-        # trying (and failing) to install its own default route.
+        # Static addressing: ignore RAs so the kernel stops failing to install its own default route.
         boot.kernel.sysctl."net.ipv6.conf.eth0.accept_ra" = 0;
 
         sops = {

@@ -10,13 +10,11 @@
     }:
     let
       traefikIp = config.my.infra.services.traefik.ip;
-      # Baseline local DNS records for VPN clients; traefik fronts everything.
       seedHosts = ''[ "${traefikIp} pihole.bjarneschindler.dev", "${traefikIp} traefik.bjarneschindler.dev" ]'';
       seedMarker = "/var/lib/pihole/.dns-hosts-seeded";
     in
     {
       virtualisation.oci-containers.containers.pihole = {
-        # Moving tag, updated by podman-auto-update (see podman feature).
         image = "docker.io/pihole/pihole:latest";
         labels."io.containers.autoupdate" = "registry";
         capabilities = {
@@ -28,24 +26,17 @@
         environment = {
           TZ = "Europe/Berlin";
           FTLCONF_dns_listeningMode = "ALL";
-          # IPv4 only: the infra network has no IPv6, so a v6 upstream just
-          # fails with "Network unreachable".
+          # IPv4 only: the infra network has no IPv6 (v6 upstream fails "Network unreachable").
           FTLCONF_dns_upstreams = "9.9.9.9;149.112.112.112";
           FTLCONF_webserver_port = "8080";
-          # Deliberately no FTLCONF_dns_hosts: any FTLCONF_* var is read-only
-          # in the web UI. Local DNS records are managed in the UI and persist
-          # in /var/lib/pihole/pihole.toml; the baseline is seeded once below.
+          # No FTLCONF_dns_hosts: FTLCONF_* vars make the setting read-only in the web UI.
         };
-        # Pi-hole v6 reads FTLCONF_* env over pihole.toml; the password stays
-        # out of the world-readable nix store.
+        # FTLCONF_* env overrides pihole.toml; password stays out of the nix store.
         environmentFiles = [ config.sops.templates."pihole.env".path ];
         extraOptions = [ "--pids-limit=512" ];
       };
 
-      # Seed the baseline records once, before the container starts, by running
-      # pihole-FTL in a throwaway container on the same volume. The marker
-      # makes it one-shot, so records later edited or deleted in the web UI
-      # are never overwritten. Failure is non-fatal: DNS must still come up.
+      # Seed baseline records once (marker-guarded so UI edits survive); failure is non-fatal.
       systemd.services.podman-pihole.preStart = lib.mkAfter ''
         if [ ! -e ${seedMarker} ]; then
           if ${pkgs.podman}/bin/podman run --rm --network=none \
@@ -67,7 +58,6 @@
 
       systemd.tmpfiles.rules = [ "d /var/lib/pihole 0755 root root -" ];
 
-      # VPN clients -> pihole DNS only.
       my.infra.services.pihole = {
         ip = "10.0.2.2";
         vpnPorts = [

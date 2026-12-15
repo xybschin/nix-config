@@ -1,12 +1,10 @@
 #!/usr/bin/env bash
-# Colour-consumer lint: no consumer writes a hex literal of its own. The
-# palette-vs-Stylix assertions are the `theme` flake check, run by check.sh.
+# Palette-vs-Stylix assertions live in the `theme` flake check (check.sh).
 set -u
 
 cd "$(git rev-parse --show-toplevel)" || exit 1
 fail=0
 
-# Colour consumers take colours from config/_lib/koda.nix by name.
 consumers=(
   config/home/tmux.nix
   config/home/rex-rune.nix

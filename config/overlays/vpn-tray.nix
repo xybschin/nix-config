@@ -12,9 +12,7 @@
         hash = "sha256-sSdIt914fJcUlo0bldI4evtSsQqF0gtvmCb1ZHcBNY4=";
       };
 
-      # NixOS named NetBird clients are netbird-<name>.service with the daemon
-      # socket at /var/run/netbird-<name>/sock; upstream only knows
-      # netbird.service / netbird@<iface>.service.
+      # Support NixOS named NetBird clients (netbird-<name>.service, /var/run/netbird-<name>/sock).
       patches = [ ./vpn-tray-netbird-nixos.patch ];
 
       cargoHash = "sha256-s7QvNo/WAO0G4UTl7rqG/7yJsM1q4biU/mIN/geo+hE=";
@@ -29,8 +27,7 @@
         substituteInPlace $out/share/applications/vpn-tray.desktop \
           --replace-fail 'Exec=/usr/local/lib/vpn-tray/vpn-tray' "Exec=$out/bin/vpn-tray"
 
-        # vpn-tray looks up a plain `netbird` CLI on PATH; NixOS only provides
-        # per-client wrappers (netbird-wt0). Prepend a shim dir with a symlink.
+        # vpn-tray needs a plain `netbird` on PATH; NixOS only has per-client wrappers.
         mkdir -p $out/libexec/vpn-tray-shim
         ln -s ${final.lib.getExe final.netbird} $out/libexec/vpn-tray-shim/netbird
         wrapProgram $out/bin/vpn-tray \

@@ -7,11 +7,7 @@ import Quickshell.Hyprland
 ShellRoot {
     id: root
 
-    // QML singletons are created lazily on first access. Without touching the
-    // Hyprland singleton here, its IPC connection (and therefore
-    // Hyprland.focusedMonitor) would only be set up on the first `toggle`
-    // call, making that first keybind press a no-op. Touch it at startup so
-    // focusedMonitor is ready before the bar is ever opened.
+    // Singletons are lazy: touch Hyprland at startup so the first toggle isn't a no-op.
     Component.onCompleted: Hyprland.focusedMonitor
 
     Launcher {}
@@ -19,17 +15,11 @@ ShellRoot {
     MonitorMenu {}
     BarEars {}
 
-    // Empty string means the bar is closed. Otherwise holds the name of the
-    // Hyprland monitor the bar is currently open on.
     property string activeMonitor: ""
     property var wallpapers: []
-    // Monitor name -> wallpaper path, so each display can keep its own pick.
     property var monitorWallpapers: ({})
-    // Index of the keyboard-highlighted wallpaper while the bar is open.
     property int selectedIndex: 0
-    // True between openBar() and the deferred first selection (firstSelectTimer)
-    // being applied. While set, selection-driven repositioning is suppressed so
-    // the list is not scrolled before it has laid out.
+    // Suppresses selection-driven scrolling until the list has laid out.
     property bool selectingInitial: false
 
     function moveSelection(delta) {
@@ -54,7 +44,6 @@ ShellRoot {
         const confPath = "$HOME/.config/hypr/hyprpaper.conf"
         let script = `mkdir -p "$HOME/.config/hypr"`
         script += ` && [ -f "${confPath}" ] || : > "${confPath}"`
-        // Remove any existing wallpaper block for this monitor (handle multi-line blocks)
         script += ` && python3 -c "
 import sys
 path = sys.argv[1]
@@ -90,16 +79,11 @@ with open(path, 'w') as f:
             name = Hyprland.focusedMonitor ? Hyprland.focusedMonitor.name : ""
         }
         if (!name || name.length === 0) {
-            // focusedMonitor can still be unset on a very early press; nudge
-            // Hyprland and fall back to the first connected screen so the bar
-            // opens regardless.
+            // focusedMonitor can be unset on a very early press; fall back to the first screen.
             Hyprland.refreshMonitors()
             name = Quickshell.screens.length > 0 ? Quickshell.screens[0].name : ""
         }
-        // Select the first wallpaper shortly after the bar becomes visible
-        // (see firstSelectTimer): changing it in the same iteration the layer
-        // surface maps drops the border repaint until some other event forces
-        // a frame. Deferring it makes the first card's highlight render.
+        // Deferred: selecting in the same iteration the layer surface maps drops the border repaint.
         root.selectedIndex = -1
         root.selectingInitial = true
         root.activeMonitor = name
@@ -142,8 +126,7 @@ with open(path, 'w') as f:
         id: listProcess
         command: [
             "bash", "-c",
-            // -L: ~/wallpapers is an out-of-store symlink into the repo, and plain
-            // find does not descend into a symlinked argument.
+            // -L: ~/wallpapers is a symlink and plain find does not descend into it.
             "find -L \"$HOME/wallpapers\" -type f " +
             "\\( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' -o -iname '*.bmp' -o -iname '*.gif' -o -iname '*.tiff' -o -iname '*.avif' \\) " +
             "-print0 | sort -z | tr '\\0' '\\n'"
@@ -154,9 +137,7 @@ with open(path, 'w') as f:
             onStreamFinished: {
                 const lines = text.split("\n").map(s => s.trim()).filter(s => s.length > 0)
                 const next = lines.map(f => ({ original: f }))
-                // Only replace the model when the result actually differs.
-                // Reassigning an equal list rebuilds the ListView, which races
-                // the just-opened selection and makes the bar jump/repaint.
+                // Only replace the model on change; reassigning an equal list rebuilds the ListView and makes the bar jump.
                 const same = next.length === root.wallpapers.length
                     && next.every((w, i) => w.original === root.wallpapers[i].original)
                 if (!same)
@@ -217,15 +198,11 @@ with open(path, 'w') as f:
                     function onActiveChanged() {
                         if (bar.active) {
                             keyArea.forceActiveFocus()
-                            // Apply the deferred first selection once the
-                            // window is up (see firstSelectTimer).
                             firstSelectTimer.restart()
                         }
                     }
                 }
 
-                // Defer the initial selection slightly: selecting in the same
-                // iteration the layer surface maps can drop the border repaint.
                 Timer {
                     id: firstSelectTimer
                     interval: 80
@@ -263,13 +240,9 @@ with open(path, 'w') as f:
                     orientation: ListView.Horizontal
                     spacing: 2
                     clip: true
-                    // Populate only while open so the delegates (and their
-                    // cached textures) are rebuilt on every open instead of
-                    // being reused stale after the hidden surface released them.
+                    // Populate only while open so delegates and textures are rebuilt, not reused stale.
                     model: bar.active ? root.wallpapers : []
-                    // The list must never steal keyboard focus from keyArea,
-                    // otherwise arrow keys scroll the view instead of moving
-                    // the selection.
+                    // Must not steal focus from keyArea, or arrow keys scroll instead of selecting.
                     focus: false
                     keyNavigationEnabled: false
 
@@ -292,19 +265,14 @@ with open(path, 'w') as f:
 
                     delegate: Rectangle {
                         id: card
-                        // A delegate that declares any `required property` no
-                        // longer receives the implicit `index`/`modelData`
-                        // context properties, so `index` must be declared too.
+                        // A `required property` removes implicit `index`, so declare it.
                         required property int index
                         required property var modelData
 
                         readonly property bool selected: bar.active && index === root.selectedIndex
 
                         width: Math.round(height * 16 / 9)
-                        // Fixed height rather than wallpaperList.height: the
-                        // list's own size is not settled on the first layout
-                        // pass, so sizing delegates from it left the first
-                        // cards inconsistent.
+                        // Fixed height: wallpaperList.height is unsettled on first layout and made the first cards inconsistent.
                         height: bar.implicitHeight - 2
                         color: Theme.palette.bg
                         border.width: 1
@@ -324,9 +292,7 @@ with open(path, 'w') as f:
                                 cache: true
                                 sourceSize.width: 320
                                 sourceSize.height: 180
-                                // Subtle zoom on the selected thumbnail. It is
-                                // scaled inside the clipped frame above so it
-                                // never overflows the card or its 1px border.
+                                // Scaled inside the clipped frame so it never overflows the card border.
                                 scale: card.selected ? 1.12 : 1.0
                                 transformOrigin: Item.Center
                                 Behavior on scale {
@@ -335,8 +301,6 @@ with open(path, 'w') as f:
                             }
                         }
 
-                        // Dim the unselected cards while the bar is open so the
-                        // highlighted one is obvious at a glance.
                         Rectangle {
                             anchors.fill: parent
                             color: Theme.palette.bg

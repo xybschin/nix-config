@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Evaluate every flake configuration (nixos/darwin) and report failures.
 set -u
 
 : "${CONFIG_ROOT:=$(git rev-parse --show-toplevel)}"
@@ -34,9 +33,6 @@ check darwinConfigurations system.drvPath
 
 echo "$checked checked, $ok ok, $((checked - ok)) failed"
 
-# Every flake check declared for this system: the theme assertions and the
-# generated flake.nix being in sync. Anything added to `perSystem.checks`
-# is picked up here without editing this script.
 system=$(nix eval --impure --raw --expr 'builtins.currentSystem')
 names=$(nix eval --impure --json ".#checks.\"$system\"" --apply 'builtins.attrNames' \
   | tr -d '[]"' | tr ',' ' ') || names=""

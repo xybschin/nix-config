@@ -7,9 +7,8 @@
 let
   isDarwin = host: lib.hasSuffix "-darwin" host.system;
 
-  # Everything a Home needs, independent of any System configuration.
-  # `specialArgs` must stay separate from `modules`: features use `inputs`
-  # inside `imports`.
+  # `specialArgs` stays separate from `modules`: features use `inputs` inside `imports`.
+  # Home Manager is wired by hand: flake-aspects' `forward` would leave extraSpecialArgs/useUserPackages behind.
   homeFor = host: {
     specialArgs = {
       inherit inputs;
@@ -89,7 +88,6 @@ let
   hostsOfKind = kind: lib.filterAttrs (_: host: kindOf host == kind) config.my.hosts;
 in
 {
-  # The two module sets every host configuration is built from.
   flake-file.inputs = {
     home-manager = {
       url = "github:nix-community/home-manager/master";

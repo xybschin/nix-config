@@ -12,8 +12,6 @@
     let
       cfg = config.my.wireguard.server;
 
-      # Managed by scripts/wg-add-peer.sh: one entry per device with its tunnel
-      # address, public key and optional LAN behind it.
       peers = builtins.fromJSON (builtins.readFile cfg.peersFile);
       usedNames = map (p: p.name) peers;
       usedAddresses = map (p: p.address) peers;
@@ -31,7 +29,6 @@
         ipv4.hostsOf cfg.subnet
       );
 
-      # Pick (or validate) the tunnel address for a new peer.
       allocate =
         {
           name,
@@ -50,7 +47,6 @@
         else
           address;
 
-      # Repo-relative, so scripts can find the files in the work tree.
       repoRelative = p: lib.removePrefix "${inputs.self}/" (toString p);
     in
     {
@@ -153,18 +149,15 @@
             peers = map (p: {
               inherit (p) publicKey;
               presharedKeyFile = config.sops.secrets.${pskKey p.name}.path;
-              # Tunnel address, plus any LAN routed behind the peer.
               allowedIPs = [ "${p.address}/32" ] ++ (p.lan or [ ]);
             }) peers;
           };
         };
 
-        # The port is opened on the WAN here; the interface itself is fully
-        # trusted so clients reach the local services without further rules.
+        # Port is open on the WAN; the interface is trusted so clients reach local services.
         networking.firewall = {
           allowedUDPPorts = [ cfg.port ];
           trustedInterfaces = [ cfg.interface ];
-          # VPN clients <-> home LAN behind a peer (routed over the tunnel).
           extraForwardRules = ''
             iifname "${cfg.interface}" oifname "${cfg.interface}" accept
           '';

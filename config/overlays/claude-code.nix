@@ -1,25 +1,8 @@
 { ... }:
 {
   config.my.overlays.claude-code =
-    # claude-code on Anthropic's newest release.
-    #
-    # nixpkgs pins claude-code to the release that was current when the pin was
-    # last updated, and Anthropic ships releases daily, so the pin trails by a
-    # few days. Anthropic publishes a plain-text `latest` pointer and a
-    # per-release manifest carrying the sha256 of every platform binary, so the
-    # newest release can be resolved while the flake is evaluated:
-    #
-    #   https://downloads.claude.ai/claude-code-releases/latest
-    #   https://downloads.claude.ai/claude-code-releases/<version>/manifest.zst.json
-    #
-    # Only the version and the binary move: nixpkgs' own package definition stays
-    # responsible for the wrapper flags, the runtime dependencies and the install
-    # check, which fails the build if the release does not behave as expected.
-    #
-    # Evaluation is impure: the release is looked up during evaluation, which the
-    # Makefile and scripts/check.sh already do with --impure. CLAUDE_CODE_VERSION
-    # pins the lookup: set it to a version to build that release, or to "nixpkgs"
-    # to keep the version nixpkgs pins (which needs no network at all).
+    # Newest release, resolved impurely at eval time. CLAUDE_CODE_VERSION pins a
+    # version, or "nixpkgs" keeps nixpkgs' version (no network).
     final: prev:
     let
       releaseBase = "https://downloads.claude.ai/claude-code-releases";

@@ -45,7 +45,6 @@
 
       services.vscode-server.enable = true;
 
-      # Open files/URLs with the Windows default handler via explorer.exe.
       environment.systemPackages = [
         (pkgs.writeShellScriptBin "xdg-open" ''
           t="''${1:-.}"
@@ -64,9 +63,8 @@
         enable = true;
         wslConf.automount.root = "/mnt";
         defaultUser = "dev";
-        # interop.register stays false: WSL2 already registers WSLInterop itself
-        # and makes /proc/sys/fs/binfmt_misc read-only, so re-registering makes
-        # systemd-binfmt.service fail on every switch.
+        # interop.register stays false: WSL2 registers WSLInterop itself and makes
+        # binfmt_misc read-only, so re-registering fails systemd-binfmt.service.
       };
 
       services.logind.enable = true;

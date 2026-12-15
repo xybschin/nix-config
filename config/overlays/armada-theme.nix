@@ -1,7 +1,7 @@
 { ... }:
 {
   config.my.overlays.armada-theme =
-    # Not packaged in nixpkgs; fetched from the VS Code Marketplace.
+    # Not in nixpkgs; fetched from the VS Code Marketplace.
     final: prev: {
       vscode-extensions = prev.vscode-extensions // {
         davidseptimus = (prev.vscode-extensions.davidseptimus or { }) // {
