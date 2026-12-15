@@ -1,7 +1,18 @@
 { ... }:
 {
+  # No nixpkgs follows: overriding it changes the derivation hashes and misses the binary cache.
+  config.flake-file.inputs.rex-rune.url = "github:shuv1337/rex-rune";
+
+  config.my.aspects."rex-rune".nixos.nix.settings = {
+    extra-substituters = [ "https://rex-rune.cachix.org" ];
+    extra-trusted-public-keys = [
+      "rex-rune.cachix.org-1:a4YAUumUdnqntmKL5x1x7tg5v6JQ7Th2S8oBIZlO71E="
+    ];
+  };
+
   config.my.aspects."rex-rune".homeManager =
     {
+      inputs,
       kodaLib,
       pkgs,
       ...
@@ -63,6 +74,8 @@
       };
     in
     {
+      home.packages = [ inputs.rex-rune.packages.${pkgs.stdenv.hostPlatform.system}.default ];
+
       xdg.configFile."rex-rune/themes/koda.toml".source = theme;
     };
 }
