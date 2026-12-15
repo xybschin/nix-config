@@ -9,11 +9,8 @@
     let
       isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
 
-      # Koda Dark palette from koda.nvim
-      # (lua/koda/palette/dark.lua). Pinned rather than derived from the
-      # Stylix base16 scheme: the koda-dark.yaml conversion drops the
-      # highlight/info/success/pink/cyan tokens and maps danger to a grey,
-      # while dark.lua keeps them as the soft, muted hues below.
+      # Colours come from the Koda palette (config/_lib/koda.nix), not the
+      # Stylix base16 scheme, which has no slot for fg, info, orange, green.
       # Saved ID is `custom:koda`; the [terminal] section is the paired
       # terminal theme used when the terminal theme follows chrome. The
       # ANSI mapping follows upstream's foot extra for this palette.
@@ -21,30 +18,12 @@
       # Chrome surfaces sit just above `bg`, as in upstream's built-ins
       # (Charcoal Atelier: ground #161616, popover #262626): the tab and
       # session pickers are a blurred `popover` panel, so Koda's coarse
-      # `line`/`dim` steps made them read as a bright grey slab. `rail`
-      # and `pop` interpolate bg->line, and `line`/`dim` are reused one
-      # step up as the raised surface and strong border.
-      p = {
-        bg = "#101010";
-        fg = "#b0b0b0";
-        dim = "#474747";
-        line = "#272727";
-        rail = "#1a1a1a";
-        pop = "#232323";
-        edge = "#333333";
-        keyword = "#777777";
-        emphasis = "#ffffff";
-        const = "#d9ba73";
-        warning = "#d9ba73";
-        danger = "#ff7676";
-        success = "#86cd82";
-        info = "#8ebeec";
-        highlight = "#458ee6";
-        orange = "#ff5733";
-        green = "#14ba19";
-        pink = "#f2a4db";
-        cyan = "#5abfb5";
-      };
+      # `line`/`dim` steps made them read as a bright grey slab. `rail`,
+      # `pop` and `edge` are derived tints between bg, line and dim, and
+      # `line`/`dim` are reused one step up as the raised surface and
+      # strong border.
+      koda = import ../_lib/koda.nix { inherit lib; };
+      p = koda.palette // { inherit (koda.tints) rail pop edge; };
 
       theme = (pkgs.formats.toml { }).generate "rex-rune-koda.toml" {
         name = "Koda Dark";
