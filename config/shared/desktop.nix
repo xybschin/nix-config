@@ -20,7 +20,6 @@
         aspects."xdg-mime-apps"
         vscode
         xembsni
-        vpn-tray
       ];
 
       desktop.nixos =

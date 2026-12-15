@@ -3,6 +3,8 @@
   config.my.aspects =
     { aspects, ... }:
     {
+      # vpn-tray is inseparable: the module below disables netbird-ui, loosens perms and adds polkit for it.
+      netbird.includes = with aspects; [ vpn-tray ];
 
       netbird.nixos =
         { hostUser, lib, ... }:
