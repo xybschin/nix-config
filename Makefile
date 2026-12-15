@@ -43,10 +43,15 @@ up:
 	git add flake.lock
 	git commit -m "chore: bump dependencies"
 
+# Regenerate flake.nix from the flake-file.inputs declarations in config/.
+# No CONFIG_ROOT or --impure: this output evaluates purely.
+write-flake:
+	nix run .#write-flake
+
 check:
 	CONFIG_ROOT=$(CONFIG_ROOT) NIXPKGS_ALLOW_UNFREE=1 ./scripts/check.sh
 
-.PHONY: submodules nixos nixos-remote nixos-install wg-peer age-key darwin up check clean-all
+.PHONY: submodules nixos nixos-remote nixos-install wg-peer age-key darwin up write-flake check clean-all
 
 clean-all:
 	sudo nix-collect-garbage -d
