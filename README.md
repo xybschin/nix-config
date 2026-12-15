@@ -29,6 +29,17 @@ On WSL, the 1Password SSH bridge (`config/home/1password.nix`) forwards the
 Windows OpenSSH agent via `npiperelay.exe`. This binary must be on the Windows
 `PATH` (i.e. reachable from WSL as `npiperelay.exe`).
 
+### Regenerate flake.nix
+
+`flake.nix` is generated from the `flake-file.inputs` declarations in
+`config/`. After adding or changing an input:
+
+```bash
+nix run .#write-flake
+```
+
+`make check` fails if `flake.nix` is out of sync with the modules.
+
 ### Check every configuration evaluates
 
 ```bash
