@@ -1,6 +1,6 @@
 { ... }:
 {
-  config.my.features.home.lfbw =
+  config.my.aspects.lfbw.homeManager =
     {
       config,
       lib,

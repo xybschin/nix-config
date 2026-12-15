@@ -1,23 +1,30 @@
 {
+  config,
   inputs,
   ...
 }:
 {
-  # Only atlas is partitioned declaratively.
   config.flake-file.inputs.disko = {
     url = "github:nix-community/disko";
     inputs.nixpkgs.follows = "nixpkgs";
   };
 
+  config.my.aspects =
+    { aspects, ... }:
+    {
+      atlas.includes = with aspects; [
+        base
+        self-hosted
+        tmux
+      ];
+    };
+
   config.my.hosts.atlas = {
     system = "x86_64-linux";
     username = "moonz";
     isWsl = false;
+    aspect = config.my.aspects.atlas;
 
-    nixos.features = [
-      "common"
-      "self-hosted"
-    ];
     nixos.extraModules = [
       ./_atlas/hardware.nix
       ./_atlas/disko.nix
@@ -90,10 +97,5 @@
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHsuUETmjldV9vbB5kg3NlXNWeL5OL8VhX9qbGHMVsFo"
         ];
       };
-
-    home.features = [
-      "global"
-      "tmux"
-    ];
   };
 }

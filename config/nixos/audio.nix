@@ -1,6 +1,6 @@
 { ... }:
 {
-  config.my.features.nixos.audio = { pkgs, ... }: {
+  config.my.aspects.audio.nixos = { pkgs, ... }: {
     environment.systemPackages = with pkgs; [
       pwvucontrol
       easyeffects

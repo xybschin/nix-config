@@ -1,13 +1,20 @@
-{ ... }:
+{ config, ... }:
 {
+  config.my.aspects =
+    { aspects, ... }:
+    {
+      macbook.includes = with aspects; [
+        workstation
+        aerospace
+      ];
+    };
+
   config.my.hosts.macbook = {
     system = "aarch64-darwin";
     username = "bjarne";
     isWsl = false;
+    aspect = config.my.aspects.macbook;
 
-    darwin.features = [
-      "common"
-    ];
     darwin.configuration = { pkgs, ... }: {
       nix.enable = false;
       system.primaryUser = "bjarne";
@@ -26,21 +33,10 @@
       ];
     };
 
-    home.features = [
-      "global"
-      "git-identity"
-      "1password"
-      "coding-agents"
-      "devenv"
-      "aerospace"
-      "rex"
-      "rex-rune"
-    ];
     home.configuration = { pkgs, ... }: {
       my.coding-agents.agents = [ "opencode" ];
 
-      # Hand-written hosts live in ~/.ssh/config.d/ (outside the repo) so they
-      # can change without a rebuild; Nix still owns ~/.ssh/config itself.
+      # Hand-written hosts live outside the repo so they change without a rebuild.
       programs.ssh.includes = [ "~/.ssh/config.d/*" ];
 
       programs.ssh.settings.atlas = {

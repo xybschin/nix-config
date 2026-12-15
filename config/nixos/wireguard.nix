@@ -1,6 +1,6 @@
 { ... }:
 {
-  config.my.features.nixos.wireguard =
+  config.my.aspects.wireguard.nixos =
     { pkgs, ... }:
     {
       networking.wireguard.enable = true;

@@ -1,15 +1,11 @@
 { ... }:
 {
-  # Traefik as an OCI container on the infra network. Routing
-  # uses the file provider only: no container socket is mounted, since a
-  # podman socket in a container is root on the host. Backends are reached
-  # by their static container IPs.
-  config.my.features.nixos.traefik =
+  # File provider only: a mounted podman socket would be root on the host.
+  config.my.aspects.traefik.nixos =
     { config, pkgs, ... }:
     let
       certDomain = "bjarneschindler.dev";
       piholeIp = config.my.infra.services.pihole.ip;
-      # Host group that can read the cert; the container joins it by gid.
       certGid = 2001;
 
       yaml = pkgs.formats.yaml { };

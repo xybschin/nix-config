@@ -1,6 +1,6 @@
 { ... }:
 {
-  config.my.features.nixos.boot = { lib, ... }: {
+  config.my.aspects.boot.nixos = { lib, ... }: {
     boot = {
       loader = {
         systemd-boot = {

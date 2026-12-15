@@ -5,7 +5,7 @@
     flake = false;
   };
 
-  config.my.features.home.coding-agents =
+  config.my.aspects.coding-agents.homeManager =
     {
       config,
       inputs,

@@ -1,6 +1,6 @@
 { ... }:
 {
-  config.my.features.home.aerospace =
+  config.my.aspects.aerospace.homeManager =
     { lib, ... }:
     let
       mainMod = "alt";

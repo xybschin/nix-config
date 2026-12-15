@@ -1,6 +1,6 @@
 { ... }:
 {
-  config.my.features.nixos.printing = { pkgs, ... }: {
+  config.my.aspects.printing.nixos = { pkgs, ... }: {
     services.printing = {
       enable = true;
       drivers = with pkgs; [

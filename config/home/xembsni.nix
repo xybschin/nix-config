@@ -1,6 +1,6 @@
 { ... }:
 {
-  config.my.features.home.xembsni =
+  config.my.aspects.xembsni.homeManager =
     {
       lib,
       pkgs,

@@ -12,7 +12,7 @@ let
 
 in
 {
-  config.my.features.nixos.brave-browser =
+  config.my.aspects.brave-browser.nixos =
     {
       config,
       inputs,

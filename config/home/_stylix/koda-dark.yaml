@@ -4,7 +4,7 @@ author: "oskarnurm"
 # upstream koda's monochrome editor mapping (variables/strings/functions
 # all collapsed to fg greys/white). Stylix and friends read those slots
 # semantically -- GTK accent/destructive/success/warning, terminal ANSI
-# colours, herdr red/green/blue/... -- so they carry upstream koda's
+# colours -- so they carry upstream koda's
 # extra hues instead (danger/success/cyan/highlight/pink, as pinned in
 # config/home/rex-rune.nix). With white/grey there, accent and
 # destructive buttons and text selection rendered white-on-white /

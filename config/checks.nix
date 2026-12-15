@@ -38,7 +38,7 @@
             base0F = "danger";
           };
 
-          yaml = builtins.readFile ./shared/_stylix/koda-dark.yaml;
+          yaml = builtins.readFile ./home/_stylix/koda-dark.yaml;
           yamlSlot =
             slot:
             let

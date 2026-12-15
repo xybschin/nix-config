@@ -1,9 +1,7 @@
 { ... }:
 {
-  # Pi-hole as an OCI container on the infra network, like the old VPS.
-  # Nothing is published to the host; WireGuard clients reach it by routing
-  # to the container IP (see the infra-network feature).
-  config.my.features.nixos.pihole =
+  # Reached by WireGuard clients routing to the container IP; nothing is published to the host.
+  config.my.aspects.pihole.nixos =
     {
       config,
       lib,

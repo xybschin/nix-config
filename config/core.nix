@@ -1,5 +1,7 @@
-{ lib, ... }:
+{ lib, inputs, ... }:
 {
+  config.flake-file.inputs.flake-aspects.url = "github:denful/flake-aspects";
+
   options.my = {
     lib = lib.mkOption {
       type = lib.types.attrsOf lib.types.anything;
@@ -26,19 +28,16 @@
         config/overlays.nix composes them into flake.overlays.default.
       '';
     };
-    features = {
-      nixos = lib.mkOption {
-        type = lib.types.attrsOf lib.types.deferredModule;
-        default = { };
-      };
-      home = lib.mkOption {
-        type = lib.types.attrsOf lib.types.deferredModule;
-        default = { };
-      };
-      darwin = lib.mkOption {
-        type = lib.types.attrsOf lib.types.deferredModule;
-        default = { };
-      };
+    aspects = lib.mkOption {
+      type = (inputs.flake-aspects.lib lib).types.aspectsType { };
+      default = { };
+      description = ''
+        The feature registry. One aspect is one feature; its `nixos`,
+        `darwin` and `homeManager` attributes are that feature's module for
+        each class, and `includes` names the aspects it is composed of.
+        A host is built by resolving its aspect for a class, which flattens
+        the include graph into `imports`.
+      '';
     };
     hosts = lib.mkOption {
       type = lib.types.attrsOf (
@@ -50,13 +49,12 @@
               type = lib.types.bool;
               default = false;
             };
+            # The aspect value, not its name: a typo becomes a missing-attribute error
+            # instead of silently dropping the host's whole feature set.
+            aspect = lib.mkOption { type = lib.types.raw; };
             nixos = lib.mkOption {
               type = lib.types.submodule {
                 options = {
-                  features = lib.mkOption {
-                    type = lib.types.listOf lib.types.str;
-                    default = [ ];
-                  };
                   extraModules = lib.mkOption {
                     type = lib.types.listOf lib.types.deferredModule;
                     default = [ ];
@@ -67,14 +65,11 @@
                   };
                 };
               };
+              default = { };
             };
             darwin = lib.mkOption {
               type = lib.types.submodule {
                 options = {
-                  features = lib.mkOption {
-                    type = lib.types.listOf lib.types.str;
-                    default = [ ];
-                  };
                   extraModules = lib.mkOption {
                     type = lib.types.listOf lib.types.deferredModule;
                     default = [ ];
@@ -85,14 +80,11 @@
                   };
                 };
               };
+              default = { };
             };
             home = lib.mkOption {
               type = lib.types.submodule {
                 options = {
-                  features = lib.mkOption {
-                    type = lib.types.listOf lib.types.str;
-                    default = [ ];
-                  };
                   extraModules = lib.mkOption {
                     type = lib.types.listOf lib.types.deferredModule;
                     default = [ ];
@@ -103,6 +95,7 @@
                   };
                 };
               };
+              default = { };
             };
           };
         }

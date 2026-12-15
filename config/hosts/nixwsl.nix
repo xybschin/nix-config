@@ -1,22 +1,30 @@
 {
+  config,
   inputs,
   ...
 }:
 {
-  # The WSL host is the only consumer of these.
   config.flake-file.inputs = {
     nixos-wsl.url = "github:nix-community/NixOS-WSL";
     vscode-server.url = "github:nix-community/nixos-vscode-server";
   };
 
+  config.my.aspects =
+    { aspects, ... }:
+    {
+      nixwsl.includes = with aspects; [
+        dev
+        tmux
+        dotnet
+      ];
+    };
+
   config.my.hosts.nixwsl = {
     system = "x86_64-linux";
     username = "dev";
     isWsl = true;
+    aspect = config.my.aspects.nixwsl;
 
-    nixos.features = [
-      "common"
-    ];
     nixos.extraModules = [
       inputs.nixos-wsl.nixosModules.wsl
       inputs.vscode-server.nixosModules.default
@@ -68,16 +76,7 @@
       };
     };
 
-    home.features = [
-      "global"
-      "1password"
-      "coding-agents"
-      "devenv"
-      "tmux"
-      "dotnet"
-    ];
-    home.configuration = { pkgs, ... }: {
-      # Enables CLI theming (opencode, zsh, fzf, lazygit, ...) with koda-dark
+    home.configuration = { lib, pkgs, ... }: {
       stylix = {
         enable = true;
         autoEnable = false;
@@ -96,10 +95,9 @@
         (pkgs.writeShellScriptBin "code" "exec code.exe --remote \"wsl+\${WSL_DISTRO_NAME}\" \"$@\"")
       ];
 
-      home.sessionPath = [ "$HOME/.bun/bin" ];
+      # mkBefore: keeps this ahead of $HOME/.dotnet/tools regardless of merge order.
+      home.sessionPath = lib.mkBefore [ "$HOME/.bun/bin" ];
 
-      # Use the Windows 1Password CLI (op.exe) through WSL interop instead of
-      # installing the Linux one.
       home.shellAliases.op = "op.exe";
 
       home.sessionVariables = {

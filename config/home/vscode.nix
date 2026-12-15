@@ -1,12 +1,10 @@
 { ... }:
 {
-  config.my.features.home."shared.vscode" =
+  config.my.aspects.vscode.homeManager =
     { config, pkgs, ... }:
     let
       fonts = config.stylix.fonts;
 
-      # Stylix's factor for pt -> px, plus the ratios it uses for the
-      # secondary font sizes.
       px = fonts.sizes.terminal * 4.0 / 3.0;
 
       vscodeWithPasswordStore = pkgs.vscode.override {
@@ -14,14 +12,11 @@
       };
     in
     {
-      # NOTE: do not wrap this in `pkgs.vscode-with-extensions`. That wrapper
-      # hard-codes `--extensions-dir` to its own (empty) extension store path,
-      # which makes VS Code ignore the extensions Home Manager links into
-      # `~/.vscode/extensions`.
+      # Do not wrap in `pkgs.vscode-with-extensions`: it hard-codes `--extensions-dir`,
+      # so VS Code ignores extensions Home Manager links into `~/.vscode/extensions`.
 
-      # Stylix's VS Code target writes `workbench.colorTheme = "Stylix"`, which
-      # cannot be overridden per key. Theme VS Code here and mirror Stylix's
-      # font settings below instead (same approach as tmux, waybar).
+      # Stylix's target sets workbench.colorTheme = "Stylix" (not overridable per key),
+      # so theme here and mirror its font settings below.
       stylix.targets.vscode.enable = false;
 
       programs.vscode = {
@@ -35,9 +30,7 @@
             catppuccin.catppuccin-vsc-icons
           ];
           userSettings = (import ./_vscode/settings.nix) // {
-            # Installing an extension is not enough — VS Code only activates a
-            # theme when the setting names one of the ids the extension
-            # contributes.
+            # VS Code only activates a theme named by an id the extension contributes.
             "workbench.colorTheme" = "Armada";
             "workbench.iconTheme" = "catppuccin-mocha";
 

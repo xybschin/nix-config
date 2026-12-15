@@ -1,10 +1,8 @@
 { ... }:
 {
-  config.my.features.home.dotnet =
+  config.my.aspects.dotnet.homeManager =
     { pkgs, ... }:
     let
-      # One combined host, so `dotnet --list-sdks/--list-runtimes` sees
-      # everything and DOTNET_ROOT has a single place to point at.
       dotnet = import ../_lib/dotnet.nix { inherit pkgs; };
     in
     {

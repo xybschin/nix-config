@@ -1,6 +1,6 @@
 { ... }:
 {
-  config.my.features.nixos.razer =
+  config.my.aspects.razer.nixos =
     { pkgs, ... }:
     let
       mouseSettings = {

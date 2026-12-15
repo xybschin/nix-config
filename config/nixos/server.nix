@@ -1,6 +1,6 @@
 { ... }:
 {
-  config.my.features.nixos.server =
+  config.my.aspects.server.nixos =
     { pkgs, ... }:
     {
       services.openssh = {

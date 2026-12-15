@@ -18,6 +18,7 @@
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    flake-aspects.url = "github:denful/flake-aspects";
     flake-file.url = "github:denful/flake-file";
     flake-parts.url = "github:hercules-ci/flake-parts";
     home-manager = {
@@ -37,6 +38,5 @@
     };
     stylix.url = "github:nix-community/stylix";
     vscode-server.url = "github:nix-community/nixos-vscode-server";
-    waybar-audio-control.url = "github:xybschin/waybar-audio-control";
   };
 }

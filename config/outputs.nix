@@ -30,7 +30,7 @@ let
         );
       }
     ]
-    ++ (map (f: config.my.features.home.${f}) host.home.features)
+    ++ [ (host.aspect.resolve { class = "homeManager"; }) ]
     ++ host.home.extraModules
     ++ [ host.home.configuration ];
   };
@@ -70,7 +70,7 @@ let
           nixpkgs.config.allowUnfree = true;
         }
       ]
-      ++ (map (f: config.my.features.${kind}.${f}) hostKind.features)
+      ++ [ (host.aspect.resolve { class = kind; }) ]
       ++ hostKind.extraModules
       ++ [
         hostKind.configuration

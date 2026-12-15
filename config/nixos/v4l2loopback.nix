@@ -1,6 +1,6 @@
 { ... }:
 {
-  config.my.features.nixos.v4l2loopback =
+  config.my.aspects.v4l2loopback.nixos =
     { config, lib, ... }:
     let
       cfg = config.my.v4l2loopback;

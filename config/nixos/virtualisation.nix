@@ -1,6 +1,6 @@
 { ... }:
 {
-  config.my.features.nixos.virtualisation =
+  config.my.aspects.virtualisation.nixos =
     {
       pkgs,
       hostUser,

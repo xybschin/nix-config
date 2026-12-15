@@ -11,11 +11,11 @@ COST=$(echo "$input" | jq -r '.cost.total_cost_usd // 0')
 DURATION_MS=$(echo "$input" | jq -r '.cost.total_duration_ms // 0')
 PCT=$(echo "$input" | jq -r '.context_window.used_percentage // 0' | cut -d. -f1)
 
-AMBER=$'\033[38;2;@CONST@m'   # koda const - accent
-GRAY=$'\033[38;2;@KEYWORD@m'   # koda keyword - neutral
-MUTED=$'\033[38;2;@COMMENT@m'   # koda comment - muted
-WHITE=$'\033[38;2;@EMPHASIS@m'  # koda emphasis - focus
-RED=$'\033[38;2;@DANGER@m'     # koda danger
+AMBER=$'\033[38;2;@CONST@m'
+GRAY=$'\033[38;2;@KEYWORD@m'
+MUTED=$'\033[38;2;@COMMENT@m'
+WHITE=$'\033[38;2;@EMPHASIS@m'
+RED=$'\033[38;2;@DANGER@m'
 BOLD=$'\033[1m'
 RESET=$'\033[0m'
 

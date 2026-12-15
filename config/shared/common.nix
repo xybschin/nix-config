@@ -1,6 +1,6 @@
 { ... }:
 {
-  config.my.features.nixos.common =
+  config.my.aspects.common.nixos =
     {
       pkgs,
       hostUser,
@@ -70,8 +70,7 @@
         };
       };
 
-      # Optional host-local trust anchors are folded into security.pki.caBundle,
-      # which the Nix daemon exposes to its network clients.
+      # Host-local CAs go into security.pki.caBundle, which the Nix daemon uses.
       security.pki.certificateFiles = localCaFiles;
 
       fonts.fontconfig = {
@@ -90,5 +89,38 @@
       programs.nix-ld.enable = true;
 
       system.stateVersion = "25.11";
+    };
+
+  config.my.aspects.common.darwin =
+    {
+      pkgs,
+      hostUser,
+      ...
+    }:
+    {
+      time.timeZone = "Europe/Berlin";
+
+      nixpkgs.config.allowUnfree = true;
+
+      nix = {
+        package = pkgs.nix;
+        settings = {
+          # cache.nixos.org and its key come from nix-darwin defaults.
+          trusted-users = [ "root" ] ++ [ hostUser ];
+          experimental-features = [
+            "nix-command"
+            "flakes"
+          ];
+        };
+      };
+
+      programs.zsh.enable = true;
+
+      security.pam.services.sudo_local.touchIdAuth = true;
+
+      homebrew = {
+        enable = true;
+        onActivation.cleanup = "zap";
+      };
     };
 }

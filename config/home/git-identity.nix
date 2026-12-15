@@ -1,6 +1,6 @@
 { ... }:
 {
-  config.my.features.home.git-identity = { ... }: {
+  config.my.aspects.git-identity.homeManager = { ... }: {
     programs.git = {
       enable = true;
       settings = {

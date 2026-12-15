@@ -1,33 +1,28 @@
-{ ... }:
+{ config, ... }:
 {
+  config.my.aspects =
+    { aspects, ... }:
+    {
+      fenris.includes = with aspects; [
+        desktop
+        gaming
+        librepods
+        razer
+        v4l2loopback
+        lfbw
+        virtualisation
+        podman
+        wireguard
+        netbird
+        aspects."rex-rune"
+      ];
+    };
+
   config.my.hosts.fenris = {
     system = "x86_64-linux";
     username = "moonz";
     isWsl = false;
-
-    nixos.features = [
-      "common"
-      "desktop"
-      "hyprland"
-      "audio"
-      "bluetooth"
-      "librepods"
-      "boot"
-      "1password"
-      "brave-browser"
-      "gnome-keyring"
-      "gaming"
-      "razer"
-      "logiops"
-      "usb-auto-mount"
-      "virtualisation"
-      "podman"
-      "printing"
-      "wireguard"
-      "v4l2loopback"
-      "localsend"
-      "netbird"
-    ];
+    aspect = config.my.aspects.fenris;
 
     nixos.extraModules = [ ./_fenris/hardware.nix ];
     nixos.configuration = { pkgs, ... }: {
@@ -36,8 +31,7 @@
         networkmanager.enable = true;
         hostName = "fenris";
       };
-      # rex-rune binary cache:
-      # https://github.com/shuv1337/rex-rune/blob/master/docs/nix.md#binary-cache-cachix
+      # rex-rune cache: https://github.com/shuv1337/rex-rune/blob/master/docs/nix.md#binary-cache-cachix
       nix.settings = {
         extra-substituters = [ "https://rex-rune.cachix.org" ];
         extra-trusted-public-keys = [
@@ -88,26 +82,12 @@
       services.fwupd.enable = true;
     };
 
-    home.features = [
-      "global"
-      "git-identity"
-      "1password"
-      "coding-agents"
-      "devenv"
-      "terminals"
-      "rex"
-      "rex-rune"
-      "mangohud"
-      "xembsni"
-      "vpn-tray"
-      "lfbw"
-      "shared.desktop"
-      "shared.desktop.wm.hyprland"
-      "shared.vscode"
-    ];
     home.extraModules = [ ./_fenris/monitors.nix ];
     home.configuration =
-      { config, configRoot, pkgs, ... }:
+      {
+        pkgs,
+        ...
+      }:
       {
         my.coding-agents.agents = [ "opencode" ];
 
@@ -130,76 +110,19 @@
           };
         };
 
-        services.hypridle = {
-          enable = true;
-          settings = {
-            general = {
-              after_sleep_cmd = "hyprctl dispatch dpms on";
-              ignore_dbus_inhibit = false;
-            };
-
-            listener = [
-              {
-                timeout = 300;
-                on-timeout = "hyprlock";
-              }
-              {
-                timeout = 360;
-                on-timeout = "hyprctl dispatch dpms off";
-                on-resume = "hyprctl dispatch dpms on";
-              }
-              {
-                timeout = 1800;
-                on-timeout = "systemctl hibernate";
-              }
-            ];
-          };
-        };
-
         home.packages = with pkgs; [
           obsidian
           signal-desktop
           python3
           nodejs
           tigervnc
-          vlc
         ];
-
-        # macOS-style `open` for files/URLs.
-        home.shellAliases.open = "xdg-open";
-
-        xdg.mime.enable = true;
-        xdg.mimeApps = {
-          enable = true;
-          defaultApplications = {
-            "application/pdf" = "org.pwmt.zathura.desktop";
-            "image/png" = "feh.desktop";
-            "image/jpeg" = "feh.desktop";
-            "image/gif" = "feh.desktop";
-            "video/mp4" = "vlc.desktop";
-            "video/webm" = "vlc.desktop";
-            "video/x-matroska" = "vlc.desktop";
-            "audio/mpeg" = "vlc.desktop";
-            "audio/ogg" = "vlc.desktop";
-            "audio/flac" = "vlc.desktop";
-            "text/html" = "brave-browser.desktop";
-            "application/xhtml+xml" = "brave-browser.desktop";
-            "x-scheme-handler/http" = "brave-browser.desktop";
-            "x-scheme-handler/https" = "brave-browser.desktop";
-            "inode/directory" = "org.gnome.Nautilus.desktop";
-          };
-        };
 
         stylix.targets.hyprland.enable = false;
         xdg.configFile."hypr/settings.user.lua".source = ./_fenris/hyprland-user/settings.user.lua;
         xdg.configFile."hypr/autostart.user.lua".source = ./_fenris/hyprland-user/autostart.user.lua;
         xdg.configFile."hypr/binds.user.lua".source = ./_fenris/hyprland-user/binds.user.lua;
         xdg.configFile."hypr/rules.user.lua".source = ./_fenris/hyprland-user/rules.user.lua;
-
-        # Herdr rewrites keys.json when a key is rebound in Settings > Keys, so
-        # it has to stay writable: link the repo file instead of the store.
-        xdg.configFile."herdr-app/keys.json".source =
-          config.lib.file.mkOutOfStoreSymlink "${configRoot}/config/hosts/_fenris/herdr-app/keys.json";
       };
   };
 }

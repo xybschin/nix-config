@@ -1,13 +1,7 @@
 { ... }:
 {
-  # The WireGuard server: one definition of the address plan, consumed by the
-  # NixOS config here and by scripts/wg-add-peer.sh (through `clientInfo` and
-  # `allocate`, via `nix eval`). Peers come from a registry file the host
-  # passes in; each peer's preshared key lives in sops as
-  # `wireguard_psk_<name>`, which is checked at evaluation time.
-  #
-  # Needs sops-nix (`sops.defaultSopsFile`, `sops.secrets`).
-  config.my.features.nixos.wireguard-server =
+  # Consumed by scripts/wg-add-peer.sh via `nix eval` (`clientInfo`, `allocate`).
+  config.my.aspects.wireguard-server.nixos =
     {
       config,
       ipv4,

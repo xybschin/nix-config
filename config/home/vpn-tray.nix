@@ -1,6 +1,6 @@
 { ... }:
 {
-  config.my.features.home.vpn-tray =
+  config.my.aspects.vpn-tray.homeManager =
     {
       config,
       lib,
@@ -28,13 +28,10 @@
         '';
       };
 
-      # Clobbering the original autostart file on first activation left a
-      # netbird.desktop.backup behind, which the xdg-autostart generator
-      # happily parses as a live entry for the bare netbird-ui binary.
-      home.activation.removeNetbirdAutostartBackup =
-        lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-          rm -f "$HOME/.config/autostart/netbird.desktop.backup"
-        '';
+      # The first-activation backup would be parsed by xdg-autostart as a live entry.
+      home.activation.removeNetbirdAutostartBackup = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        rm -f "$HOME/.config/autostart/netbird.desktop.backup"
+      '';
 
       systemd.user.services.vpn-tray = {
         Unit = {

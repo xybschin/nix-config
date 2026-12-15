@@ -1,6 +1,6 @@
 { ... }:
 {
-  config.my.features.nixos.bluetooth = { pkgs, ... }: {
+  config.my.aspects.bluetooth.nixos = { pkgs, ... }: {
     environment.systemPackages = with pkgs; [
       bluetui
     ];

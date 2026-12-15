@@ -1,6 +1,6 @@
 { ... }:
 {
-  config.my.features.home.tmux =
+  config.my.aspects.tmux.homeManager =
     {
       config,
       kodaLib,

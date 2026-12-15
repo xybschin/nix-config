@@ -1,6 +1,6 @@
 { ... }:
 {
-  config.my.features.nixos.localsend = {
+  config.my.aspects.localsend.nixos = {
     programs.localsend.enable = true;
   };
 }

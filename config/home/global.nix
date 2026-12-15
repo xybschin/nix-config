@@ -1,6 +1,6 @@
 { ... }:
 {
-  config.my.features.home.global =
+  config.my.aspects.global.homeManager =
     {
       inputs,
       lib,
@@ -18,7 +18,7 @@
         ./_global/ranger.nix
       ];
 
-      stylix.base16Scheme = lib.mkDefault ../shared/_stylix/koda-dark.yaml;
+      stylix.base16Scheme = lib.mkDefault ./_stylix/koda-dark.yaml;
 
       home.packages =
         with pkgs;

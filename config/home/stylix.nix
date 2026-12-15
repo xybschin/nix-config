@@ -1,7 +1,5 @@
 { ... }:
 {
-  # Theming: stylix is also imported by the `common` NixOS feature and the
-  # `global` home feature, but this is the module that configures it.
   config.flake-file.inputs = {
     stylix.url = "github:nix-community/stylix";
     apple-fonts = {
@@ -10,7 +8,7 @@
     };
   };
 
-  config.my.features.home."shared.stylix" =
+  config.my.aspects.stylix.homeManager =
     {
       config,
       inputs,
@@ -22,25 +20,18 @@
       sfPro = inputs.apple-fonts.packages.${pkgs.stdenv.hostPlatform.system}.sf-pro-variable;
     in
     {
-      # Stylix only signals dark mode to GTK4/libadwaita (dconf
-      # color-scheme); GTK3 on Hyprland reads settings.ini instead.
-      # Without this, GTK3 apps (Geary) load adw-gtk3's *light*
-      # stylesheet with Stylix's dark colours grafted on, whose
-      # hardcoded light-theme rules (near-black message-dialog button
-      # text, white-on-accent selection, ...) render unreadable.
+      # Stylix only signals dark mode to GTK4; GTK3 apps otherwise load adw-gtk3's light stylesheet with dark colours grafted on.
       gtk.colorScheme = "dark";
 
       stylix = {
         enable = true;
 
-        # base16Scheme = "${pkgs.base16-schemes}/share/themes/kanagawa-dragon.yaml";
         base16Scheme = ./_stylix/koda-dark.yaml;
         polarity = "dark";
         overlays.enable = false;
 
         targets = {
-          # Rofi is unused, and stylix still sets the deprecated
-          # programs.rofi.font instead of programs.rofi.settings.font.
+          # Rofi is unused and stylix sets the deprecated programs.rofi.font.
           rofi.enable = false;
 
           gtk.extraCss = ''

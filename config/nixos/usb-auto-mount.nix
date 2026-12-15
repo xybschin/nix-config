@@ -1,6 +1,6 @@
 { ... }:
 {
-  config.my.features.nixos.usb-auto-mount = { pkgs, ... }: {
+  config.my.aspects.usb-auto-mount.nixos = { pkgs, ... }: {
     services.udisks2.enable = true;
     services.gvfs.enable = true;
 

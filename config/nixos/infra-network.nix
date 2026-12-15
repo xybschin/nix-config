@@ -1,19 +1,8 @@
 { ... }:
 {
-  # The infra network: a podman bridge whose containers have fixed IPs that
-  # the host firewall and WireGuard clients route to directly. A feature
-  # that runs on it declares one `my.infra.services.<name>` entry (the key
-  # must equal the container name); this module wires the container onto
-  # the bridge and generates the forward rules from it.
-  #
-  #   my.infra.services.pihole = {
-  #     ip = "10.0.2.2";
-  #     vpnPorts = [ { proto = "udp"; port = 53; } ];
-  #   };
-  #
-  # Needs the `podman` feature. Service IPs are checked: inside the subnet,
-  # not the gateway, unique.
-  config.my.features.nixos.infra-network =
+  # Podman bridge with fixed container IPs; features declare `my.infra.services.<name>`
+  # (key must equal the container name). Needs the `podman` feature.
+  config.my.aspects.infra-network.nixos =
     {
       config,
       ipv4,

@@ -1,30 +1,18 @@
 { ... }:
 {
-  config.my.features.home."rex-rune" =
+  config.my.aspects."rex-rune".homeManager =
     {
       kodaLib,
-      lib,
       pkgs,
       ...
     }:
     let
-      isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
-
-      # Colours come from the Koda palette (config/_lib/koda.nix), not the
-      # Stylix base16 scheme, which has no slot for fg, info, orange, green.
-      # Saved ID is `custom:koda`; the [terminal] section is the paired
-      # terminal theme used when the terminal theme follows chrome. The
-      # ANSI mapping follows upstream's foot extra for this palette.
-      #
-      # Chrome surfaces sit just above `bg`, as in upstream's built-ins
-      # (Charcoal Atelier: ground #161616, popover #262626): the tab and
-      # session pickers are a blurred `popover` panel, so Koda's coarse
-      # `line`/`dim` steps made them read as a bright grey slab. `rail`,
-      # `pop` and `edge` are derived tints between bg, line and dim, and
-      # `line`/`dim` are reused one step up as the raised surface and
-      # strong border.
+      # Koda palette, not Stylix base16, which has no slot for fg, info, orange, green.
+      # rail/pop/edge are tints just above bg: Koda's coarse line/dim steps made blurred popovers a bright grey slab.
       koda = kodaLib;
-      p = koda.palette // { inherit (koda.tints) rail pop edge; };
+      p = koda.palette // {
+        inherit (koda.tints) rail pop edge;
+      };
 
       theme = (pkgs.formats.toml { }).generate "rex-rune-koda.toml" {
         name = "Koda Dark";
@@ -75,13 +63,6 @@
       };
     in
     {
-      # Themes live in themes/ beside workspace.json: XDG config home on
-      # Linux, Application Support on macOS.
-      xdg.configFile = lib.optionalAttrs (!isDarwin) {
-        "rex-rune/themes/koda.toml".source = theme;
-      };
-      home.file = lib.optionalAttrs isDarwin {
-        "Library/Application Support/rex-rune/themes/koda.toml".source = theme;
-      };
+      xdg.configFile."rex-rune/themes/koda.toml".source = theme;
     };
 }
