@@ -89,6 +89,18 @@ let
   hostsOfKind = kind: lib.filterAttrs (_: host: kindOf host == kind) config.my.hosts;
 in
 {
+  # The two module sets every host configuration is built from.
+  flake-file.inputs = {
+    home-manager = {
+      url = "github:nix-community/home-manager/master";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    darwin = {
+      url = "github:LnL7/nix-darwin";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
+
   flake = {
     nixosConfigurations = lib.mapAttrs mkSystem (hostsOfKind "nixos");
     darwinConfigurations = lib.mapAttrs mkSystem (hostsOfKind "darwin");

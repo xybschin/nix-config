@@ -1,5 +1,7 @@
 { ... }:
 {
+  config.flake-file.inputs.waybar-audio-control.url = "github:xybschin/waybar-audio-control";
+
   config.my.features.home.waybar-audio-control =
     {
       config,

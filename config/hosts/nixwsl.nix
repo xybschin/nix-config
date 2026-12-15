@@ -3,6 +3,12 @@
   ...
 }:
 {
+  # The WSL host is the only consumer of these.
+  config.flake-file.inputs = {
+    nixos-wsl.url = "github:nix-community/NixOS-WSL";
+    vscode-server.url = "github:nix-community/nixos-vscode-server";
+  };
+
   config.my.hosts.nixwsl = {
     system = "x86_64-linux";
     username = "dev";

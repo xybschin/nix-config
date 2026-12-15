@@ -1,5 +1,15 @@
 { ... }:
 {
+  # Theming: stylix is also imported by the `common` NixOS feature and the
+  # `global` home feature, but this is the module that configures it.
+  config.flake-file.inputs = {
+    stylix.url = "github:nix-community/stylix";
+    apple-fonts = {
+      url = "github:Lyndeno/apple-fonts.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
+
   config.my.features.home."shared.stylix" =
     {
       config,

@@ -1,5 +1,10 @@
 { ... }:
 {
+  config.flake-file.inputs.mattpocock-skills = {
+    url = "github:mattpocock/skills";
+    flake = false;
+  };
+
   config.my.features.home.coding-agents =
     {
       config,

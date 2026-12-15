@@ -3,6 +3,12 @@
   ...
 }:
 {
+  # Only atlas is partitioned declaratively.
+  config.flake-file.inputs.disko = {
+    url = "github:nix-community/disko";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
+
   config.my.hosts.atlas = {
     system = "x86_64-linux";
     username = "moonz";
