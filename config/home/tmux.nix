@@ -3,15 +3,16 @@
   config.my.features.home.tmux =
     {
       config,
+      lib,
       pkgs,
       ...
     }:
     let
       c = config.lib.stylix.colors.withHashtag;
+      koda = (import ../_lib/koda.nix { inherit lib; }).palette;
 
-      # #b0b0b0 below is koda's fg, pinned literally where a muted text
-      # fg is wanted: base08 is now the red slot in koda-dark.yaml
-      # (prefix-mode bg keeps it, as a distinct red mode pill).
+      # koda.fg is the muted text fg: base08 is the red slot in
+      # koda-dark.yaml (prefix-mode bg keeps it, as a distinct red pill).
       tmuxModeIndicatorConfig = ''
         set -g @mode_indicator_prefix_prompt ' TMUX '
         set -g @mode_indicator_copy_prompt ' COPY '
@@ -20,7 +21,7 @@
         set -g @mode_indicator_prefix_mode_style 'bg=${c.base08},fg=black'
         set -g @mode_indicator_copy_mode_style 'bg=${c.base0C},fg=black'
         set -g @mode_indicator_sync_mode_style 'bg=${c.base0A},fg=black'
-        set -g @mode_indicator_empty_mode_style 'bg=${c.base01},fg=#b0b0b0'
+        set -g @mode_indicator_empty_mode_style 'bg=${c.base01},fg=${koda.fg}'
         run-shell ${pkgs.tmuxPlugins.mode-indicator}/share/tmux-plugins/mode-indicator/mode_indicator.tmux
       '';
 
@@ -53,7 +54,7 @@
         set -g allow-rename on
 
         setw -g window-status-separator " - "
-        setw -g window-status-format "#[fg=#b0b0b0,bg=${c.base01}] #I #[fg=#b0b0b0,bg=${c.base00}] #W "
+        setw -g window-status-format "#[fg=${koda.fg},bg=${c.base01}] #I #[fg=${koda.fg},bg=${c.base00}] #W "
         setw -g window-status-current-format "#[fg=black,bg=${c.base0C}] #I #[fg=${c.base05},bg=${c.base00}] #W "
       '';
 
