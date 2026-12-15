@@ -92,8 +92,9 @@ make check
 
 Evaluates every nixos/darwin/home configuration, then builds every flake
 check for this system (`theme`, and `check-flake-file`, which fails when
-`flake.nix` is stale), then lints colour consumers. It is the done gate: CI
-runs it on every PR to `main`, and a change is not complete until it passes.
+`flake.nix` is stale), then lints colour consumers. It is the done gate, and
+a change is not complete until it passes. Nothing runs it for you: this repo
+has no CI workflow, so run it yourself before calling a change done.
 Evaluation is impure — `make` exports `CONFIG_ROOT` and
 `NIXPKGS_ALLOW_UNFREE`; raw `nix eval` needs those plus `--impure`.
 
