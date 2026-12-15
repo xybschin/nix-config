@@ -3,11 +3,14 @@
 Flake-based NixOS, Darwin, and Home Manager configuration using the
 [dendritic pattern](https://github.com/denful/import-tree): every `.nix` file
 under [`config/`](config/) is auto-imported as a flake-parts module (dirs
-prefixed with `_` are excluded). Modules define feature sets under
-`config.my.features.*`, hosts under `config.my.hosts`, and
-[`config/outputs.nix`](config/outputs.nix) wires them into
-`nixosConfigurations` / `darwinConfigurations`; each host's Home Manager
-configuration is integrated into its system.
+prefixed with `_` are excluded). Features are
+[aspects](https://flake-aspects.denful.dev) under `config.my.aspects.*` —
+one aspect carries a module for each class it applies to (`nixos`,
+`darwin`, `homeManager`) and composes others through `includes`. Hosts are
+declared under `config.my.hosts`, each naming the single aspect it is built
+from, and [`config/outputs.nix`](config/outputs.nix) resolves that aspect
+per class into `nixosConfigurations` / `darwinConfigurations`; each host's
+Home Manager configuration is integrated into its system.
 
 ## Usage
 
@@ -51,7 +54,7 @@ make check
 This repo edits itself inside a [devenv](https://devenv.sh) shell: `.envrc`
 runs `use devenv` and `devenv.nix` lists the tools (`nil`, `nixfmt`,
 `lua-language-server`, `sops`, …). The `devenv` CLI comes from the `devenv`
-home feature, enabled on fenris and nixwsl. After cloning:
+aspect, which fenris and nixwsl reach through `dev`. After cloning:
 
 ```bash
 direnv allow    # or: devenv shell

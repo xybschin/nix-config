@@ -17,41 +17,79 @@ by relative path.
 
 Modules register against the schema in `config/core.nix`:
 
-- `config.my.features.{nixos,home,darwin}.<name>` — one named deferred module
-- `config.my.hosts.<name>` — machine with `system`, `username`, and the
-  feature *names* it opts into (plus `extraModules` and `configuration`)
+- `config.my.aspects.<name>` — one feature, as a
+  [flake-aspects](https://flake-aspects.denful.dev) aspect. Every key that
+  is not reserved by the library is a **class** (`nixos`, `darwin`,
+  `homeManager`) whose value is that feature's deferred module for that
+  class. `includes` lists the aspects this one is composed of. The reserved
+  keys are `name`, `description`, `includes`, `provides`, its `_` alias,
+  `__functor`, and the internal `modules` and `resolve` — a class may not
+  be named any of these.
+- `config.my.hosts.<name>` — machine with `system`, `username`, and the one
+  `aspect` it is built from (plus per-class `extraModules` and
+  `configuration` for what belongs to this machine alone)
 - `config.my.overlays.<name>` — one nixpkgs overlay, composed into
   `flake.overlays.default` by `config/overlays.nix`
 - `config.my.lib.<name>` — a pure helper from `config/_lib`, published by
-  `config/lib.nix` so features reach it as a module arg, not by path
+  `config/lib.nix` so aspects reach it as a module arg, not by path
 
-`config/outputs.nix` resolves each host's names through the registry into
-`nixosConfigurations` and `darwinConfigurations`, with each host's Home
+`config/outputs.nix` calls `aspect.resolve { class = ...; }` once per class
+per host — which flattens the whole `includes` graph into `imports` — and
+feeds the result to `nixosSystem` / `darwinSystem`, with each host's Home
 integrated as a Home Manager module.
 
-Flow: a file lands under `config/` → registers a feature or host → a host
-lists the feature by name → `outputs.nix` maps names to modules →
+Flow: a file lands under `config/` → registers an aspect or host → a host
+names one aspect → `outputs.nix` resolves it per class →
 `nixosSystem` / `darwinSystem` evaluates.
+
+Membership lives in aspects, not in hosts. Adding a feature to every
+desktop is one line in `desktop.includes`, not an edit to each host.
 
 ## Conventions
 
-- A feature file registers exactly one feature, two layers deep. The outer
+- An aspect file registers exactly one feature, two layers deep. The outer
   function runs at flake-eval time; the inner one is the module a host
   receives:
 
   ```nix
   { ... }:                              # flake-parts module (auto-imported)
   {
-    config.my.features.nixos.<name> =   # registration
+    config.my.aspects.<name>.nixos =    # registration, one class
       { pkgs, inputs, ... }:            # deferred module (host opt-in)
       { ... };
   }
   ```
 
-- Feature modules may consume other features through the registry instead of
-  relative imports: `config.my.features.home."shared.stylix"`.
+  A feature that spans classes puts them in the same file, as
+  `<name>.nixos` and `<name>.homeManager` — that is what aspects are for.
+  See `config/shared/hyprland.nix`.
 
-- Features receive `inputs`, `configRoot`, and `hostUser` as module args,
+- To name other aspects, take the registry's fixpoint as `aspects`. This is
+  the only form that may be used when a file references siblings, and a
+  file uses either it or the `config.my.aspects.<name>.<class>` form above,
+  never both:
+
+  ```nix
+  { ... }:
+  {
+    config.my.aspects =
+      { aspects, ... }:
+      {
+        <name>.includes = with aspects; [ stylix hyprland ];
+        <name>.nixos = { ... };
+      };
+  }
+  ```
+
+  A name that is not a Nix identifier needs `aspects."1password-gui"`,
+  which works inside `with aspects; [ ... ]` too.
+
+- `includes` must stay a tree: two aspects in one host's graph must not
+  include the same third aspect. The module system deduplicates imported
+  *paths*, but not the anonymous modules `resolve` produces, so a diamond
+  silently applies a feature twice.
+
+- Aspects receive `inputs`, `configRoot`, and `hostUser` as module args,
   plus the `my.lib` helpers: `kodaLib` and `ipv4` on system modules,
   `kodaLib` and `appearance` on home modules, which also get `isWsl` and
   `gamingWorkspace`. All are declared in `config/outputs.nix`. Reach a
@@ -59,22 +97,32 @@ lists the feature by name → `outputs.nix` maps names to modules →
   (`config/_lib/dotnet.nix` is the exception: it needs `pkgs`, which does
   not exist at flake-eval time.)
 
-- `shared/` features use dotted names, quoted:
-  `"shared.desktop"`, `"shared.desktop.wm.hyprland"`.
+- Aspect names are flat; the class no longer has to be in the name.
+  `config/nixos/` and `config/home/` hold aspects with a single class,
+  `config/shared/` holds the ones that span classes or exist only to
+  compose others (`base`, `dev`, `workstation`, `desktop`).
 
 - Underscore paths are opt-in only: `config/hosts/_<host>/` holds per-host
   hardware/disko/fragments, `config/_lib/` holds pure helpers, never
   modules. Nothing outside `config/` is auto-imported.
 
+- Comments are the exception. Write one only for a non-obvious *why* (a
+  workaround, a hidden constraint, surprising behaviour) or where the comment
+  is functional (shebang, linter or Lua-LS directive, config syntax, text a
+  script prints). Keep it to one short line. Never restate the code, add
+  section banners, leave commented-out code, or write header essays.
+
 ## Editing
 
-- **New NixOS feature**: add `config/nixos/<name>.nix` registering
-  `config.my.features.nixos.<name>`; opt hosts in by appending the name to
-  `host.nixos.features` in `config/hosts/<host>.nix`.
-- **New home feature**: same under `config/home/<name>.nix` and
-  `host.home.features`.
+- **New feature**: add one file registering `config.my.aspects.<name>` with
+  a module for each class it applies to — `config/nixos/<name>.nix` or
+  `config/home/<name>.nix` for a single class, `config/shared/<name>.nix`
+  when it spans classes. Then add the name to the `includes` of the aspect
+  that should carry it (`desktop` for every desktop, `dev` for every
+  machine that is written on, …), not to each host.
 - **New host**: add `config/hosts/<name>.nix` declaring
-  `config.my.hosts.<name>`; put machine-only files in
+  `config.my.aspects.<name>.includes` and `config.my.hosts.<name>` with
+  `aspect = config.my.aspects.<name>`; put machine-only files in
   `config/hosts/_<name>/`.
 - **New overlay**: add `config/overlays/<name>.nix` registering
   `config.my.overlays.<name>`. Nothing else — `config/overlays.nix`

@@ -1,21 +1,29 @@
 # nix-config
 
-Declarative configuration for personal hosts (NixOS, nix-darwin, Home Manager), composed from named features.
+Declarative configuration for personal hosts (NixOS, nix-darwin, Home Manager), composed from named aspects.
 
 ## Language
 
-**Feature**:
-A named module registered under `my.features.<kind>` that a host opts into by listing its name.
-_Avoid_: Profile, role, plugin
+**Aspect**:
+A named feature registered under `my.aspects.<name>`, holding one module per class it applies to (`nixos`, `darwin`, `homeManager`) and the aspects it `includes`. One aspect is one feature, whichever classes it spans.
+_Avoid_: Feature module, profile, role, plugin
+
+**Class**:
+The kind of configuration an aspect's module is written against: `nixos`, `darwin` or `homeManager`. A host resolves its aspect once per class.
+_Avoid_: Kind, type, platform
+
+**Include**:
+An aspect listed in another aspect's `includes`, pulled in for whichever classes it defines. Membership lives in the including aspect, not in the host.
+_Avoid_: Import (that is the module-system list it resolves to), dependency
 
 **Host**:
-A machine declared under `my.hosts.<name>` with its system, user, and the features it uses.
+A machine declared under `my.hosts.<name>` with its system, user, and the one aspect it is built from.
 _Avoid_: Node, machine config
 
 ## Self-hosted
 
 **Self-hosted stack**:
-The VPN endpoint, DNS, reverse proxy and containers a machine runs for its own trusted devices, opted into as one feature.
+The VPN endpoint, DNS, reverse proxy and containers a machine runs for its own trusted devices, included as one aspect.
 _Avoid_: infra (that is only the container bridge network), homelab, VPS stack
 
 ## Atlas networking
