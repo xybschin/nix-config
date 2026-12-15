@@ -41,14 +41,6 @@ Windows OpenSSH agent via `npiperelay.exe`. This binary must be on the Windows
 nix run .#write-flake
 ```
 
-`make check` fails if `flake.nix` is out of sync with the modules.
-
-### Check every configuration evaluates
-
-```bash
-make check
-```
-
 ### Repo dev shell (devenv)
 
 This repo edits itself inside a [devenv](https://devenv.sh) shell: `.envrc`

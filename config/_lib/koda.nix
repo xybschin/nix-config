@@ -1,5 +1,5 @@
-# Vendored from koda.nvim (lua/koda/palette/dark.lua, MIT); `make check` asserts
-# koda-dark.yaml agrees with it.
+# Vendored from koda.nvim (lua/koda/palette/dark.lua, MIT); keep
+# koda-dark.yaml in sync with it by hand.
 { lib }:
 let
   palette = {

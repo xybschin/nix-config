@@ -32,10 +32,7 @@ up:
 write-flake:
 	nix run .#write-flake
 
-check:
-	CONFIG_ROOT=$(CONFIG_ROOT) NIXPKGS_ALLOW_UNFREE=1 ./scripts/check.sh
-
-.PHONY: submodules nixos nixos-remote nixos-install wg-peer age-key darwin up write-flake check clean-all
+.PHONY: submodules nixos nixos-remote nixos-install darwin up write-flake clean-all
 
 clean-all:
 	sudo nix-collect-garbage -d

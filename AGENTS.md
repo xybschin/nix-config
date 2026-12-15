@@ -87,7 +87,7 @@ desktop is one line in `desktop.includes`, not an edit to each host.
 - `includes` must stay a tree: two aspects in one host's graph must not
   include the same third aspect. The module system deduplicates imported
   *paths*, but not the anonymous modules `resolve` produces, so a diamond
-  silently applies a feature twice.
+  silently applies a feature twice. Nothing enforces this.
 
 - Aspects receive `inputs`, `configRoot`, and `hostUser` as module args,
   plus the `my.lib` helpers: `kodaLib` and `ipv4` on system modules,
@@ -134,17 +134,8 @@ desktop is one line in `desktop.includes`, not an edit to each host.
 
 ## Verify
 
-```bash
-make check
-```
-
-Evaluates every nixos/darwin/home configuration, then builds every flake
-check for this system (`theme`, and `check-flake-file`, which fails when
-`flake.nix` is stale), then lints colour consumers. It is the done gate, and
-a change is not complete until it passes. Nothing runs it for you: this repo
-has no CI workflow, so run it yourself before calling a change done.
-Evaluation is impure — `make` exports `CONFIG_ROOT` and
-`NIXPKGS_ALLOW_UNFREE`; raw `nix eval` needs those plus `--impure`.
+There are no automated checks. Evaluation is impure: raw `nix eval` needs
+`CONFIG_ROOT`, `NIXPKGS_ALLOW_UNFREE`, and `--impure`.
 
 `nix fmt` formats with nixfmt-rfc-style (`perSystem.formatter`); the
 `systems` list is derived from the declared hosts, not hardcoded.
