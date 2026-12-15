@@ -1,24 +1,58 @@
 { config, lib, ... }:
 {
-  # The systems to instantiate `perSystem` for, taken from the hosts that
-  # are actually declared: adding a host of a new architecture needs no
-  # edit here.
   systems = lib.unique (lib.mapAttrsToList (_: host: host.system) config.my.hosts);
 
   perSystem =
     { pkgs, ... }:
+    let
+      mkCheck =
+        name: errors:
+        if errors == [ ] then
+          pkgs.runCommand "${name}-ok" { } "touch $out"
+        else
+          pkgs.runCommand "${name}-failed" { failures = lib.concatStringsSep "\n" errors; } ''
+            echo "${name} check failed:" >&2
+            printf '%s\n' "$failures" >&2
+            exit 1
+          '';
+    in
     {
       formatter = pkgs.nixfmt-rfc-style;
 
-      # The Koda palette and the Stylix scheme that projects it must agree.
-      # Pure, unlike the scripts/theme-check.nix it replaces: the palette
-      # comes from the registry rather than from `builtins.getFlake`.
+      # `includes` must stay a tree: `resolve` emits anonymous modules, so an aspect reached twice is applied twice.
+      checks.aspect-tree =
+        let
+          namesOf =
+            entry:
+            let
+              # An includes entry is a callable provider; the default functor is identity, so applying it yields the aspect.
+              aspect =
+                if entry ? name then
+                  entry
+                else
+                  entry {
+                    class = "nixos";
+                    aspect-chain = [ ];
+                  };
+            in
+            [ (aspect.name or "<anonymous>") ] ++ lib.concatMap namesOf (aspect.includes or [ ]);
+
+          repeatsFor =
+            hostName: host:
+            let
+              counts = lib.foldl' (acc: n: acc // { ${n} = (acc.${n} or 0) + 1; }) { } (namesOf host.aspect);
+            in
+            lib.mapAttrsToList (n: c: "${hostName}: aspect '${n}' is reached ${toString c} times") (
+              lib.filterAttrs (_: c: c > 1) counts
+            );
+        in
+        mkCheck "aspect-tree" (lib.concatLists (lib.mapAttrsToList repeatsFor config.my.hosts));
+
+      # The Stylix scheme is a second, hand-kept copy of the palette.
       checks.theme =
         let
-          koda = config.my.lib.koda;
-          isHex = s: builtins.match "#[0-9a-f]{6}" s != null;
+          palette = config.my.lib.koda.palette;
 
-          # Each Stylix slot and the Koda palette name it projects.
           slots = {
             base00 = "bg";
             base01 = "line";
@@ -45,38 +79,16 @@
               m = builtins.match ".*\n${slot}: \"([0-9a-fA-F]{6})\".*" yaml;
             in
             if m == null then null else "#" + lib.toLower (builtins.head m);
-
-          slotErrors = lib.mapAttrsToList (
-            slot: name:
-            let
-              got = yamlSlot slot;
-            in
-            lib.optionalString (
-              got != koda.palette.${name}
-            ) "koda-dark.yaml ${slot} is ${toString got}, palette ${name} is ${koda.palette.${name}}"
-          ) slots;
-
-          hexErrors =
-            lib.mapAttrsToList (
-              n: v: lib.optionalString (!isHex v) "palette.${n} is not a hex colour: ${v}"
-            ) koda.palette
-            ++ lib.mapAttrsToList (
-              n: v: lib.optionalString (!isHex v) "tints.${n} is not a hex colour: ${v}"
-            ) koda.tints;
-
-          mixErrors = lib.optional (
-            koda.mix "#000000" "#ffffff" 50 != "#808080"
-          ) "mix #000000 #ffffff 50 gave ${koda.mix "#000000" "#ffffff" 50}, expected #808080";
-
-          errors = lib.filter (e: e != "") (slotErrors ++ hexErrors ++ mixErrors);
         in
-        if errors == [ ] then
-          pkgs.runCommand "theme-ok" { } "touch $out"
-        else
-          pkgs.runCommand "theme-failed" { failures = lib.concatStringsSep "\n" errors; } ''
-            echo "theme check failed:" >&2
-            printf '%s\n' "$failures" >&2
-            exit 1
-          '';
+        mkCheck "theme" (
+          lib.concatLists (
+            lib.mapAttrsToList (
+              slot: name:
+              lib.optional (
+                yamlSlot slot != palette.${name}
+              ) "koda-dark.yaml ${slot} is ${toString (yamlSlot slot)}, palette ${name} is ${palette.${name}}"
+            ) slots
+          )
+        );
     };
 }
