@@ -33,4 +33,6 @@ check nixosConfigurations config.system.build.toplevel.drvPath
 check darwinConfigurations system.drvPath
 
 echo "$checked checked, $ok ok, $((checked - ok)) failed"
+
+./scripts/check-theme.sh || fail=1
 exit $fail
