@@ -64,6 +64,16 @@ _Avoid_: Primary monitor, lock screen monitor, main display
 The workspace gaming happens on, always 10 (the `gamingWorkspace` module arg): gapless wherever a profile pins it, bound to `SUPER + g`, and shown with the G mark in the bar.
 _Avoid_: Game workspace
 
+## Theme
+
+**Koda palette**:
+The named colours of the upstream koda.nvim dark theme (`fg`, `dim`, `line`, `comment`, `danger`, …) that every desktop and terminal tool takes its colours from, by name rather than by hex or base16 slot. The Stylix scheme is its 16-slot projection and must agree with it.
+_Avoid_: Theme colours, base16 slot, scheme
+
+**Derived tint**:
+A colour with no name in the koda palette, such as a diff background or a panel shade, computed from palette colours at a fixed ratio rather than written as a hex.
+_Avoid_: Extra colour, custom shade
+
 ## Coding agents
 
 **Coding agent**:
