@@ -56,6 +56,7 @@
         let
           c = config.lib.stylix.colors.withHashtag;
           rgb = color: "rgb(${lib.removePrefix "#" color})";
+          koda = (import ../_lib/koda.nix { inherit lib; }).palette;
         in
         ''
           local M = {}
@@ -75,6 +76,9 @@
           M.base0D = "${rgb c.base0D}"
           M.base0E = "${rgb c.base0E}"
           M.base0F = "${rgb c.base0F}"
+          M.koda = {
+${lib.concatStringsSep "\n" (lib.mapAttrsToList (n: v: "            ${n} = \"${rgb v}\",") koda)}
+          }
           return M
         '';
 
