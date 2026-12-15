@@ -41,9 +41,9 @@ input-field {
     dots_rounding = @DOTS_RADIUS@
     fade_on_empty = false
     fail_color = rgb(@BASE08@)
-    # Koda fg (#b0b0b0), pinned literally as in swaync/tmux: it is not a
-    # base16 slot (base05 is the white emphasis fg in koda-dark.yaml).
-    font_color = rgb(b0b0b0)
+    # Koda fg: not a base16 slot (base05 is the white emphasis fg in
+    # koda-dark.yaml).
+    font_color = rgb(@KODA_FG@)
     halign = center
     hide_input = false
     inner_color = rgba(@BASE00@66)

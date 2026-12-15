@@ -15,6 +15,7 @@ in
     }:
     let
       c = config.lib.stylix.colors;
+      koda = (import ../_lib/koda.nix { inherit lib; }).palette;
       rgba = base: a: "rgba(${c."${base}-rgb-r"}, ${c."${base}-rgb-g"}, ${c."${base}-rgb-b"}, ${a})";
       # Same single source Hyprland (appearance.lua) and QuickShell
       # (koda/theme.json) consume; swaync's radii and outer gaps are
@@ -78,9 +79,9 @@ in
              base05 = fg and ~7% highlight wash, base0A = accent,
              base08 = destructive/error (not every scheme's base0F). */
           @define-color hover ${rgba "base05" "0.07"};
-          /* Koda fg (#b0b0b0), pinned literally: base08 is the red
-             destructive/error slot in koda-dark.yaml, not a text fg. */
-          @define-color text #b0b0b0;
+          /* Koda fg: base08 is the red destructive/error slot in
+             koda-dark.yaml, not a text fg. */
+          @define-color text ${koda.fg};
           @define-color bright #${c.base05};
           @define-color muted #${c.base04};
           @define-color accent #${c.base0A};

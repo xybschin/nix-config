@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   # Colours, radii and the avatar are eval-time state: colours from
   # Stylix's palette and radii from appearance.nix, the same single
@@ -7,6 +12,7 @@ let
   # tokens for them; only @MONITOR@/@RESOLVER@ are left for the
   # launcher's runtime sed below.
   c = config.lib.stylix.colors;
+  koda = (import ../../../../../_lib/koda.nix { inherit lib; }).palette;
   appearance = import ../../../../../_lib/appearance.nix;
 
   # GitHub profile picture for the lock-screen avatar (macOS-style,
@@ -30,6 +36,7 @@ let
           "@BASE05@"
           "@BASE08@"
           "@BASE0A@"
+          "@KODA_FG@"
           "@DOTS_RADIUS@"
           "@RADIUS@"
         ]
@@ -40,6 +47,7 @@ let
           c.base05
           c.base08
           c.base0A
+          (lib.removePrefix "#" koda.fg)
           # Nested radius, mirroring Theme.radius (borderRadius / 2) in
           # quickshell. Hyprlock has no rounding_power: its corners are
           # plain circles, so the field takes borderRadius itself, as
