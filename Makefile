@@ -11,10 +11,10 @@ CODING_AGENTS = "$(strip $(if $(with),$(with),$(shell cat $(CONFIG_ROOT)/.featur
 submodules:
 	git submodule update --init --recursive
 
-nixos: submodules
+nixos: submodules write-flake
 	CONFIG_ROOT=$(CONFIG_ROOT) CODING_AGENTS=$(CODING_AGENTS) NIXPKGS_ALLOW_UNFREE=1 nixos-rebuild switch --sudo --impure --flake .#$(host)
 
-nixos-remote: submodules
+nixos-remote: submodules write-flake
 	@test -n "$(target)" || { echo "usage: make nixos-remote host=<name> target=<address>"; exit 1; }
 	CONFIG_ROOT=$(CONFIG_ROOT) CODING_AGENTS=$(CODING_AGENTS) NIXPKGS_ALLOW_UNFREE=1 nixos-rebuild switch --impure --flake .#$(host) --target-host root@$(target)
 
@@ -35,7 +35,7 @@ age-key:
 	@test -n "$(key)" -a -n "$(kind)" || { echo "usage: make age-key key=<item> kind=<user|root> [prefix=/mnt] [dest=/path]"; exit 1; }
 	./scripts/age-key.sh "$(key)" "$(kind)" $(if $(prefix),--prefix "$(prefix)") $(if $(dest),--dest "$(dest)")
 
-darwin: submodules
+darwin: submodules write-flake
 	CONFIG_ROOT=$(CONFIG_ROOT) CODING_AGENTS=$(CODING_AGENTS) NIXPKGS_ALLOW_UNFREE=1 darwin-rebuild switch --impure --flake .#$(host)
 
 up:
@@ -44,6 +44,8 @@ up:
 	git commit -m "chore: bump dependencies"
 
 # Regenerate flake.nix from the flake-file.inputs declarations in config/.
+# A prerequisite of every switch target, so a system is never built from a
+# flake.nix that lags the modules. A no-op when the two already agree.
 # No CONFIG_ROOT or --impure: this output evaluates purely.
 write-flake:
 	nix run .#write-flake
