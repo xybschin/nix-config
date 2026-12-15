@@ -11,11 +11,15 @@ let
   c = config.lib.stylix.colors;
   argb = hex: alpha: "#${alpha}${hex}";
   appearance = import ../../../_lib/appearance.nix;
+  koda = import ../../../_lib/koda.nix { inherit lib; };
 
   theme = {
     radius = appearance.borderRadius;
     roundingPower = appearance.roundingPower;
     gapsOut = appearance.gapsOut;
+    # Koda palette by name (no alpha), for colours that are not the
+    # chrome roles below.
+    palette = koda.palette;
     colors = {
       bg = argb c.base00 "B5";
       border = argb c.base03 "88";

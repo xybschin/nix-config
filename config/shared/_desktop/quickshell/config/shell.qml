@@ -306,9 +306,9 @@ with open(path, 'w') as f:
                         // pass, so sizing delegates from it left the first
                         // cards inconsistent.
                         height: bar.implicitHeight - 2
-                        color: "#101010"
+                        color: Theme.palette.bg
                         border.width: 1
-                        border.color: selected ? "#d9ba73" : (hoverArea.containsMouse ? "#777777" : "#272727")
+                        border.color: selected ? Theme.palette.const : (hoverArea.containsMouse ? Theme.palette.keyword : Theme.palette.line)
 
                         Item {
                             anchors.fill: parent
@@ -339,7 +339,7 @@ with open(path, 'w') as f:
                         // highlighted one is obvious at a glance.
                         Rectangle {
                             anchors.fill: parent
-                            color: "#101010"
+                            color: Theme.palette.bg
                             opacity: bar.active && root.selectedIndex >= 0 && !card.selected ? 0.55 : 0.0
                             Behavior on opacity {
                                 NumberAnimation { duration: 90 }
@@ -365,7 +365,7 @@ with open(path, 'w') as f:
                         anchors.centerIn: parent
                         visible: wallpaperList.count === 0
                         text: "No wallpapers found in ~/wallpapers"
-                        color: "#a6adc8"
+                        color: Theme.palette.fg
                     }
                 }
             }

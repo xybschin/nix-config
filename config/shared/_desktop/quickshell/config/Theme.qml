@@ -28,6 +28,9 @@ Singleton {
         }
     }
 
+    // Koda palette by name (config/_lib/koda.nix), e.g. palette.const.
+    readonly property var palette: data.palette || ({})
+
     readonly property color bg: data.colors.bg
     readonly property color border: data.colors.border
     readonly property color fg: data.colors.fg
