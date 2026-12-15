@@ -6,6 +6,7 @@
 }:
 let
   c = config.lib.stylix.colors.withHashtag;
+  koda = import ../../_lib/koda.nix { inherit lib; };
   overlay = import ./local-overlay.nix { inherit lib pkgs; };
 in
 lib.mkIf (lib.elem "claude" config.my.coding-agents.agents) {
@@ -40,36 +41,44 @@ lib.mkIf (lib.elem "claude" config.my.coding-agents.agents) {
   };
 
   home.file.".claude/statusline-koda.sh" = {
-    source = ./scripts/statusline-koda.sh;
+    source = pkgs.replaceVars ./scripts/statusline-koda.sh (
+      lib.mapAttrs (_: hex: lib.concatMapStringsSep ";" toString (koda.rgb hex)) {
+        CONST = koda.palette.const;
+        KEYWORD = koda.palette.keyword;
+        COMMENT = koda.palette.comment;
+        EMPHASIS = koda.palette.emphasis;
+        DANGER = koda.palette.danger;
+      }
+    );
     executable = true;
   };
 
-  # Koda Dark terminal theme (base16 tokens from koda-dark.yaml; a few extra
-  # dark/light tints in the same amber/red family fill in tokens with no
-  # base16 slot, e.g. diff line backgrounds). Rainbow/subagent tokens are
-  # left on the "dark" base preset since they need real hue diversity to
-  # stay functionally distinguishable. The shimmer tokens pin koda's fg
-  # #b0b0b0 literally rather than base08, which is the red slot.
+  # Koda Dark terminal theme (base16 tokens from koda-dark.yaml; tokens
+  # with no base16 slot take koda palette colours or derived tints in the
+  # same amber/red family, e.g. diff line backgrounds). Rainbow/subagent
+  # tokens are left on the "dark" base preset since they need real hue
+  # diversity to stay functionally distinguishable. The shimmer tokens use
+  # koda.palette.fg rather than base08, which is the red slot.
   home.file.".claude/themes/koda.json".text = builtins.toJSON {
     name = "Koda Dark";
     base = "dark";
     overrides = {
       claude = c.base0A;
-      claudeShimmer = "#e8cf9c";
+      claudeShimmer = koda.tints.shimmer;
       text = c.base05;
       inverseText = c.base00;
       inactive = c.base04;
-      inactiveShimmer = "#b0b0b0";
+      inactiveShimmer = koda.palette.fg;
       subtle = c.base03;
       suggestion = c.base0A;
       permission = c.base07;
-      permissionShimmer = "#b0b0b0";
+      permissionShimmer = koda.palette.fg;
       remember = c.base0A;
 
       success = c.base07;
       error = c.base0F;
       warning = c.base0A;
-      warningShimmer = "#f2b98f";
+      warningShimmer = koda.tints.warningShimmer;
       merged = c.base07;
 
       promptBorder = c.base02;
@@ -79,24 +88,24 @@ lib.mkIf (lib.elem "claude" config.my.coding-agents.agents) {
       bashBorder = c.base0F;
       ide = c.base0C;
       fastMode = c.base0C;
-      fastModeShimmer = "#b0b0b0";
+      fastModeShimmer = koda.palette.fg;
 
-      diffAdded = "#332a18";
-      diffRemoved = "#3a1616";
-      diffAddedDimmed = "#201b10";
-      diffRemovedDimmed = "#241010";
+      diffAdded = koda.tints.diffAdded;
+      diffRemoved = koda.tints.diffRemoved;
+      diffAddedDimmed = koda.tints.diffAddedDimmed;
+      diffRemovedDimmed = koda.tints.diffRemovedDimmed;
       diffAddedWord = c.base0A;
       diffRemovedWord = c.base0F;
 
       userMessageBackground = c.base01;
       userMessageBackgroundHover = c.base02;
-      bashMessageBackgroundColor = "#241515";
-      memoryBackgroundColor = "#241d12";
+      bashMessageBackgroundColor = koda.tints.bashMessageBackground;
+      memoryBackgroundColor = koda.tints.memoryBackground;
       selectionBg = c.base02;
 
       rate_limit_fill = c.base0A;
       rate_limit_empty = c.base01;
-      briefLabelYou = "#b0b0b0";
+      briefLabelYou = koda.palette.fg;
       briefLabelClaude = c.base0A;
     };
   };

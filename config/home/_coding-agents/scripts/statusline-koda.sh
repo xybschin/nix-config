@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Koda Dark status line for Claude Code.
-# Colors are koda-dark's base16 hex values as 24-bit ANSI true-color escapes
-# (hardcoded rather than templated from stylix, since this is a plain script
-# file, not a Nix string).
+# Colors are Koda palette values as 24-bit ANSI true-color escapes; the
+# at-sign tokens ("R;G;B") are substituted by claude-code.nix from
+# config/_lib/koda.nix.
 input=$(cat)
 
 MODEL=$(echo "$input" | jq -r '.model.display_name')
@@ -11,11 +11,11 @@ COST=$(echo "$input" | jq -r '.cost.total_cost_usd // 0')
 DURATION_MS=$(echo "$input" | jq -r '.cost.total_duration_ms // 0')
 PCT=$(echo "$input" | jq -r '.context_window.used_percentage // 0' | cut -d. -f1)
 
-AMBER=$'\033[38;2;217;186;115m' # base09/0A/06 d9ba73 - accent
-GRAY=$'\033[38;2;119;119;119m'  # base04 777777 - neutral
-MUTED=$'\033[38;2;80;88;93m'    # base03 50585d - muted/comment
-WHITE=$'\033[38;2;255;255;255m' # base05/07 ffffff - focus/emphasis
-RED=$'\033[38;2;255;118;118m'   # base0F ff7676 - danger
+AMBER=$'\033[38;2;@CONST@m'   # koda const - accent
+GRAY=$'\033[38;2;@KEYWORD@m'   # koda keyword - neutral
+MUTED=$'\033[38;2;@COMMENT@m'   # koda comment - muted
+WHITE=$'\033[38;2;@EMPHASIS@m'  # koda emphasis - focus
+RED=$'\033[38;2;@DANGER@m'     # koda danger
 BOLD=$'\033[1m'
 RESET=$'\033[0m'
 
