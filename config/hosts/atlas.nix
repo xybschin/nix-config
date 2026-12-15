@@ -38,7 +38,6 @@
 
         my.wireguard.server = {
           peersFile = ./_atlas/wg-peers.json;
-          endpointHost = "atlas.bjarneschindler.dev";
         };
 
         # Mirrors the provider's cloud-init config; no DHCP server on this network.

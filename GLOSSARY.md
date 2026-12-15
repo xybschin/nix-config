@@ -47,7 +47,7 @@ A device or router allowed to connect to the atlas WireGuard server, with its ow
 _Avoid_: Client (that is the config a peer imports), device
 
 **Peer registry**:
-The JSON file listing every peer, edited by `scripts/wg-add-peer.sh` and read by the WireGuard server.
+The JSON file listing every peer, read by the WireGuard server.
 _Avoid_: Peers file, wg-peers
 
 **Tunnel address**:

@@ -13,14 +13,10 @@
           traefik
         ];
 
-        # Where WireGuard and infra meet: peers get infra DNS/subnet routed, and infra accepts the WireGuard interface.
+        # Where WireGuard and infra meet: infra accepts the WireGuard interface.
         nixos =
           { config, ... }:
           {
-            my.wireguard.server = {
-              clientDns = config.my.infra.services.pihole.ip;
-              clientRoutes = [ config.my.infra.subnet ];
-            };
             my.infra.vpnInterface = config.my.wireguard.server.interface;
           };
       };

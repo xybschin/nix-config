@@ -20,16 +20,6 @@ nixos-remote: submodules write-flake
 nixos-install: submodules
 	./scripts/nixos-install.sh "$(host)" "$(target)"
 
-# usage: make wg-peer name=<device> [args="--home-lan"]
-wg-peer:
-	@test -n "$(name)" || { echo "usage: make wg-peer name=<device> [args=\"--home-lan\"]"; exit 1; }
-	./scripts/wg-add-peer.sh "$(name)" --deploy --commit $(args)
-
-# usage: make age-key key=<item> kind=<user|root> [prefix=/mnt] [dest=/path]
-age-key:
-	@test -n "$(key)" -a -n "$(kind)" || { echo "usage: make age-key key=<item> kind=<user|root> [prefix=/mnt] [dest=/path]"; exit 1; }
-	./scripts/age-key.sh "$(key)" "$(kind)" $(if $(prefix),--prefix "$(prefix)") $(if $(dest),--dest "$(dest)")
-
 darwin: submodules write-flake
 	CONFIG_ROOT=$(CONFIG_ROOT) CODING_AGENTS=$(CODING_AGENTS) NIXPKGS_ALLOW_UNFREE=1 darwin-rebuild switch --impure --flake .#$(host)
 

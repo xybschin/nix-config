@@ -1,12 +1,10 @@
 { ... }:
 {
-  # Consumed by scripts/wg-add-peer.sh via `nix eval` (`clientInfo`, `allocate`).
   config.my.aspects.wireguard-server.nixos =
     {
       config,
       ipv4,
       lib,
-      inputs,
       ...
     }:
     let
@@ -25,29 +23,6 @@
       validName = n: builtins.match "[a-z0-9][a-z0-9_-]*" n != null;
       validAddress = a: ipv4.isIpv4 a && ipv4.inSubnet cfg.subnet a && a != cfg.serverAddress;
 
-      nextAddress = lib.findFirst (a: a != cfg.serverAddress && !(lib.elem a usedAddresses)) null (
-        ipv4.hostsOf cfg.subnet
-      );
-
-      allocate =
-        {
-          name,
-          address ? null,
-        }:
-        if !validName name then
-          throw "invalid peer name '${name}' (use a-z, 0-9, _ and -)"
-        else if lib.elem name usedNames then
-          throw "peer '${name}' already exists"
-        else if address == null then
-          if nextAddress == null then throw "no free address in ${cfg.subnet}" else nextAddress
-        else if !validAddress address then
-          throw "address ${address} is not a usable address in ${cfg.subnet}"
-        else if lib.elem address usedAddresses then
-          throw "address ${address} is already in use"
-        else
-          address;
-
-      repoRelative = p: lib.removePrefix "${inputs.self}/" (toString p);
     in
     {
       options.my.wireguard.server = {
@@ -69,58 +44,13 @@
           type = lib.types.port;
           default = 51820;
         };
-        endpointHost = lib.mkOption {
-          type = lib.types.str;
-          description = "Public hostname clients connect to.";
-        };
         peersFile = lib.mkOption {
           type = lib.types.path;
-          description = "JSON registry of peers, edited by scripts/wg-add-peer.sh.";
-        };
-        clientDns = lib.mkOption {
-          type = lib.types.str;
-          description = "DNS server written into client configs.";
-        };
-        clientRoutes = lib.mkOption {
-          type = lib.types.listOf lib.types.str;
-          default = [ ];
-          description = "Networks clients route through the tunnel; the server address is added.";
-        };
-        homeLan = lib.mkOption {
-          type = lib.types.str;
-          default = "10.0.1.0/24";
-          description = "Home LAN a client may additionally route through the tunnel.";
-        };
-
-        clientInfo = lib.mkOption {
-          type = lib.types.attrs;
-          readOnly = true;
-          internal = true;
-          description = "Everything scripts/wg-add-peer.sh needs to know.";
-        };
-        allocate = lib.mkOption {
-          type = lib.types.raw;
-          readOnly = true;
-          internal = true;
-          description = "{ name, address ? null } -> tunnel address, or throws.";
+          description = "JSON registry of peers.";
         };
       };
 
       config = {
-        my.wireguard.server = {
-          inherit allocate;
-          clientInfo = {
-            endpoint = "${cfg.endpointHost}:${toString cfg.port}";
-            dns = cfg.clientDns;
-            routes = cfg.clientRoutes ++ [ "${cfg.serverAddress}/32" ];
-            inherit (cfg) homeLan;
-            prefixLength = ipv4.prefixOf cfg.subnet;
-            peersFile = repoRelative cfg.peersFile;
-            secretsFile = repoRelative config.sops.defaultSopsFile;
-            inherit pskPrefix;
-          };
-        };
-
         assertions = [
           {
             assertion = ipv4.isIpv4 cfg.serverAddress && ipv4.inSubnet cfg.subnet cfg.serverAddress;
