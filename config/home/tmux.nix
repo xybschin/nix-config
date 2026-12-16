@@ -12,7 +12,7 @@
       c = config.lib.stylix.colors.withHashtag;
       koda = kodaLib.palette;
 
-      # koda.fg is the muted fg; base08 is the red slot in koda-dark.yaml.
+      # koda.fg is the muted fg; base08 is the red slot (koda.slots).
       tmuxModeIndicatorConfig = ''
         set -g @mode_indicator_prefix_prompt ' TMUX '
         set -g @mode_indicator_copy_prompt ' COPY '

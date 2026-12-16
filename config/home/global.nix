@@ -3,6 +3,7 @@
   config.my.aspects.global.homeManager =
     {
       inputs,
+      kodaLib,
       lib,
       pkgs,
       ...
@@ -18,7 +19,7 @@
         ./_global/ranger.nix
       ];
 
-      stylix.base16Scheme = lib.mkDefault ./_stylix/koda-dark.yaml;
+      stylix.base16Scheme = lib.mkDefault kodaLib.scheme;
 
       home.packages =
         with pkgs;

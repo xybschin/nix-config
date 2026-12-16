@@ -123,8 +123,8 @@
                  base05 = fg and ~7% highlight wash, base0A = accent,
                  base08 = destructive/error (not every scheme's base0F). */
               @define-color hover ${rgba "base05" "0.07"};
-              /* Koda fg: base08 is the red destructive/error slot in
-                 koda-dark.yaml, not a text fg. */
+              /* Koda fg: base08 is the red destructive/error slot
+                 (koda.slots), not a text fg. */
               @define-color text ${koda.fg};
               @define-color bright #${c.base05};
               @define-color muted #${c.base04};

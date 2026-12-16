@@ -1,5 +1,4 @@
-# Vendored from koda.nvim (lua/koda/palette/dark.lua, MIT); keep
-# koda-dark.yaml in sync with it by hand.
+# Vendored from koda.nvim (lua/koda/palette/dark.lua, MIT).
 { lib }:
 let
   palette = {
@@ -54,9 +53,51 @@ let
     + lib.concatStrings (
       lib.zipListsWith (x: y: byte ((x * (100 - pct) + y * pct + 50) / 100)) (rgb a) (rgb b)
     );
+  # base16 is a lossy projection: 16 slots for 25 names, and nothing carries
+  # fg, info, orange, green or red. Reach past the scheme for those.
+  # The chromatic slots deliberately diverge from upstream koda's monochrome
+  # editor mapping (strings, functions and variables all collapse to white).
+  # Stylix and friends read these slots semantically -- GTK
+  # accent/destructive/success/warning, terminal ANSI -- so they carry koda's
+  # extra hues instead. With white or grey there, accent and destructive
+  # buttons rendered white-on-white (e.g. in Geary).
+  # base05 is emphasis, not fg: it is the terminal foreground, which upstream
+  # sets to #ffffff in extras/{ghostty,kitty,wezterm}, while the editor's
+  # Normal fg is palette.fg. The two differ by design upstream.
+  slots = {
+    base00 = "bg";
+    base01 = "line";
+    base02 = "dim";
+    base03 = "comment";
+    base04 = "keyword";
+    base05 = "emphasis";
+    base06 = "const";
+    base07 = "emphasis";
+    base08 = "danger";
+    base09 = "const";
+    base0A = "warning";
+    base0B = "success";
+    base0C = "cyan";
+    base0D = "highlight";
+    base0E = "pink";
+    base0F = "danger";
+  };
 in
 {
-  inherit palette mix rgb;
+  inherit
+    palette
+    mix
+    rgb
+    slots
+    ;
+
+  # Fed to stylix.base16Scheme, which accepts an attrset of slots directly;
+  # base16.nix strips the leading "#" itself.
+  scheme = {
+    scheme = "Koda Dark";
+    author = "oskarnurm";
+  }
+  // lib.mapAttrs (_: name: palette.${name}) slots;
 
   tints = with palette; {
     rail = mix bg line 43;

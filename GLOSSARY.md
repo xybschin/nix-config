@@ -75,8 +75,12 @@ _Avoid_: Game workspace
 ## Theme
 
 **Koda palette**:
-The named colours of the upstream koda.nvim dark theme (`fg`, `dim`, `line`, `comment`, `danger`, …) that every desktop and terminal tool takes its colours from, by name rather than by hex or base16 slot. The Stylix scheme is its 16-slot projection and must agree with it.
+The named colours of the upstream koda.nvim dark theme (`fg`, `dim`, `line`, `comment`, `danger`, …) that every desktop and terminal tool takes its colours from, by name rather than by hex or base16 slot. The Stylix scheme is derived from it, so the two cannot disagree.
 _Avoid_: Theme colours, base16 slot, scheme
+
+**Slot mapping**:
+Which palette name each of the sixteen base16 slots is projected from. The projection is lossy and one-way: twelve names, among them `fg`, reach no slot at all, so a tool that needs one of those takes it from the palette by name.
+_Avoid_: Base16 scheme (that is the projection's result), colour mapping
 
 **Derived tint**:
 A colour with no name in the koda palette, such as a diff background or a panel shade, computed from palette colours at a fixed ratio rather than written as a hex.

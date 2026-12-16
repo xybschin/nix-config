@@ -12,6 +12,7 @@
     {
       config,
       inputs,
+      kodaLib,
       lib,
       pkgs,
       ...
@@ -26,7 +27,7 @@
       stylix = {
         enable = true;
 
-        base16Scheme = ./_stylix/koda-dark.yaml;
+        base16Scheme = kodaLib.scheme;
         polarity = "dark";
         overlays.enable = false;
 
