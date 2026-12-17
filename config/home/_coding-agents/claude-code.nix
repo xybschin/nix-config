@@ -6,7 +6,6 @@
   ...
 }:
 let
-  c = config.lib.stylix.colors.withHashtag;
   koda = kodaLib;
   overlay = import ./local-overlay.nix { inherit lib pkgs; };
 in
@@ -53,55 +52,55 @@ lib.mkIf (lib.elem "claude" config.my.coding-agents.agents) {
     executable = true;
   };
 
-  # Rainbow/subagent tokens stay on the "dark" preset (they need hue diversity); shimmer uses koda fg since base08 is red.
+  # Rainbow/subagent tokens stay on the "dark" preset: they need hue diversity.
   home.file.".claude/themes/koda.json".text = builtins.toJSON {
     name = "Koda Dark";
     base = "dark";
     overrides = {
-      claude = c.base0A;
+      claude = koda.palette.const;
       claudeShimmer = koda.tints.shimmer;
-      text = c.base05;
-      inverseText = c.base00;
-      inactive = c.base04;
+      text = koda.palette.emphasis;
+      inverseText = koda.palette.bg;
+      inactive = koda.palette.keyword;
       inactiveShimmer = koda.palette.fg;
-      subtle = c.base03;
-      suggestion = c.base0A;
-      permission = c.base07;
+      subtle = koda.palette.comment;
+      suggestion = koda.palette.const;
+      permission = koda.palette.emphasis;
       permissionShimmer = koda.palette.fg;
-      remember = c.base0A;
+      remember = koda.palette.const;
 
-      success = c.base07;
-      error = c.base0F;
-      warning = c.base0A;
+      success = koda.palette.emphasis;
+      error = koda.palette.danger;
+      warning = koda.palette.warning;
       warningShimmer = koda.tints.warningShimmer;
-      merged = c.base07;
+      merged = koda.palette.emphasis;
 
-      promptBorder = c.base02;
-      promptBorderShimmer = c.base04;
-      planMode = c.base07;
-      autoAccept = c.base0A;
-      bashBorder = c.base0F;
-      ide = c.base0C;
-      fastMode = c.base0C;
+      promptBorder = koda.palette.dim;
+      promptBorderShimmer = koda.palette.keyword;
+      planMode = koda.palette.emphasis;
+      autoAccept = koda.palette.warning;
+      bashBorder = koda.palette.danger;
+      ide = koda.palette.cyan;
+      fastMode = koda.palette.cyan;
       fastModeShimmer = koda.palette.fg;
 
       diffAdded = koda.tints.diffAdded;
       diffRemoved = koda.tints.diffRemoved;
       diffAddedDimmed = koda.tints.diffAddedDimmed;
       diffRemovedDimmed = koda.tints.diffRemovedDimmed;
-      diffAddedWord = c.base0A;
-      diffRemovedWord = c.base0F;
+      diffAddedWord = koda.palette.const;
+      diffRemovedWord = koda.palette.danger;
 
-      userMessageBackground = c.base01;
-      userMessageBackgroundHover = c.base02;
+      userMessageBackground = koda.palette.line;
+      userMessageBackgroundHover = koda.palette.dim;
       bashMessageBackgroundColor = koda.tints.bashMessageBackground;
       memoryBackgroundColor = koda.tints.memoryBackground;
-      selectionBg = c.base02;
+      selectionBg = koda.palette.dim;
 
-      rate_limit_fill = c.base0A;
-      rate_limit_empty = c.base01;
+      rate_limit_fill = koda.palette.warning;
+      rate_limit_empty = koda.palette.line;
       briefLabelYou = koda.palette.fg;
-      briefLabelClaude = c.base0A;
+      briefLabelClaude = koda.palette.const;
     };
   };
 

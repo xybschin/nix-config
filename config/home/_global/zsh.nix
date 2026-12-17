@@ -1,13 +1,11 @@
 {
   config,
+  kodaLib,
   pkgs,
   lib,
   ...
 }:
 
-let
-  c = config.lib.stylix.colors.withHashtag;
-in
 {
   home.packages = with pkgs; [
     uv
@@ -32,7 +30,7 @@ in
       (lib.mkBefore ''
         [ -f ~/.zshrc.local ] && source ~/.zshrc.local
 
-        PROMPT="[%n@%F{${c.base09}}%m%f %1~] "
+        PROMPT="[%n@%F{${kodaLib.palette.const}}%m%f %1~] "
 
         function gcap() {
           git add . && git commit -m "$*" && git push

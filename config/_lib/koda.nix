@@ -108,6 +108,9 @@ let
 
     # hyprlock templates append their own alpha suffix to a bare rrggbb.
     bare = r: lib.removePrefix "#" r.hex;
+
+    # Hyprland reads rgb(rrggbb).
+    rgb = r: "rgb(${lib.removePrefix "#" r.hex})";
   };
 in
 {

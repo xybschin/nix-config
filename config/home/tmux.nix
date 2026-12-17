@@ -9,19 +9,17 @@
       ...
     }:
     let
-      c = config.lib.stylix.colors.withHashtag;
       koda = kodaLib.palette;
 
-      # koda.fg is the muted fg; base08 is the red slot (koda.slots).
       tmuxModeIndicatorConfig = ''
         set -g @mode_indicator_prefix_prompt ' TMUX '
         set -g @mode_indicator_copy_prompt ' COPY '
         set -g @mode_indicator_sync_prompt ' SYNC '
         set -g @mode_indicator_empty_prompt ' NORM '
-        set -g @mode_indicator_prefix_mode_style 'bg=${c.base08},fg=black'
-        set -g @mode_indicator_copy_mode_style 'bg=${c.base0C},fg=black'
-        set -g @mode_indicator_sync_mode_style 'bg=${c.base0A},fg=black'
-        set -g @mode_indicator_empty_mode_style 'bg=${c.base01},fg=${koda.fg}'
+        set -g @mode_indicator_prefix_mode_style 'bg=${koda.danger},fg=black'
+        set -g @mode_indicator_copy_mode_style 'bg=${koda.cyan},fg=black'
+        set -g @mode_indicator_sync_mode_style 'bg=${koda.warning},fg=black'
+        set -g @mode_indicator_empty_mode_style 'bg=${koda.line},fg=${koda.fg}'
         run-shell ${pkgs.tmuxPlugins.mode-indicator}/share/tmux-plugins/mode-indicator/mode_indicator.tmux
       '';
 
@@ -38,24 +36,24 @@
         set -g status-left-length 100
         set -g status-right-length 100
         set -g status-position bottom
-        set -g status-style "fg=${c.base04},bg=${c.base00}"
-        set -g status-left '#{tmux_mode_indicator}#[bg=${c.base0A},fg=black] #{user}@#H #[fg=${c.base04},bg=${c.base00}]'
-        set -g status-right '#[fg=${c.base0C}]%Y-%m-%d #[fg=${c.base05}]%H:%M'
+        set -g status-style "fg=${koda.keyword},bg=${koda.bg}"
+        set -g status-left '#{tmux_mode_indicator}#[bg=${koda.warning},fg=black] #{user}@#H #[fg=${koda.keyword},bg=${koda.bg}]'
+        set -g status-right '#[fg=${koda.cyan}]%Y-%m-%d #[fg=${koda.emphasis}]%H:%M'
         set -g status-justify absolute-centre
-        set -g @prefix_highlight_output_prefix "#[fg=black,bg=${c.base0A}]"
+        set -g @prefix_highlight_output_prefix "#[fg=black,bg=${koda.warning}]"
         set -g @prefix_highlight_output_suffix ""
 
-        set -g pane-border-style 'fg=${c.base01}'
-        set -g pane-active-border-style 'fg=${c.base04}'
+        set -g pane-border-style 'fg=${koda.line}'
+        set -g pane-active-border-style 'fg=${koda.keyword}'
         set -g pane-border-lines single
         set -g pane-border-indicators both
         set -g pane-border-status top
-        set -g pane-border-format '#[fg=${c.base04},bg=${c.base00}] #{pane_index}: #{pane_title} #[default]'
+        set -g pane-border-format '#[fg=${koda.keyword},bg=${koda.bg}] #{pane_index}: #{pane_title} #[default]'
         set -g allow-rename on
 
         setw -g window-status-separator " - "
-        setw -g window-status-format "#[fg=${koda.fg},bg=${c.base01}] #I #[fg=${koda.fg},bg=${c.base00}] #W "
-        setw -g window-status-current-format "#[fg=black,bg=${c.base0C}] #I #[fg=${c.base05},bg=${c.base00}] #W "
+        setw -g window-status-format "#[fg=${koda.fg},bg=${koda.line}] #I #[fg=${koda.fg},bg=${koda.bg}] #W "
+        setw -g window-status-current-format "#[fg=black,bg=${koda.cyan}] #I #[fg=${koda.emphasis},bg=${koda.bg}] #W "
       '';
 
       bindings = ''

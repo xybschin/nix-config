@@ -7,8 +7,8 @@ hl.config({
 		gaps_out = A.gaps_out,
 		border_size = 1,
 		col = {
-			active_border = C.base02,
-			inactive_border = C.base01,
+			active_border = C.border,
+			inactive_border = C.surface,
 		},
 		resize_on_border = false,
 		allow_tearing = false,
