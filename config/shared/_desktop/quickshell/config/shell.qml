@@ -274,9 +274,9 @@ with open(path, 'w') as f:
                         width: Math.round(height * 16 / 9)
                         // Fixed height: wallpaperList.height is unsettled on first layout and made the first cards inconsistent.
                         height: bar.implicitHeight - 2
-                        color: Theme.palette.bg
+                        color: Theme.bg
                         border.width: 1
-                        border.color: selected ? Theme.palette.const : (hoverArea.containsMouse ? Theme.palette.keyword : Theme.palette.line)
+                        border.color: selected ? Theme.select : (hoverArea.containsMouse ? Theme.textDim : Theme.surface)
 
                         Item {
                             anchors.fill: parent
@@ -303,7 +303,7 @@ with open(path, 'w') as f:
 
                         Rectangle {
                             anchors.fill: parent
-                            color: Theme.palette.bg
+                            color: Theme.bg
                             opacity: bar.active && root.selectedIndex >= 0 && !card.selected ? 0.55 : 0.0
                             Behavior on opacity {
                                 NumberAnimation { duration: 90 }
@@ -329,7 +329,7 @@ with open(path, 'w') as f:
                         anchors.centerIn: parent
                         visible: wallpaperList.count === 0
                         text: "No wallpapers found in ~/wallpapers"
-                        color: Theme.palette.fg
+                        color: Theme.text
                     }
                 }
             }

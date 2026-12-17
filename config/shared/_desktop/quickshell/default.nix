@@ -1,5 +1,4 @@
 {
-  appearance,
   config,
   configRoot,
   kodaLib,
@@ -10,22 +9,24 @@
 let
   quickshellDir = "${configRoot}/config/shared/_desktop/quickshell/config";
 
-  c = config.lib.stylix.colors;
-  argb = hex: alpha: "#${alpha}${hex}";
-  koda = kodaLib;
+  a = config.my.appearance;
+  argb = role: kodaLib.render.argb a.colors.${role};
 
   theme = {
-    radius = appearance.borderRadius;
-    roundingPower = appearance.roundingPower;
-    gapsOut = appearance.gapsOut;
-    palette = koda.palette;
+    radius = a.borderRadius;
+    roundingPower = a.roundingPower;
+    gapsOut = a.gapsOut;
+    barHeight = a.barHeight;
     colors = {
-      bg = argb c.base00 "B5";
-      border = argb c.base03 "88";
-      fg = argb c.base06 "FF";
-      fgDim = argb c.base04 "FF";
-      highlight = argb c.base05 "11";
-      accent = argb c.base0A "FF";
+      bg = argb "bg";
+      bgWash = argb "bgWash";
+      surface = argb "surface";
+      border = argb "borderSoft";
+      text = argb "text";
+      textDim = argb "textDim";
+      select = argb "select";
+      wash = argb "wash";
+      accent = argb "accent";
     };
     font = {
       family = config.stylix.fonts.monospace.name;

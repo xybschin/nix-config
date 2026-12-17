@@ -26,13 +26,14 @@ Singleton {
         }
     }
 
-    readonly property var palette: data.palette || ({})
-
     readonly property color bg: data.colors.bg
+    readonly property color bgWash: data.colors.bgWash
+    readonly property color surface: data.colors.surface
     readonly property color border: data.colors.border
-    readonly property color fg: data.colors.fg
-    readonly property color fgDim: data.colors.fgDim
-    readonly property color highlight: data.colors.highlight
+    readonly property color text: data.colors.text
+    readonly property color textDim: data.colors.textDim
+    readonly property color select: data.colors.select
+    readonly property color wash: data.colors.wash
     readonly property color accent: data.colors.accent
 
     readonly property string fontFamily: data.font.family
@@ -46,6 +47,7 @@ Singleton {
     readonly property int radius: Math.round(radiusLg / 2)
 
     readonly property int gapsOut: data.gapsOut || 0
+    readonly property int barHeight: data.barHeight || 0
 
     // Fallback 4 matches settings.lua until theme.json is regenerated.
     readonly property real roundingPower: data.roundingPower || 4

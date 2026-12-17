@@ -114,8 +114,8 @@ Overlay {
                     anchors.leftMargin: 18
                     anchors.rightMargin: 18
                     verticalAlignment: TextInput.AlignVCenter
-                    color: Theme.fgDim
-                    selectionColor: Theme.highlight
+                    color: Theme.textDim
+                    selectionColor: Theme.wash
                     selectedTextColor: Theme.accent
                     font.family: Theme.fontFamily
                     font.pointSize: Theme.fontSize
@@ -135,7 +135,7 @@ Overlay {
                         verticalAlignment: Text.AlignVCenter
                         visible: input.text.length === 0
                         text: "Search..."
-                        color: Theme.fgDim
+                        color: Theme.textDim
                         font: input.font
                     }
                 }
@@ -184,9 +184,9 @@ Overlay {
                         width: parent.width - 24
                         height: 52
                         radius: Theme.radius
-                        color: row.selected ? Theme.highlight : "transparent"
+                        color: row.selected ? Theme.wash : "transparent"
                         border.width: 1
-                        border.color: row.selected ? Theme.fgDim : "transparent"
+                        border.color: row.selected ? Theme.textDim : "transparent"
 
                         Image {
                             id: icon
@@ -209,7 +209,7 @@ Overlay {
                             elide: Text.ElideRight
                             textFormat: row.selected ? Text.StyledText : Text.PlainText
                             text: row.selected ? root.markup(row.modelData.name) : row.modelData.name
-                            color: row.selected ? Theme.accent : Theme.fg
+                            color: row.selected ? Theme.accent : Theme.select
                             font.family: Theme.fontFamily
                             font.pointSize: Theme.fontSize
                         }

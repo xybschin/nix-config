@@ -1,14 +1,12 @@
 {
-  appearance,
   config,
   kodaLib,
-  lib,
   pkgs,
   ...
 }:
 let
-  c = config.lib.stylix.colors;
-  koda = kodaLib.palette;
+  a = config.my.appearance;
+  bare = role: kodaLib.render.bare a.colors.${role};
 
   # Pinned: if the picture changes, update the hash. `name` keeps ?size= out of the store path.
   avatar = pkgs.fetchurl {
@@ -23,26 +21,26 @@ let
       builtins.replaceStrings
         [
           "@AVATAR@"
-          "@BASE00@"
-          "@BASE02@"
-          "@BASE05@"
-          "@BASE08@"
-          "@BASE0A@"
-          "@KODA_FG@"
+          "@BG@"
+          "@BORDER@"
+          "@TEXT_BRIGHT@"
+          "@CRITICAL@"
+          "@ACCENT@"
+          "@TEXT@"
           "@DOTS_RADIUS@"
           "@RADIUS@"
         ]
         [
           "${avatar}"
-          c.base00
-          c.base02
-          c.base05
-          c.base08
-          c.base0A
-          (lib.removePrefix "#" koda.fg)
+          (bare "bg")
+          (bare "border")
+          (bare "textBright")
+          (bare "critical")
+          (bare "accent")
+          (bare "text")
           # Hyprlock has no rounding_power (corners are plain circles), so the field takes borderRadius.
-          (toString (appearance.borderRadius / 2))
-          (toString appearance.borderRadius)
+          (toString a.radiusSmall)
+          (toString a.borderRadius)
         ]
         (builtins.readFile src)
     );

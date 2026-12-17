@@ -82,6 +82,33 @@ let
     base0E = "pink";
     base0F = "danger";
   };
+  # A role is { hex; alpha; }. Each desktop surface takes a different format,
+  # so render it here once rather than per adapter.
+  alphaByte = a: byte (builtins.floor (a * 255 + 0.5));
+
+  # toString renders 0.67 as "0.670000"; CSS takes either, humans review the short one.
+  trimZeros =
+    f:
+    let
+      m = builtins.match "([0-9]+\\.[0-9]*[1-9])0*" (toString f);
+    in
+    if m == null then toString f else builtins.head m;
+
+  render = {
+    # GTK/Waybar CSS: rgba() only when it is actually translucent.
+    css =
+      r:
+      if r.alpha >= 1.0 then
+        r.hex
+      else
+        "rgba(${lib.concatMapStringsSep ", " toString (rgb r.hex)}, ${trimZeros r.alpha})";
+
+    # QML reads #AARRGGBB.
+    argb = r: "#${alphaByte r.alpha}${lib.removePrefix "#" r.hex}";
+
+    # hyprlock templates append their own alpha suffix to a bare rrggbb.
+    bare = r: lib.removePrefix "#" r.hex;
+  };
 in
 {
   inherit
@@ -89,6 +116,7 @@ in
     mix
     rgb
     slots
+    render
     ;
 
   # Fed to stylix.base16Scheme, which accepts an attrset of slots directly;

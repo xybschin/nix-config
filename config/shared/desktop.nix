@@ -5,6 +5,7 @@
     {
       desktop.includes = with aspects; [
         workstation
+        appearance
         stylix
         hyprland
         audio
@@ -58,7 +59,6 @@
 
       desktop.homeManager =
         {
-          appearance,
           config,
           kodaLib,
           pkgs,
@@ -66,12 +66,11 @@
           ...
         }:
         let
-          c = config.lib.stylix.colors;
-          koda = kodaLib.palette;
-          rgba = base: a: "rgba(${c."${base}-rgb-r"}, ${c."${base}-rgb-g"}, ${c."${base}-rgb-b"}, ${a})";
-          radius = toString appearance.borderRadius;
-          gapIn = toString appearance.gapsIn;
-          gapOut = toString appearance.gapsOut;
+          a = config.my.appearance;
+          css = role: kodaLib.render.css a.colors.${role};
+          radius = toString a.borderRadius;
+          gapIn = toString a.gapsIn;
+          gapOut = toString a.gapsOut;
         in
         {
           imports = [
@@ -111,29 +110,21 @@
             };
 
             style = lib.mkAfter ''
-              @define-color bg ${rgba "base00" "0.67"};
-              @define-color surface ${rgba "base01" "0.53"};
-              /* Outer surfaces use Hyprland's active border (1px solid
-                 base02, settings.lua col.active_border); nested elements
-                 keep the softer border-hi. */
-              @define-color border #${c.base02};
-              @define-color border-hi ${rgba "base02" "0.53"};
-              @define-color border-solid #${c.base02};
-              /* Slots follow the Waybar/Quickshell semantic mapping:
-                 base05 = fg and ~7% highlight wash, base0A = accent,
-                 base08 = destructive/error (not every scheme's base0F). */
-              @define-color hover ${rgba "base05" "0.07"};
-              /* Koda fg: base08 is the red destructive/error slot
-                 (koda.slots), not a text fg. */
-              @define-color text ${koda.fg};
-              @define-color bright #${c.base05};
-              @define-color muted #${c.base04};
-              @define-color accent #${c.base0A};
-              @define-color critical #${c.base08};
-              @define-color base #${c.base00};
-              @define-color slider #${c.base01};
-              @define-color bg-solid #${c.base00};
-              @define-color surface-solid #${c.base01};
+              @define-color bg ${css "bg"};
+              @define-color bg-wash ${css "bgWash"};
+              @define-color surface ${css "surface"};
+              @define-color surface-wash ${css "surfaceWash"};
+              /* Outer surfaces match Hyprland's active border (1px solid,
+                 settings.lua col.active_border); nested elements keep the
+                 softer border-soft. */
+              @define-color border ${css "border"};
+              @define-color border-soft ${css "borderSoft"};
+              @define-color wash ${css "wash"};
+              @define-color text ${css "text"};
+              @define-color text-bright ${css "textBright"};
+              @define-color text-dim ${css "textDim"};
+              @define-color accent ${css "accent"};
+              @define-color critical ${css "critical"};
 
               * {
                 all: unset;
@@ -158,7 +149,7 @@
 
               .floating-notifications.background .notification-row .notification-background {
                 border-radius: ${radius}px;
-                background-color: @bg;
+                background-color: @bg-wash;
                 color: @text;
                 border: none;
               }
@@ -175,13 +166,13 @@
 
               .floating-notifications.background .notification-row .notification-background .notification .notification-content .summary {
                 margin: 0.5rem;
-                color: @bright;
+                color: @text-bright;
                 font-weight: bold;
               }
 
               .floating-notifications.background .notification-row .notification-background .notification .notification-content .body {
                 margin: 0.5rem;
-                color: @muted;
+                color: @text-dim;
               }
 
               .floating-notifications.background .notification-row .notification-background .notification > *:last-child > * {
@@ -190,30 +181,30 @@
 
               .notification-action {
                 border-radius: ${radius}px;
-                color: @muted;
-                background-color: @base;
-                border: 1px solid @hover;
+                color: @text-dim;
+                background-color: @bg;
+                border: 1px solid @wash;
                 padding: 0 10px;
                 margin: 0.25rem 2px 0 0;
               }
-              .notification-action:hover { background-color: @hover; color: @bright; }
-              .notification-action:active { background-color: @hover; color: @accent; }
+              .notification-action:hover { background-color: @wash; color: @text-bright; }
+              .notification-action:active { background-color: @wash; color: @accent; }
 
               .floating-notifications.background .notification-row .notification-background .close-button {
                 margin: 0.5rem;
                 padding: 0.25rem;
                 border-radius: ${radius}px;
-                color: @base;
+                color: @bg;
                 background-color: @critical;
               }
 
               .floating-notifications.background .notification-row .notification-background .close-button:hover {
-                color: @bright;
+                color: @text-bright;
               }
 
               .floating-notifications.background .notification-row .notification-background .close-button:active {
                 background-color: @accent;
-                color: @base;
+                color: @bg;
               }
 
               /* ---------- Control center ---------- */
@@ -221,7 +212,7 @@
               .control-center {
                 border-radius: ${radius}px;
                 margin: ${gapOut}px;
-                background-color: @bg;
+                background-color: @bg-wash;
                 color: @text;
                 padding: 1rem;
                 border: 1px solid @border;
@@ -239,22 +230,22 @@
               .control-center .widget-title button {
                 border-radius: ${radius}px;
                 color: @text;
-                background-color: @surface;
-                border: 1px solid @border-hi;
+                background-color: @surface-wash;
+                border: 1px solid @border-soft;
                 padding: 0.5rem;
               }
 
               .control-center .widget-title button:hover {
-                background-color: @hover;
+                background-color: @wash;
                 color: @accent;
               }
 
-              .control-center .widget-title button:active { background-color: @border-solid; }
+              .control-center .widget-title button:active { background-color: @border; }
 
               .control-center .notification-row .notification-background {
                 border-radius: ${radius}px;
                 margin: 0.5rem 0;
-                background-color: @surface-solid;
+                background-color: @surface;
                 color: @text;
                 border: none;
               }
@@ -262,7 +253,7 @@
               .control-center .notification-row .notification-background .notification {
                 padding: 0.5rem;
                 border-radius: ${radius}px;
-                border: 1px solid @border-hi;
+                border: 1px solid @border-soft;
               }
 
               .control-center .notification-row .notification-background .notification.critical {
@@ -275,13 +266,13 @@
 
               .control-center .notification-row .notification-background .notification .notification-content .summary {
                 margin: 0.5rem;
-                color: @bright;
+                color: @text-bright;
                 font-weight: bold;
               }
 
               .control-center .notification-row .notification-background .notification .notification-content .body {
                 margin: 0.5rem;
-                color: @muted;
+                color: @text-dim;
               }
 
               .control-center .notification-row .notification-background .notification > *:last-child > * {
@@ -291,34 +282,34 @@
               .control-center .notification-row .notification-background .notification > *:last-child > * .notification-action {
                 border-radius: ${radius}px;
                 color: @text;
-                background-color: @bg-solid;
-                border: 1px solid @border-hi;
+                background-color: @bg;
+                border: 1px solid @border-soft;
               }
 
               .control-center .notification-row .notification-background .notification > *:last-child > * .notification-action:hover {
-                background-color: @hover;
+                background-color: @wash;
                 color: @accent;
               }
 
               .control-center .notification-row .notification-background .notification > *:last-child > * .notification-action:active {
-                background-color: @border-solid;
+                background-color: @border;
               }
 
               .control-center .notification-row .notification-background .close-button {
                 margin: 0.5rem;
                 padding: 0.25rem;
                 border-radius: ${radius}px;
-                color: @base;
+                color: @bg;
                 background-color: @critical;
               }
 
               .control-center .notification-row .notification-background .close-button:hover {
-                color: @bright;
+                color: @text-bright;
               }
 
               .control-center .notification-row .notification-background .close-button:active {
                 background-color: @accent;
-                color: @base;
+                color: @bg;
               }
 
               /* ---------- Progress ---------- */
@@ -336,9 +327,9 @@
                 background-color: @accent;
               }
 
-              trough { background-color: @surface; }
+              trough { background-color: @surface-wash; }
 
-              .control-center trough { background-color: @border-solid; }
+              .control-center trough { background-color: @border; }
 
               /* ---------- DND ---------- */
 
@@ -348,22 +339,22 @@
               }
 
               .control-center-dnd slider {
-                background: @slider;
+                background: @surface;
                 border-radius: ${radius}px;
               }
 
-              .widget-dnd { color: @muted; }
+              .widget-dnd { color: @text-dim; }
 
               .widget-dnd > switch {
                 border-radius: ${radius}px;
-                background: @surface;
-                border: 1px solid @border-hi;
+                background: @surface-wash;
+                border: 1px solid @border-soft;
               }
 
               .widget-dnd > switch:checked slider { background: @accent; }
 
               .widget-dnd > switch slider {
-                background: @muted;
+                background: @text-dim;
                 border-radius: ${radius}px;
                 margin: 0.25rem;
               }

@@ -1,7 +1,7 @@
 import QtQuick
 
 Rectangle {
-    color: Theme.bg
+    color: Theme.bgWash
     radius: Theme.radiusLg
     border.width: 1
     border.color: Theme.border

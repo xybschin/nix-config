@@ -14,7 +14,7 @@ image {
     size = 96
     rounding = -1
     border_size = 0
-    border_color = rgba(@BASE02@AA)
+    border_color = rgba(@BORDER@AA)
     position = 0, 180
     halign = center
     valign = bottom
@@ -23,19 +23,18 @@ image {
 input-field {
     monitor = @MONITOR@
     size = 250, 50
-    check_color = rgb(@BASE0A@)
+    check_color = rgb(@ACCENT@)
     dots_center = true
     dots_size = 0.260000
     dots_spacing = 0.640000
     dots_rounding = @DOTS_RADIUS@
     fade_on_empty = false
-    fail_color = rgb(@BASE08@)
-    # Koda fg: not a base16 slot (base05 is the white emphasis fg).
-    font_color = rgb(@KODA_FG@)
+    fail_color = rgb(@CRITICAL@)
+    font_color = rgb(@TEXT@)
     halign = center
     hide_input = false
-    inner_color = rgba(@BASE00@66)
-    outer_color = rgba(@BASE02@AA)
+    inner_color = rgba(@BG@66)
+    outer_color = rgba(@BORDER@AA)
     outline_thickness = 1
     placeholder_text = <span>Password</span>
     position = 0, 100
@@ -46,7 +45,7 @@ input-field {
 label {
     monitor = @MONITOR@
     text = cmd[update:1000] echo "<b><big> $(date +"%H:%M") </big></b>"
-    color = rgba(@BASE05@AA)
+    color = rgba(@TEXT_BRIGHT@AA)
     font_size = 128
     font_family = Segoe UI
     position = 0, 100
@@ -57,7 +56,7 @@ label {
 label {
     monitor = @MONITOR@
     text = cmd[update:18000000] echo "<b> "$(date +'%-d %B %Y')" </b>"
-    color = rgba(@BASE05@66)
+    color = rgba(@TEXT_BRIGHT@66)
     font_size = 20
     font_family = Segoe UI
     position = 0, -20

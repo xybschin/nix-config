@@ -82,6 +82,10 @@ _Avoid_: Theme colours, base16 slot, scheme
 Which palette name each of the sixteen base16 slots is projected from. The projection is lossy and one-way: twelve names, among them `fg`, reach no slot at all, so a tool that needs one of those takes it from the palette by name.
 _Avoid_: Base16 scheme (that is the projection's result), colour mapping
 
+**Surface role**:
+The part a colour plays on a desktop surface — `text`, `border`, `accent`, `wash` — rather than which palette name or base16 slot it happens to be. Every desktop surface takes its colours by role and renders them in its own format. A colour only one surface needs is not a role: that surface reads it from the Koda palette by name.
+_Avoid_: Semantic colour, token, theme variable
+
 **Derived tint**:
 A colour with no name in the koda palette, such as a diff background or a panel shade, computed from palette colours at a fixed ratio rather than written as a hex.
 _Avoid_: Extra colour, custom shade

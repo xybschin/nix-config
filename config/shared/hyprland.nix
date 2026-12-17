@@ -69,7 +69,6 @@
 
   config.my.aspects.hyprland.homeManager =
     {
-      appearance,
       config,
       configRoot,
       kodaLib,
@@ -79,6 +78,7 @@
     }:
     let
       hyprDir = "${configRoot}/config/shared/_desktop/wm/hyprland/config";
+      a = config.my.appearance;
     in
     {
       imports = [
@@ -107,12 +107,12 @@
         config.lib.file.mkOutOfStoreSymlink "${hyprDir}/alttab.lua";
 
       xdg.configFile."hypr/appearance.lua".text = ''
-        -- Generated from config/_lib/appearance.nix; do not edit.
+        -- Generated from my.appearance; do not edit.
         return {
-          border_radius = ${toString appearance.borderRadius},
-          rounding_power = ${toString appearance.roundingPower},
-          gaps_in = ${toString appearance.gapsIn},
-          gaps_out = ${toString appearance.gapsOut},
+          border_radius = ${toString a.borderRadius},
+          rounding_power = ${toString a.roundingPower},
+          gaps_in = ${toString a.gapsIn},
+          gaps_out = ${toString a.gapsOut},
         }
       '';
 

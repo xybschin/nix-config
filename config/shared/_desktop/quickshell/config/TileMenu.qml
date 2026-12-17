@@ -89,16 +89,16 @@ Overlay {
                         width: root.tileSize
                         height: root.tileSize
                         radius: root.tileRadius
-                        color: selected ? Theme.highlight : Theme.bg
+                        color: selected ? Theme.wash : Theme.bgWash
                         border.width: 1
-                        border.color: selected ? Theme.fgDim : "transparent"
+                        border.color: selected ? Theme.textDim : "transparent"
 
                         Text {
                             id: label
                             anchors.horizontalCenter: parent.horizontalCenter
                             anchors.verticalCenter: parent.verticalCenter
                             text: tile.modelData.label
-                            color: tile.selected ? Theme.accent : Theme.fg
+                            color: tile.selected ? Theme.accent : Theme.select
                             font.family: tile.modelData.family || Theme.tileFontFamily
                             font.pointSize: Theme.tileFontSize
                         }

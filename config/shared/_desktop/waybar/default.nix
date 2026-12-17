@@ -1,12 +1,15 @@
 {
   config,
   gamingWorkspace,
+  kodaLib,
   lib,
   pkgs,
   ...
 }:
 let
   qs = lib.getExe' pkgs.quickshell "qs";
+  a = config.my.appearance;
+  css = role: kodaLib.render.css a.colors.${role};
 in
 {
   home.packages = with pkgs; [
@@ -23,7 +26,7 @@ in
         position = "bottom";
         layer = "bottom";
         margin = "0";
-        height = 48;
+        height = a.barHeight;
         modules-left = [
           "custom/nixos"
           "hyprland/workspaces"
@@ -127,28 +130,22 @@ in
 
     style =
       let
-        c = config.lib.stylix.colors;
+        koda = kodaLib.palette;
       in
       ''
-        @define-color base00      #${c.base00};
-        @define-color base00Alpha alpha(#${c.base00}, 0.67);
-        @define-color base01      #${c.base01};
-        @define-color base03      #${c.base03};
-        @define-color base04      #${c.base04};
-        @define-color base05      #${c.base05};
-        @define-color base05Alpha alpha(#${c.base05}, 0.07);
-        @define-color base06      #${c.base06};
-        @define-color base07      #${c.base07};
-        @define-color base08      #${c.base08};
-        @define-color base0A      #${c.base0A};
-        @define-color base0D      #${c.base0D};
-        @define-color base0C      #${c.base0C};
-        @define-color base0E      #${c.base0E};
-        @define-color base0F      #${c.base0F};
+        @define-color bg          ${css "bg"};
+        @define-color text        ${css "textBright"};
+        @define-color text-dim    ${css "textDim"};
+        @define-color select      ${css "select"};
+        @define-color wash        ${css "wash"};
+        @define-color border-soft ${css "borderSoft"};
+        /* Bluetooth state is waybar's alone, so it reads the palette by name. */
+        @define-color off         ${koda.comment};
+        @define-color connected   ${koda.cyan};
 
         window#waybar, tooltip {
-            background: @base00;
-            color: @base05;
+            background: @bg;
+            color: @text;
         }
 
         menu, .menu, .context-menu {
@@ -173,7 +170,7 @@ in
         #custom-nixos {
             margin: 2px 21px;
             font-size: 24px;
-            color: @base04;
+            color: @text-dim;
         }
 
         #window {
@@ -182,33 +179,33 @@ in
 
         #bluetooth.disabled,
         #bluetooth.off {
-            color: @base03;
+            color: @off;
         }
 
         #bluetooth.connected {
-            color: @base0C;
+            color: @connected;
         }
 
         #workspaces button,
         .modules-right > widget > *
         {
-            color: @base04;
-            background: @base00;
-            border: 1px solid @base05Alpha;
-            border-radius: 6px;
+            color: @text-dim;
+            background: @bg;
+            border: 1px solid @border-soft;
+            border-radius: ${toString a.radiusSmall}px;
             padding: 0 10px;
             margin: 6px 2px 6px 0px;
         }
 
         .modules-right > widget > * {
-            color: @base07;
+            color: @text;
         }
 
         #workspaces button.active,
         #workspaces button.active
         {
-            background: @base05Alpha;
-            color: @base06;
+            background: @wash;
+            color: @select;
         }
 
         .modules-right > widget:last-child > * {

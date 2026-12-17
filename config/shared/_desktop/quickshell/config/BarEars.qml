@@ -7,8 +7,7 @@ import Quickshell.Wayland
 Scope {
     id: root
 
-    // Waybar height: `height` in ../waybar/default.nix.
-    readonly property int barH: 48
+    readonly property int barH: Theme.barHeight
     readonly property color c: "#FF101010"
     // Lp arc radius: gapsOut + effective window radius (radius * power / 2).
     readonly property real r1: Theme.gapsOut + Theme.radiusLg * Theme.roundingPower / 2
