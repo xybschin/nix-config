@@ -209,7 +209,7 @@ Overlay {
                             elide: Text.ElideRight
                             textFormat: row.selected ? Text.StyledText : Text.PlainText
                             text: row.selected ? root.markup(row.modelData.name) : row.modelData.name
-                            color: row.selected ? Theme.accent : Theme.select
+                            color: row.selected ? Theme.accent : Theme.textWarm
                             font.family: Theme.fontFamily
                             font.pointSize: Theme.fontSize
                         }

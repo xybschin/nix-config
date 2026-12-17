@@ -75,9 +75,10 @@
         textBright = opaque p.emphasis;
         textDim = opaque p.keyword;
         accent = opaque p.warning;
-        # Upstream koda keeps const and warning at the same hex; the roles stay
-        # apart because the surfaces mean different things by them.
+        # const and warning share a hex upstream; the roles stay apart because
+        # each names a different job, so one can change without the other.
         select = opaque p.const;
+        textWarm = opaque p.const;
         critical = opaque p.danger;
       };
     };

@@ -25,6 +25,7 @@ let
       text = argb "text";
       textDim = argb "textDim";
       select = argb "select";
+      textWarm = argb "textWarm";
       wash = argb "wash";
       accent = argb "accent";
     };

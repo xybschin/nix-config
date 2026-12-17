@@ -33,6 +33,7 @@ Singleton {
     readonly property color text: data.colors.text
     readonly property color textDim: data.colors.textDim
     readonly property color select: data.colors.select
+    readonly property color textWarm: data.colors.textWarm
     readonly property color wash: data.colors.wash
     readonly property color accent: data.colors.accent
 

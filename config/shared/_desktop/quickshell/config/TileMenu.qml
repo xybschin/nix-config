@@ -98,7 +98,7 @@ Overlay {
                             anchors.horizontalCenter: parent.horizontalCenter
                             anchors.verticalCenter: parent.verticalCenter
                             text: tile.modelData.label
-                            color: tile.selected ? Theme.accent : Theme.select
+                            color: tile.selected ? Theme.accent : Theme.textWarm
                             font.family: tile.modelData.family || Theme.tileFontFamily
                             font.pointSize: Theme.tileFontSize
                         }
