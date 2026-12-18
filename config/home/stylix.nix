@@ -33,13 +33,7 @@
           river.enable = false;
 
           gtk.extraCss = ''
-            /* adw-gtk3 hardcodes light-theme assumptions in a few rules
-               that break on this palette even in its dark stylesheet:
-               message-dialog buttons, suggested-action white text,
-               .terminal selection white text, and warning/error entry
-               selection white text. Pair each surface with its *-fg
-               colour (Stylix defines accent_fg/destructive_fg/... from
-               base00, i.e. dark text on the light accent/status bg). */
+            /* adw-gtk3/libadwaita render these unreadable on this palette: pin solid bg + fg */
             messagedialog.csd.background button,
             messagedialog.csd.background button:hover,
             messagedialog.csd.background button:active,
@@ -65,18 +59,34 @@
             .osd button.suggested-action:checked {
               color: white;
             }
+            .terminal selection,
             .terminal text selection,
             .terminal text selection:focus {
+              background-color: @accent_bg_color;
+              color: @accent_fg_color;
+            }
+            entry:not(.error):not(.warning) selection,
+            spinbutton:not(.vertical):not(.error):not(.warning) selection,
+            textview text selection,
+            .view text selection,
+            iconview text selection,
+            .view text:selected,
+            iconview text:selected,
+            textview text:selected,
+            label selection {
+              background-color: @accent_bg_color;
               color: @accent_fg_color;
             }
             entry.error selection,
             headerbar entry.error selection,
             .titlebar entry.error selection {
+              background-color: @error_bg_color;
               color: @error_fg_color;
             }
             entry.warning selection,
             headerbar entry.warning selection,
             .titlebar entry.warning selection {
+              background-color: @warning_bg_color;
               color: @warning_fg_color;
             }
             infobar selection {
