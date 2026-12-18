@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# @TOKENS@ are substituted by claude-code.nix from config/_lib/koda.nix.
+# Colour tokens are substituted by claude-code.nix from config/_lib/koda.nix.
 input=$(cat)
 
 MODEL=$(echo "$input" | jq -r '.model.display_name')
