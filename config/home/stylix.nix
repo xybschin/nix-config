@@ -21,19 +21,16 @@
       sfPro = inputs.apple-fonts.packages.${pkgs.stdenv.hostPlatform.system}.sf-pro-variable;
     in
     {
-      # Stylix only signals dark mode to GTK4; GTK3 apps otherwise load adw-gtk3's light stylesheet with dark colours grafted on.
       gtk.colorScheme = "dark";
-
       stylix = {
         enable = true;
-
+        enableReleaseChecks = false;
         base16Scheme = kodaLib.scheme;
         polarity = "dark";
         overlays.enable = false;
-
         targets = {
-          # Rofi is unused and stylix sets the deprecated programs.rofi.font.
           rofi.enable = false;
+          river.enable = false;
 
           gtk.extraCss = ''
             /* adw-gtk3 hardcodes light-theme assumptions in a few rules
