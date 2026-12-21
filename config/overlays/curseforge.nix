@@ -1,17 +1,14 @@
 { ... }:
 {
   config.my.overlays.curseforge =
-    # Rolling upstream URL: the hash pins one build and rebuilds won't notice new ones.
-    # Update: nix store prefetch-file --json https://curseforge.overwolf.com/downloads/curseforge-latest-linux.AppImage
-    # Version: X-AppImage-Version in curseforge.desktop inside the AppImage.
     final: prev:
     let
       pname = "curseforge";
-      version = "1.325.0-41594";
+      version = "1.341.0-45244.45244";
 
       src = final.fetchurl {
         url = "https://curseforge.overwolf.com/downloads/curseforge-latest-linux.AppImage";
-        hash = "sha256-vJpsXJabVyp6Ge+NPRwoy7yNUtlsO5xG7I1MrqUW7zc=";
+        hash = "sha256-iYfGsOB3AY+8DWA88r1py60K2Z/dv8dI1QUY49JfGkI=";
       };
 
       appimageContents = final.appimageTools.extract { inherit pname version src; };

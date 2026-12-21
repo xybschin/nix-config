@@ -12,6 +12,8 @@
           services.netbird.clients.wt0 = {
             port = 51820;
             openInternalFirewall = true;
+            # autoStart maps to netbird's DisableAutoConnect: no profile connects with the daemon, only on demand.
+            autoStart = false;
           };
           # Top-level: the wrapper reads cfg.ui. netbird-ui 0.83 breaks Waybar's tray; vpn-tray replaces it.
           services.netbird.ui.enable = false;
