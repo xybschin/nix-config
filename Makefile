@@ -8,9 +8,9 @@ with ?=
 CODING_AGENTS = "$(strip $(if $(with),$(with),$(shell cat $(CONFIG_ROOT)/.feature-overrides 2>/dev/null)))"
 
 submodules:
-	git submodule update --init --recursive
+	git submodule update --recursive --remote
 
-nixos: submodules write-flake
+nixos: write-flake
 	CONFIG_ROOT=$(CONFIG_ROOT) CODING_AGENTS=$(CODING_AGENTS) NIXPKGS_ALLOW_UNFREE=1 nixos-rebuild switch --sudo --impure --flake .#$(host)
 
 nixos-remote: submodules write-flake
@@ -23,10 +23,10 @@ nixos-install: submodules
 darwin: submodules write-flake
 	CONFIG_ROOT=$(CONFIG_ROOT) CODING_AGENTS=$(CODING_AGENTS) NIXPKGS_ALLOW_UNFREE=1 darwin-rebuild switch --impure --flake .#$(host)
 
-up:
+up: submodules
 	nix flake update
-	git add flake.lock
-	git commit -m "chore: bump dependencies"
+	git add flake.lock ./config/home/_global/nvim/config
+	git commit -m "chore: bump dependencies and update submodules"
 
 # No CONFIG_ROOT or --impure: this output evaluates purely.
 write-flake:
