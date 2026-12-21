@@ -41,9 +41,32 @@
         shell = pkgs.zsh;
         hashedPassword = "$y$j9T$NUUdJqm0TLbeSko6tfPww1$RQXYJ.jM17uWDkwmtlssASXcthw4MUo2Y9t.ixw63F9";
         linger = true;
+        openssh.authorizedKeys.keys = [
+          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM6znoPnpWHIIqYtgE2IpUIZuVBsH0/t5V3IWDIxkYRY rex-wsl-local"
+        ];
       };
 
       services.vscode-server.enable = true;
+
+      services.openssh = {
+        enable = true;
+        ports = [ 2222 ];
+        listenAddresses = [
+          {
+            addr = "127.0.0.1";
+            port = 2222;
+          }
+        ];
+        settings = {
+          AddressFamily = "inet";
+          PermitRootLogin = "no";
+          PasswordAuthentication = false;
+          KbdInteractiveAuthentication = false;
+          PubkeyAuthentication = true;
+          AuthenticationMethods = "publickey";
+          AllowUsers = [ "dev" ];
+        };
+      };
 
       environment.systemPackages = [
         (pkgs.writeShellScriptBin "xdg-open" ''
