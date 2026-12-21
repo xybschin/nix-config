@@ -32,6 +32,7 @@
     };
     nixos-wsl.url = "github:nix-community/NixOS-WSL";
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
     rex-rune.url = "github:shuv1337/rex-rune";
     sops-nix = {
       url = "github:Mic92/sops-nix";
