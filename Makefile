@@ -10,22 +10,22 @@ CODING_AGENTS = "$(strip $(if $(with),$(with),$(shell cat $(CONFIG_ROOT)/.featur
 submodules:
 	git submodule update --remote --init --recursive
 
-nixos: submodules write-flake
+nixos: write-flake
 	CONFIG_ROOT=$(CONFIG_ROOT) CODING_AGENTS=$(CODING_AGENTS) NIXPKGS_ALLOW_UNFREE=1 nixos-rebuild switch --sudo --impure --flake .#$(host)
 
-nixos-remote: submodules write-flake
+nixos-remote: write-flake
 	@test -n "$(target)" || { echo "usage: make nixos-remote host=<name> target=<address>"; exit 1; }
 	CONFIG_ROOT=$(CONFIG_ROOT) CODING_AGENTS=$(CODING_AGENTS) NIXPKGS_ALLOW_UNFREE=1 nixos-rebuild switch --impure --flake .#$(host) --target-host root@$(target)
 
-nixos-install: submodules
+nixos-install:
 	./scripts/nixos-install.sh "$(host)" "$(target)"
 
 darwin: submodules write-flake
 	CONFIG_ROOT=$(CONFIG_ROOT) CODING_AGENTS=$(CODING_AGENTS) NIXPKGS_ALLOW_UNFREE=1 darwin-rebuild switch --impure --flake .#$(host)
 
-up:
+up: submodules
 	nix flake update
-	git add flake.lock
+	git add flake.lock config/home/_global/nvim/config
 	git commit -m "chore: bump dependencies"
 
 # No CONFIG_ROOT or --impure: this output evaluates purely.
