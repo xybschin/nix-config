@@ -8,16 +8,16 @@ with ?=
 CODING_AGENTS = "$(strip $(if $(with),$(with),$(shell cat $(CONFIG_ROOT)/.feature-overrides 2>/dev/null)))"
 
 submodules:
-	git submodule update --recursive --remote
+	git submodule update --remote --init --recursive
 
 nixos: write-flake
 	CONFIG_ROOT=$(CONFIG_ROOT) CODING_AGENTS=$(CODING_AGENTS) NIXPKGS_ALLOW_UNFREE=1 nixos-rebuild switch --sudo --impure --flake .#$(host)
 
-nixos-remote: submodules write-flake
+nixos-remote: write-flake
 	@test -n "$(target)" || { echo "usage: make nixos-remote host=<name> target=<address>"; exit 1; }
 	CONFIG_ROOT=$(CONFIG_ROOT) CODING_AGENTS=$(CODING_AGENTS) NIXPKGS_ALLOW_UNFREE=1 nixos-rebuild switch --impure --flake .#$(host) --target-host root@$(target)
 
-nixos-install: submodules
+nixos-install:
 	./scripts/nixos-install.sh "$(host)" "$(target)"
 
 darwin: submodules write-flake

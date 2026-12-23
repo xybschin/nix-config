@@ -11,16 +11,16 @@
 
         listener = [
           {
-            timeout = 300;
+            timeout = 900;
             on-timeout = "hyprlock";
           }
           {
-            timeout = 360;
+            timeout = 1800;
             on-timeout = "hyprctl dispatch dpms off";
             on-resume = "hyprctl dispatch dpms on";
           }
           {
-            timeout = 1800;
+            timeout = 3600;
             on-timeout = "systemctl hibernate";
           }
         ];

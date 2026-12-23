@@ -2,7 +2,8 @@ keys:
   - &fenris age174f0tc7ynpasslsay0g2etxkwu483ksf2net8r6ja6c9lk09f59q485w9z
   - &moonz age1jelsezpulny5hq9glrk4jznk0jrr06kg04z20w84a2cumqdpd50qmcu2qp
   - &atlas age1k4teu8rl6hjuu66xfjj6vkncul5t5uw7d2xuf5vc4ettmg3jhamstltmrc
+  - &dev age13sf6hn90agk6wljr4akygq8e3g7ynds7uzq386964znhy5j0faysutkcjc
 creation_rules:
   - path_regex: secrets/.*\.yaml$
     key_groups:
-      - age: [*moonz, *atlas, *fenris]
+      - age: [*moonz, *atlas, *fenris, *dev]
