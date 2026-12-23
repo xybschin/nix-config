@@ -84,7 +84,11 @@
       };
 
       environment.localBinInPath = true;
-      environment.systemPackages = [ pkgs.mcp-nixos ];
+      environment.systemPackages = with pkgs; [
+        mcp-nixos
+        (azure-cli.withExtensions [ azure-cli.extensions.azure-devops ])
+
+      ];
       programs.zsh.enable = true;
       programs.nix-ld.enable = true;
 
