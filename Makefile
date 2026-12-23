@@ -8,7 +8,7 @@ with ?=
 CODING_AGENTS = "$(strip $(if $(with),$(with),$(shell cat $(CONFIG_ROOT)/.feature-overrides 2>/dev/null)))"
 
 submodules:
-	git submodule update --init --recursive
+	git submodule update --remote --init --recursive
 
 nixos: submodules write-flake
 	CONFIG_ROOT=$(CONFIG_ROOT) CODING_AGENTS=$(CODING_AGENTS) NIXPKGS_ALLOW_UNFREE=1 nixos-rebuild switch --sudo --impure --flake .#$(host)
