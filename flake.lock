@@ -393,11 +393,11 @@
     "mattpocock-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1798027463,
-        "narHash": "sha256-6LKGlpmcH/1X2MkIOZfB/ci5cYgE/e95X3APNMeR3zQ=",
+        "lastModified": 1798036231,
+        "narHash": "sha256-UxnLdzz4tYBNmHkEO561veiUpxpR4iMlgHQL5dLLuTw=",
         "owner": "mattpocock",
         "repo": "skills",
-        "rev": "9ea1c1c10c8cb59cb34d2f9f3c9f20199c144280",
+        "rev": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
         "type": "github"
       },
       "original": {
@@ -590,19 +590,11 @@
         "zig": "zig"
       },
       "locked": {
-<<<<<<< HEAD
-        "lastModified": 1797810844,
-        "narHash": "sha256-p0+UEwZvxQmSjuPpr/44HmtYA0ubIVuub1GBu7xvxhg=",
-        "owner": "shuv1337",
-        "repo": "rex-rune",
-        "rev": "36bfc9a192ba74d8b9c8f80662ec99cdae779f73",
-=======
         "lastModified": 1797991164,
         "narHash": "sha256-Nya+p0AaBjVMgcWBwP/5y2sp8W5qao31Gg53gFMbSLg=",
         "owner": "shuv1337",
         "repo": "rex-rune",
         "rev": "f56d3732461465802893c0fee988aa67e9ce9c9f",
->>>>>>> 5daf9eac028475f5fb690bd6f5007d950114229b
         "type": "github"
       },
       "original": {
