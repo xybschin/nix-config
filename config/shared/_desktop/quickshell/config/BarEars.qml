@@ -14,6 +14,19 @@ Scope {
     // Single cubic approximating the Lp arc, through its diagonal point.
     readonly property real cubicPull: (8 * Math.pow(2, -1 / Theme.roundingPower) - 4) / 3
 
+    function hasNeighbor(screen, left) {
+        const edge = left ? screen.x : screen.x + screen.width
+        for (let i = 0; i < Quickshell.screens.length; i++) {
+            const s = Quickshell.screens[i]
+            if (s === screen) continue
+            if (s.y >= screen.y + screen.height || s.y + s.height <= screen.y) continue
+            if (left ? (s.x < edge && s.x + s.width >= edge)
+                     : (s.x <= edge && s.x + s.width > edge))
+                return true
+        }
+        return false
+    }
+
     component Ear: PanelWindow {
         property bool flip: false
 
@@ -57,8 +70,8 @@ Scope {
         Scope {
             required property var modelData
 
-            Ear { screen: modelData }
-            Ear { screen: modelData; flip: true }
+            Ear { screen: modelData; visible: !root.hasNeighbor(modelData, true) }
+            Ear { screen: modelData; flip: true; visible: !root.hasNeighbor(modelData, false) }
         }
     }
 }
